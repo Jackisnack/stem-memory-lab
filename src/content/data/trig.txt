@@ -1,0 +1,725 @@
+// Trigonometry.  Angles in radians unless degrees are written explicitly.
+# trig
+
+## Degrees and radians
+Q: How many radians are in $180^\circ$?
+A: $\pi$
+chk: expr :: pi
+x: A full turn is $2\pi$ radians $=360^\circ$, so $180^\circ=\pi$ rad. One radian is the angle subtended by an arc equal to the radius.
+w: $2\pi$ || $\dfrac{\pi}{2}$ || $\dfrac{1}{\pi}$
+m: m1*
+
+Q: Convert $60^\circ$ to radians.
+A: $\dfrac{\pi}{3}$
+chk: expr :: pi/3
+x: Multiply by $\dfrac{\pi}{180}$: $60\cdot\dfrac{\pi}{180}=\dfrac{\pi}{3}$.
+w: $\dfrac{\pi}{6}$ || $\dfrac{\pi}{4}$ || $\dfrac{2\pi}{3}$
+m: p1*
+
+Q: Convert $\dfrac{3\pi}{4}$ radians to degrees.
+A: $135^\circ$
+chk: num u=deg val=135
+x: Multiply by $\dfrac{180}{\pi}$: $\dfrac{3\pi}{4}\cdot\dfrac{180}{\pi}=135^\circ$.
+w: $45^\circ$ || $120^\circ$ || $270^\circ$
+m: p1
+
+Q: Convert $1$ radian to degrees (3 s.f.).
+A: $57.3^\circ$
+chk: num u=deg val=57.2958 tol=0.3%
+x: $1\cdot\dfrac{180}{\pi}=57.3^\circ$.
+w: $3.14^\circ$ || $0.0175^\circ$ || $180^\circ$
+m: p1
+
+Q: What is the arc length $s$ of a circular arc of radius $r$ subtending an angle $\theta$ (in radians)?
+A: $s=r\theta$
+chk: expr :: r*theta
+x: This is the definition of the radian: $\theta=s/r$. The formula only works with $\theta$ in radians. The sector area is $\tfrac12r^2\theta$.
+w: $s=\dfrac{r}{\theta}$ || $s=r\theta^2$ || $s=\pi r\theta$
+m: m1*
+
+## Unit circle
+Q: On the unit circle, what do the coordinates of the point at angle $\theta$ represent?
+A: $(\cos\theta,\ \sin\theta)$
+chk: tuple :: (cos(theta), sin(theta))
+x: The $x$-coordinate is $\cos\theta$ and the $y$-coordinate is $\sin\theta$. This definition extends sine and cosine to all angles.
+w: $(\sin\theta,\ \cos\theta)$ || $(\tan\theta,\ 1)$ || $(\cos\theta,\ \tan\theta)$
+m: m1*
+
+Q: What are the coordinates on the unit circle at $\theta=\dfrac{\pi}{2}$?
+A: $(0,\ 1)$
+chk: tuple :: (0, 1)
+x: $\cos\frac\pi2=0$ and $\sin\frac\pi2=1$ — straight up.
+w: $(1,\ 0)$ || $(-1,\ 0)$ || $(0,\ -1)$
+m: m1
+
+Q: In which quadrants is $\sin\theta$ positive?
+A: Quadrants I and II
+chk: kw :: (1|i|first) ; (2|ii|second)
+x: $\sin\theta$ is the $y$-coordinate, so it is positive in the upper half-plane. ("All Students Take Calculus": All, Sine, Tangent, Cosine are positive in I, II, III, IV.)
+w: Quadrants I and IV || Quadrants II and III || Quadrants III and IV
+m: m1*
+
+Q: Evaluate $\cos(\pi)$.
+A: $-1$
+chk: num val=-1
+x: At $\theta=\pi$ the point is $(-1,0)$.
+w: $0$ || $1$ || $\pi$
+m: m1
+
+Q: What is $\sin(-\theta)$ in terms of $\sin\theta$, and what symmetry does this show?
+A: $\sin(-\theta)=-\sin\theta$ (sine is odd)
+chk: kw :: (-|negative|minus) ; (odd)
+x: Reflecting in the $x$-axis flips the sign of $y$ but not $x$: $\sin$ is odd and $\cos$ is even ($\cos(-\theta)=\cos\theta$).
+w: $\sin(-\theta)=\sin\theta$ (sine is even) || $\sin(-\theta)=\cos\theta$ || $\sin(-\theta)=\dfrac{1}{\sin\theta}$
+m: c2*
+
+## Sine, cosine and tangent
+Q: In a right triangle, define $\sin\theta$, $\cos\theta$ and $\tan\theta$.
+A: $\sin\theta=\dfrac{\text{opp}}{\text{hyp}},\ \cos\theta=\dfrac{\text{adj}}{\text{hyp}},\ \tan\theta=\dfrac{\text{opp}}{\text{adj}}$
+chk: kw :: (opp) ; (adj) ; (hyp)
+x: SOH-CAH-TOA. $\tan\theta=\dfrac{\sin\theta}{\cos\theta}$.
+w: $\sin\theta=\dfrac{\text{adj}}{\text{hyp}}$, $\cos\theta=\dfrac{\text{opp}}{\text{hyp}}$, $\tan\theta=\dfrac{\text{adj}}{\text{opp}}$ || $\sin\theta=\dfrac{\text{hyp}}{\text{opp}}$, $\cos\theta=\dfrac{\text{hyp}}{\text{adj}}$, $\tan\theta=\dfrac{\text{adj}}{\text{opp}}$ || $\sin\theta=\dfrac{\text{opp}}{\text{adj}}$, $\cos\theta=\dfrac{\text{adj}}{\text{opp}}$, $\tan\theta=\dfrac{\text{hyp}}{\text{adj}}$
+m: m1*
+
+Q: A right triangle has hypotenuse $10$ and an angle of $30^\circ$. How long is the side opposite that angle?
+A: $5$
+chk: num val=5
+calc: 10*sin(30*deg)
+x: $\text{opp}=\text{hyp}\cdot\sin\theta=10\sin30^\circ=5$.
+w: $8.66$ || $10$ || $20$
+m: p1
+
+Q: A ladder $4$ m long leans against a wall making $60^\circ$ with the ground. How high up the wall does it reach (to 3 s.f.)?
+A: $3.46\ \mathrm{m}$
+chk: num u=m tol=0.5%
+calc: 4*sin(60*deg)
+x: $h=4\sin60^\circ=4\cdot0.866=3.46\,\mathrm{m}$.
+w: $2.00\ \mathrm{m}$ || $6.93\ \mathrm{m}$ || $4.62\ \mathrm{m}$
+m: p2
+
+Q: If $\tan\theta=\dfrac34$ for an acute angle $\theta$, find $\sin\theta$.
+A: $\dfrac35$
+chk: num val=0.6
+alt: 3/5
+x: The triangle has legs $3$ and $4$, so the hypotenuse is $5$ and $\sin\theta=\dfrac{3}{5}$.
+w: $\dfrac45$ || $\dfrac34$ || $\dfrac53$
+m: p2
+
+Q: Which angle (in degrees) satisfies $\tan\theta=1$ for $0^\circ<\theta<90^\circ$?
+A: $45^\circ$
+chk: num u=deg val=45
+x: Opposite equals adjacent in an isosceles right triangle: $\theta=45^\circ$.
+w: $30^\circ$ || $60^\circ$ || $90^\circ$
+m: m1
+
+## Reciprocal trigonometric functions
+Q: Define $\sec\theta$, $\csc\theta$ and $\cot\theta$ in terms of $\sin$ and $\cos$.
+A: $\sec\theta=\dfrac1{\cos\theta},\ \csc\theta=\dfrac1{\sin\theta},\ \cot\theta=\dfrac{\cos\theta}{\sin\theta}$
+chk: kw :: (1/cos|1 over cos|one over cos|reciprocal of cos) ; (1/sin|1 over sin|one over sin|reciprocal of sin) ; (cos/sin|1/tan|cos over sin)
+x: Notice that the "co" functions do not pair as expected: $\sec$ is the reciprocal of $\cos$, and $\csc$ of $\sin$.
+w: $\sec\theta=\dfrac1{\sin\theta}$, $\csc\theta=\dfrac1{\cos\theta}$, $\cot\theta=\dfrac1{\cos\theta}$ || $\sec\theta=\cos^{-1}\theta$ (arccos), $\csc\theta=\sin^{-1}\theta$, $\cot\theta=\tan^{-1}\theta$ || $\sec\theta=\dfrac{\sin\theta}{\cos\theta}$, $\csc\theta=\dfrac{\cos\theta}{\sin\theta}$, $\cot\theta=\dfrac{1}{\cos\theta\sin\theta}$
+m: m1*
+
+Q: Evaluate $\sec60^\circ$.
+A: $2$
+chk: num val=2
+x: $\cos60^\circ=\tfrac12$, so $\sec60^\circ=2$.
+w: $\tfrac12$ || $\sqrt3$ || $\dfrac{2}{\sqrt3}$
+m: p1
+
+Q: Evaluate $\cot45^\circ$.
+A: $1$
+chk: num val=1
+x: $\cot\theta=\dfrac1{\tan\theta}$ and $\tan45^\circ=1$.
+w: $0$ || $\sqrt2$ || $\dfrac{1}{2}$
+m: p1
+
+Q: What is the range of $\sec\theta$ (the values it can take)?
+A: $|\sec\theta|\ge1$
+chk: expr :: abs(y)>=1
+x: $|\cos\theta|\le1$, so $|\sec\theta|=\dfrac{1}{|\cos\theta|}\ge1$. Likewise for $\csc$; $\cot$ takes all real values.
+w: $-1\le\sec\theta\le1$ || $\sec\theta>0$ always || All real numbers
+m: c2
+
+Q: At which angles in $[0,2\pi)$ is $\tan\theta$ undefined?
+A: $\theta=\dfrac\pi2,\ \dfrac{3\pi}2$
+chk: list :: pi/2, 3*pi/2
+x: $\tan\theta=\dfrac{\sin\theta}{\cos\theta}$ is undefined where $\cos\theta=0$.
+w: $\theta=0,\ \pi$ || $\theta=\dfrac\pi4,\ \dfrac{5\pi}4$ || $\theta=\pi,\ 2\pi$
+m: c2*
+
+## Standard angles and their exact values
+Q: Give the exact values of $\sin30^\circ$, $\cos30^\circ$ and $\tan30^\circ$.
+A: $\dfrac12,\ \dfrac{\sqrt3}2,\ \dfrac1{\sqrt3}$
+chk: kw :: (1/2|0.5|half) ; (sqrt3/2|sqrt\(3\)/2|0.866|root 3 over 2) ; (1/sqrt3|sqrt3/3|0.577|root 3 over 3)
+x: Memorise the table: $\sin$: $0,\tfrac12,\tfrac{\sqrt2}2,\tfrac{\sqrt3}2,1$ for $0^\circ,30^\circ,45^\circ,60^\circ,90^\circ$; $\cos$ is the same list reversed.
+w: $\dfrac{\sqrt3}2,\ \dfrac12,\ \sqrt3$ || $\dfrac12,\ \dfrac12,\ 1$ || $\dfrac1{\sqrt3},\ \dfrac{\sqrt3}2,\ \dfrac12$
+m: m1*
+
+Q: What is $\sin45^\circ$ exactly?
+A: $\dfrac{\sqrt2}{2}$
+chk: expr :: sqrt(2)/2
+alt: $\dfrac1{\sqrt2}$
+x: In the isosceles right triangle with legs $1$ the hypotenuse is $\sqrt2$, so $\sin45^\circ=\dfrac{1}{\sqrt2}=\dfrac{\sqrt2}2$.
+w: $\dfrac{\sqrt3}{2}$ || $\dfrac12$ || $1$
+m: m1*
+
+Q: What is $\cos\dfrac{\pi}{3}$?
+A: $\dfrac12$
+chk: num val=0.5
+alt: 1/2
+x: $\dfrac\pi3=60^\circ$ and $\cos60^\circ=\dfrac12$.
+w: $\dfrac{\sqrt3}2$ || $\dfrac{\sqrt2}2$ || $\dfrac{1}{\sqrt3}$
+m: m1*
+
+Q: What is $\tan60^\circ$ exactly?
+A: $\sqrt3$
+chk: expr :: sqrt(3)
+x: $\tan60^\circ=\dfrac{\sin60^\circ}{\cos60^\circ}=\dfrac{\sqrt3/2}{1/2}=\sqrt3$.
+w: $\dfrac1{\sqrt3}$ || $1$ || $\dfrac{\sqrt3}{2}$
+m: m1*
+
+Q: Evaluate $\sin\dfrac{5\pi}{6}$.
+A: $\dfrac12$
+chk: num val=0.5
+alt: 1/2
+x: $\dfrac{5\pi}6=150^\circ$ lies in quadrant II with reference angle $30^\circ$, and sine is positive there: $\sin150^\circ=\sin30^\circ=\dfrac12$.
+w: $-\dfrac12$ || $\dfrac{\sqrt3}2$ || $-\dfrac{\sqrt3}2$
+m: p2
+
+Q: Evaluate $\cos\dfrac{7\pi}{6}$.
+A: $-\dfrac{\sqrt3}{2}$
+chk: expr :: -sqrt(3)/2
+x: $\dfrac{7\pi}{6}=210^\circ$ is in quadrant III (cosine negative) with reference angle $30^\circ$: $-\cos30^\circ=-\dfrac{\sqrt3}2$.
+w: $\dfrac{\sqrt3}{2}$ || $-\dfrac12$ || $\dfrac12$
+m: p2
+
+## Special triangles
+Q: What are the side lengths of the $45^\circ$–$45^\circ$–$90^\circ$ triangle (with legs of length $1$)?
+A: $1,\ 1,\ \sqrt2$
+chk: kw :: 1 ; (sqrt2|sqrt\(2\)|root 2|1.41)
+x: By Pythagoras, the hypotenuse is $\sqrt{1^2+1^2}=\sqrt2$. Sides are in the ratio $1:1:\sqrt2$.
+w: $1,\ 1,\ 2$ || $1,\ \sqrt2,\ \sqrt3$ || $1,\ 2,\ \sqrt3$
+m: m1*
+
+Q: What are the side lengths of the $30^\circ$–$60^\circ$–$90^\circ$ triangle with hypotenuse $2$?
+A: $1,\ \sqrt3,\ 2$ (opposite $30^\circ$, $60^\circ$, $90^\circ$)
+chk: kw :: 1 ; (sqrt3|sqrt\(3\)|root 3|1.73) ; 2
+x: Half an equilateral triangle of side $2$: the short side is $1$, the altitude is $\sqrt{2^2-1^2}=\sqrt3$. Ratio $1:\sqrt3:2$.
+w: $1,\ 1,\ \sqrt2$ || $1,\ 2,\ 3$ || $\sqrt2,\ \sqrt3,\ 2$
+m: m1*
+
+Q: In a $30^\circ$–$60^\circ$–$90^\circ$ triangle the shortest side is $5$. How long is the hypotenuse?
+A: $10$
+chk: num val=10
+x: Ratio $1:\sqrt3:2$, so the hypotenuse is $2\times5=10$ (and the other leg is $5\sqrt3$).
+w: $5\sqrt3$ || $5\sqrt2$ || $15$
+m: p1
+
+Q: A square has side $4$. What is the length of its diagonal?
+A: $4\sqrt2$
+chk: expr :: 4*sqrt(2)
+x: The diagonal splits the square into two $45^\circ$–$45^\circ$–$90^\circ$ triangles: $4\sqrt2\approx5.66$.
+w: $8$ || $4\sqrt3$ || $2\sqrt2$
+m: p1
+
+Q: An equilateral triangle has side $6$. What is its altitude?
+A: $3\sqrt3$
+chk: expr :: 3*sqrt(3)
+x: The altitude bisects the base: it is the long leg of a $30^\circ$–$60^\circ$–$90^\circ$ triangle with hypotenuse $6$ and short leg $3$, so it is $3\sqrt3\approx5.20$.
+w: $6\sqrt3$ || $3\sqrt2$ || $3$
+m: p2
+
+## Pythagorean identity
+Q: State the Pythagorean identity.
+A: $\sin^2\theta+\cos^2\theta=1$
+chk: expr :: sin(theta)^2+cos(theta)^2 = 1
+eq: sin(x)^2+cos(x)^2 == 1
+x: It follows from Pythagoras on the unit circle: $x^2+y^2=1$ with $(x,y)=(\cos\theta,\sin\theta)$.
+w: $\sin\theta+\cos\theta=1$ || $\sin^2\theta-\cos^2\theta=1$ || $\sin^2\theta+\cos^2\theta=\tan^2\theta$
+m: m1*
+
+Q: Give the two other forms of the Pythagorean identity involving $\tan$ and $\cot$.
+A: $1+\tan^2\theta=\sec^2\theta$ and $1+\cot^2\theta=\csc^2\theta$
+chk: kw :: (tan) ; (sec) ; (cot) ; (csc)
+x: Divide $\sin^2\theta+\cos^2\theta=1$ by $\cos^2\theta$ to get the first, by $\sin^2\theta$ for the second.
+w: $1-\tan^2\theta=\sec^2\theta$ and $1-\cot^2\theta=\csc^2\theta$ || $\tan^2\theta+\sec^2\theta=1$ and $\cot^2\theta+\csc^2\theta=1$ || $1+\tan\theta=\sec\theta$ and $1+\cot\theta=\csc\theta$
+m: m1*
+
+Q: If $\sin\theta=\dfrac35$ and $\theta$ is acute, find $\cos\theta$.
+A: $\dfrac45$
+chk: num val=0.8
+alt: 4/5
+x: $\cos\theta=\sqrt{1-\sin^2\theta}=\sqrt{1-\tfrac9{25}}=\tfrac45$ (positive for an acute angle).
+w: $\dfrac34$ || $\dfrac53$ || $\dfrac25$
+m: p1
+
+Q: If $\cos\theta=-\dfrac{5}{13}$ and $\theta$ is in quadrant II, find $\sin\theta$.
+A: $\dfrac{12}{13}$
+chk: num val=0.923077 tol=0.1%
+alt: 12/13
+x: $\sin^2\theta=1-\dfrac{25}{169}=\dfrac{144}{169}$, so $\sin\theta=\dfrac{12}{13}$ (positive in quadrant II).
+w: $-\dfrac{12}{13}$ || $\dfrac{5}{12}$ || $\dfrac{13}{12}$
+m: p2
+
+Q: Simplify $\dfrac{1-\cos^2\theta}{\sin\theta}$ (for $\sin\theta\neq0$).
+A: $\sin\theta$
+chk: expr :: sin(theta)
+eq: (1-cos(x)^2)/sin(x) == sin(x)
+x: $1-\cos^2\theta=\sin^2\theta$, so the fraction is $\dfrac{\sin^2\theta}{\sin\theta}=\sin\theta$.
+w: $\cos\theta$ || $\tan\theta$ || $1$
+m: p2
+
+## Fundamental trigonometric identities
+Q: Write $\tan\theta$ in terms of $\sin\theta$ and $\cos\theta$.
+A: $\tan\theta=\dfrac{\sin\theta}{\cos\theta}$
+chk: expr :: sin(theta)/cos(theta)
+eq: tan(x) == sin(x)/cos(x)
+x: This is the definition of tangent on the unit circle ($y/x$).
+w: $\tan\theta=\dfrac{\cos\theta}{\sin\theta}$ || $\tan\theta=\sin\theta\cos\theta$ || $\tan\theta=\dfrac1{\sin\theta\cos\theta}$
+m: m1*
+
+Q: Give the identities for $\sin(\pi/2-\theta)$ and $\cos(\pi/2-\theta)$ (co-function identities).
+A: $\sin\left(\dfrac\pi2-\theta\right)=\cos\theta$ and $\cos\left(\dfrac\pi2-\theta\right)=\sin\theta$
+chk: kw :: (cos) ; (sin)
+eq: sin(pi/2-x) == cos(x)
+x: "Co-sine" means sine of the complement. $\sin30^\circ=\cos60^\circ$.
+w: $\sin\left(\dfrac\pi2-\theta\right)=\sin\theta$ and $\cos\left(\dfrac\pi2-\theta\right)=\cos\theta$ || $\sin\left(\dfrac\pi2-\theta\right)=-\cos\theta$ || $\sin\left(\dfrac\pi2-\theta\right)=\tan\theta$
+m: m1*
+
+Q: Simplify $\sin(\pi-\theta)$.
+A: $\sin\theta$
+chk: expr :: sin(theta)
+eq: sin(pi-x) == sin(x)
+x: Reflection in the $y$-axis keeps the $y$-coordinate. Also $\cos(\pi-\theta)=-\cos\theta$.
+w: $-\sin\theta$ || $\cos\theta$ || $-\cos\theta$
+m: p1
+
+Q: Simplify $\cos(\theta+2\pi)$ and $\tan(\theta+\pi)$.
+A: $\cos\theta$ and $\tan\theta$
+chk: kw :: (cos) ; (tan)
+eq: tan(x+pi) == tan(x)
+x: Cosine has period $2\pi$; tangent has period $\pi$.
+w: $-\cos\theta$ and $-\tan\theta$ || $\cos\theta$ and $-\tan\theta$ || $\sin\theta$ and $\cot\theta$
+m: c2
+
+Q: Simplify $\sin\theta\sec\theta$.
+A: $\tan\theta$
+chk: expr :: tan(theta)
+eq: sin(x)/cos(x) == tan(x)
+x: $\sin\theta\cdot\dfrac1{\cos\theta}=\tan\theta$.
+w: $\cot\theta$ || $\sin^2\theta$ || $1$
+m: p1
+
+Q: Simplify $\dfrac{\tan\theta}{\sec\theta}$.
+A: $\sin\theta$
+chk: expr :: sin(theta)
+eq: (sin(x)/cos(x))*cos(x) == sin(x)
+x: $\dfrac{\sin\theta/\cos\theta}{1/\cos\theta}=\sin\theta$.
+w: $\cos\theta$ || $\tan\theta$ || $\csc\theta$
+m: p2
+
+## Angle addition and subtraction formulas
+Q: State $\sin(A+B)$.
+A: $\sin A\cos B+\cos A\sin B$
+chk: expr :: sin(A)*cos(B)+cos(A)*sin(B)
+eq: sin(x+y) == sin(x)*cos(y)+cos(x)*sin(y)
+x: Mnemonic: "sine cosine, cosine sine" (signs the same as the sum). For $\sin(A-B)$ change the middle sign.
+w: $\sin A\cos B-\cos A\sin B$ || $\sin A\sin B+\cos A\cos B$ || $\sin A+\sin B$
+m: m1*
+
+Q: State $\cos(A+B)$.
+A: $\cos A\cos B-\sin A\sin B$
+chk: expr :: cos(A)*cos(B)-sin(A)*sin(B)
+eq: cos(x+y) == cos(x)*cos(y)-sin(x)*sin(y)
+x: Signs *oppose* for cosine: $\cos(A+B)$ has a minus; $\cos(A-B)$ has a plus.
+w: $\cos A\cos B+\sin A\sin B$ || $\cos A+\cos B$ || $\sin A\cos B-\cos A\sin B$
+m: m1*
+
+Q: State $\tan(A+B)$.
+A: $\dfrac{\tan A+\tan B}{1-\tan A\tan B}$
+chk: expr :: (tan(A)+tan(B))/(1-tan(A)*tan(B))
+eq: tan(x+y) == (tan(x)+tan(y))/(1-tan(x)*tan(y))
+x: Divide $\sin(A+B)$ by $\cos(A+B)$ and then divide top and bottom by $\cos A\cos B$.
+w: $\dfrac{\tan A+\tan B}{1+\tan A\tan B}$ || $\tan A+\tan B$ || $\dfrac{\tan A-\tan B}{1+\tan A\tan B}$
+m: m1*
+
+Q: Use $\sin(45^\circ+30^\circ)$ to find the exact value of $\sin75^\circ$.
+A: $\dfrac{\sqrt6+\sqrt2}{4}$
+chk: expr :: (sqrt(6)+sqrt(2))/4
+x: $\sin45^\circ\cos30^\circ+\cos45^\circ\sin30^\circ=\dfrac{\sqrt2}2\cdot\dfrac{\sqrt3}2+\dfrac{\sqrt2}2\cdot\dfrac12=\dfrac{\sqrt6+\sqrt2}4\approx0.966$.
+w: $\dfrac{\sqrt6-\sqrt2}{4}$ || $\dfrac{\sqrt3+1}{2}$ || $\dfrac{\sqrt2}{2}$
+m: p3
+
+Q: Use $\cos(60^\circ-45^\circ)$ to find the exact value of $\cos15^\circ$.
+A: $\dfrac{\sqrt6+\sqrt2}{4}$
+chk: expr :: (sqrt(6)+sqrt(2))/4
+x: $\cos60^\circ\cos45^\circ+\sin60^\circ\sin45^\circ=\dfrac12\cdot\dfrac{\sqrt2}2+\dfrac{\sqrt3}2\cdot\dfrac{\sqrt2}2=\dfrac{\sqrt2+\sqrt6}4$.
+w: $\dfrac{\sqrt6-\sqrt2}{4}$ || $\dfrac{\sqrt3-1}{2}$ || $\dfrac12$
+m: p3
+
+## Double-angle formulas
+Q: State $\sin2\theta$.
+A: $2\sin\theta\cos\theta$
+chk: expr :: 2*sin(theta)*cos(theta)
+eq: sin(2*x) == 2*sin(x)*cos(x)
+x: Put $A=B=\theta$ in $\sin(A+B)$. Note $\sin2\theta\ne2\sin\theta$.
+w: $2\sin\theta$ || $\sin^2\theta$ || $\cos^2\theta-\sin^2\theta$
+m: m1*
+
+Q: State three equivalent forms of $\cos2\theta$.
+A: $\cos^2\theta-\sin^2\theta=2\cos^2\theta-1=1-2\sin^2\theta$
+chk: expr :: cos(theta)^2-sin(theta)^2
+alt: $2\cos^2\theta-1$
+alt: $1-2\sin^2\theta$
+eq: cos(2*x) == 2*cos(x)^2-1
+x: Start from $\cos(A+B)$ with $A=B=\theta$, then use $\sin^2\theta+\cos^2\theta=1$ to switch forms. The $2\cos^2-1$ and $1-2\sin^2$ forms give the half-angle formulas.
+w: $\cos^2\theta+\sin^2\theta$ || $2\cos\theta\sin\theta$ || $2\cos^2\theta+1$
+m: m1*
+
+Q: State $\tan2\theta$.
+A: $\dfrac{2\tan\theta}{1-\tan^2\theta}$
+chk: expr :: 2*tan(theta)/(1-tan(theta)^2)
+eq: tan(2*x) == 2*tan(x)/(1-tan(x)^2)
+x: Put $A=B=\theta$ in $\tan(A+B)$.
+w: $\dfrac{2\tan\theta}{1+\tan^2\theta}$ || $2\tan\theta$ || $\dfrac{\tan\theta}{1-2\tan^2\theta}$
+m: m1*
+
+Q: If $\sin\theta=\dfrac35$ and $\theta$ is acute, find $\sin2\theta$.
+A: $\dfrac{24}{25}$
+chk: num val=0.96
+alt: 24/25
+x: $\cos\theta=\tfrac45$, so $\sin2\theta=2\cdot\tfrac35\cdot\tfrac45=\tfrac{24}{25}$.
+w: $\dfrac65$ || $\dfrac{12}{25}$ || $\dfrac{7}{25}$
+m: p2
+
+Q: If $\cos\theta=\dfrac{1}{3}$, find $\cos2\theta$.
+A: $-\dfrac79$
+chk: num val=-0.777778 tol=0.1%
+alt: -7/9
+x: $\cos2\theta=2\cos^2\theta-1=2\cdot\dfrac19-1=-\dfrac79$.
+w: $\dfrac29$ || $\dfrac79$ || $-\dfrac29$
+m: p2
+
+## Half-angle formulas
+Q: State $\sin^2\dfrac\theta2$ in terms of $\cos\theta$.
+A: $\dfrac{1-\cos\theta}{2}$
+chk: expr :: (1-cos(theta))/2
+eq: sin(x/2)^2 == (1-cos(x))/2
+x: From $\cos\theta=1-2\sin^2\dfrac\theta2$. Take the square root for $\sin\dfrac\theta2=\pm\sqrt{\dfrac{1-\cos\theta}2}$, choosing the sign by quadrant.
+w: $\dfrac{1+\cos\theta}{2}$ || $\dfrac{1-\sin\theta}{2}$ || $1-\cos\theta$
+m: m1*
+
+Q: State $\cos^2\dfrac\theta2$ in terms of $\cos\theta$.
+A: $\dfrac{1+\cos\theta}{2}$
+chk: expr :: (1+cos(theta))/2
+eq: cos(x/2)^2 == (1+cos(x))/2
+x: From $\cos\theta=2\cos^2\dfrac\theta2-1$.
+w: $\dfrac{1-\cos\theta}{2}$ || $\dfrac{1+\sin\theta}{2}$ || $\dfrac{\cos\theta}{2}$
+m: m1*
+
+Q: Find $\cos15^\circ$ using a half-angle formula applied to $\theta=30^\circ$.
+A: $\dfrac{\sqrt{2+\sqrt3}}{2}$
+chk: expr :: sqrt(2+sqrt(3))/2
+x: $\cos15^\circ=\sqrt{\dfrac{1+\cos30^\circ}{2}}=\sqrt{\dfrac{1+\sqrt3/2}{2}}=\dfrac{\sqrt{2+\sqrt3}}2\approx0.966$.
+w: $\dfrac{\sqrt{2-\sqrt3}}{2}$ || $\dfrac{\sqrt3}{4}$ || $\dfrac{1+\sqrt3}{4}$
+m: p3
+
+Q: Give the identity for $\sin^2\theta$ in terms of $\cos2\theta$. Why is it useful in calculus?
+A: $\sin^2\theta=\dfrac{1-\cos2\theta}{2}$; it turns $\int\sin^2\theta\,d\theta$ into an elementary integral.
+chk: kw :: (1-cos|1 minus cos) ; (2theta|2 theta|2x|double)
+eq: sin(x)^2 == (1-cos(2*x))/2
+x: The "power-reducing" formulas let you integrate $\sin^2$ and $\cos^2$ and average them over a cycle (average $=\tfrac12$).
+w: $\sin^2\theta=\dfrac{1+\cos2\theta}{2}$ || $\sin^2\theta=1-\cos^2\theta$ only || $\sin^2\theta=\dfrac{\sin2\theta}{2}$
+m: m2*
+
+## Sum-to-product and product-to-sum identities
+Q: State the product-to-sum identity for $\sin A\cos B$.
+A: $\dfrac12\left[\sin(A+B)+\sin(A-B)\right]$
+chk: expr :: (sin(A+B)+sin(A-B))/2
+eq: sin(x)*cos(y) == (sin(x+y)+sin(x-y))/2
+x: Add $\sin(A+B)=\sin A\cos B+\cos A\sin B$ and $\sin(A-B)=\sin A\cos B-\cos A\sin B$: the cosine-sine terms cancel.
+w: $\dfrac12\left[\sin(A+B)-\sin(A-B)\right]$ || $\dfrac12\left[\cos(A+B)+\cos(A-B)\right]$ || $\sin(A+B)\sin(A-B)$
+m: m2*
+
+Q: State the product-to-sum identity for $\cos A\cos B$.
+A: $\dfrac12\left[\cos(A-B)+\cos(A+B)\right]$
+chk: expr :: (cos(A-B)+cos(A+B))/2
+eq: cos(x)*cos(y) == (cos(x-y)+cos(x+y))/2
+x: Add $\cos(A-B)$ and $\cos(A+B)$: the $\sin A\sin B$ terms cancel.
+w: $\dfrac12\left[\cos(A-B)-\cos(A+B)\right]$ || $\dfrac12\left[\sin(A+B)+\sin(A-B)\right]$ || $\cos(A+B)\cos(A-B)$
+m: m2*
+
+Q: State the sum-to-product identity for $\sin A+\sin B$.
+A: $2\sin\dfrac{A+B}{2}\cos\dfrac{A-B}{2}$
+chk: expr :: 2*sin((A+B)/2)*cos((A-B)/2)
+eq: sin(x)+sin(y) == 2*sin((x+y)/2)*cos((x-y)/2)
+x: Put $A=P+Q$, $B=P-Q$ in the product-to-sum formula. Used for beats: $\sin\omega_1t+\sin\omega_2t$ is a fast oscillation with a slowly varying envelope.
+w: $2\sin\dfrac{A+B}{2}\sin\dfrac{A-B}{2}$ || $2\cos\dfrac{A+B}{2}\cos\dfrac{A-B}{2}$ || $\sin(A+B)$
+m: m2*
+
+Q: State the sum-to-product identity for $\cos A+\cos B$.
+A: $2\cos\dfrac{A+B}{2}\cos\dfrac{A-B}{2}$
+chk: expr :: 2*cos((A+B)/2)*cos((A-B)/2)
+eq: cos(x)+cos(y) == 2*cos((x+y)/2)*cos((x-y)/2)
+x: The two "cos" factors; for the difference $\cos A-\cos B=-2\sin\frac{A+B}2\sin\frac{A-B}2$.
+w: $2\sin\dfrac{A+B}{2}\sin\dfrac{A-B}{2}$ || $2\cos\dfrac{A+B}{2}\sin\dfrac{A-B}{2}$ || $-2\sin\dfrac{A+B}{2}\sin\dfrac{A-B}{2}$
+m: m2*
+
+Q: Express $\sin3x+\sin x$ as a product.
+A: $2\sin2x\cos x$
+chk: expr :: 2*sin(2*x)*cos(x)
+eq: sin(3*x)+sin(x) == 2*sin(2*x)*cos(x)
+x: $2\sin\dfrac{3x+x}{2}\cos\dfrac{3x-x}{2}=2\sin2x\cos x$.
+w: $2\sin x\cos2x$ || $2\cos2x\cos x$ || $\sin4x$
+m: p2
+
+## Inverse trigonometric functions
+Q: What is the range (principal values) of $\arcsin x$?
+A: $\left[-\dfrac\pi2,\ \dfrac\pi2\right]$
+chk: kw :: (-pi/2|-π/2|-90|minus pi over 2|-1.57) ; (pi/2|π/2|90|1.57)
+x: Sine is not one-to-one, so it is restricted to $[-\frac\pi2,\frac\pi2]$ to get an inverse. $\arccos$ returns $[0,\pi]$ and $\arctan$ returns $(-\frac\pi2,\frac\pi2)$.
+w: $[0,\ \pi]$ || $[-\pi,\ \pi]$ || $(-\infty,\ \infty)$
+m: m1*
+
+Q: Evaluate $\arcsin\dfrac12$.
+A: $\dfrac{\pi}{6}$
+chk: expr :: pi/6
+x: $\sin30^\circ=\tfrac12$ and $30^\circ=\tfrac\pi6$ lies in the principal range.
+w: $\dfrac{\pi}{3}$ || $\dfrac{5\pi}{6}$ || $\dfrac{\pi}{4}$
+m: p1*
+
+Q: Evaluate $\arccos\left(-\dfrac12\right)$.
+A: $\dfrac{2\pi}{3}$
+chk: expr :: 2*pi/3
+x: $\cos\theta=-\tfrac12$ with $\theta\in[0,\pi]$ gives $\theta=120^\circ=\dfrac{2\pi}{3}$.
+w: $-\dfrac{\pi}{3}$ || $\dfrac{\pi}{3}$ || $\dfrac{4\pi}{3}$
+m: p2
+
+Q: Evaluate $\arctan1$.
+A: $\dfrac{\pi}{4}$
+chk: expr :: pi/4
+x: $\tan45^\circ=1$.
+w: $\dfrac{\pi}{2}$ || $1$ || $\dfrac{\pi}{3}$
+m: p1
+
+Q: What is $\sin(\arccos x)$?
+A: $\sqrt{1-x^2}$
+chk: expr :: sqrt(1-x^2)
+eq: sin(acos(x)) == sqrt(1-x^2)
+x: Let $\theta=\arccos x\in[0,\pi]$; then $\sin\theta\ge0$ and $\sin\theta=\sqrt{1-\cos^2\theta}=\sqrt{1-x^2}$.
+w: $x$ || $1-x^2$ || $\dfrac{1}{\sqrt{1-x^2}}$
+m: c2*
+
+Q: Is $\arcsin x$ the same as $\dfrac{1}{\sin x}$?
+A: No — $\sin^{-1}x$ means the inverse function (arcsin), not the reciprocal $\csc x$.
+chk: kw :: (no|not)
+x: The notation $\sin^{-1}$ is for the inverse function; the reciprocal is $(\sin x)^{-1}=\csc x$.
+w: Yes, always || Yes, for acute angles || Only when $x=1$
+m: c1
+
+## Trigonometric equations
+Q: Solve $\sin x=\dfrac12$ for $0\le x<2\pi$.
+A: $x=\dfrac\pi6,\ \dfrac{5\pi}6$
+chk: list :: pi/6, 5*pi/6
+x: Sine is positive in quadrants I and II: $x=\frac\pi6$ and $x=\pi-\frac\pi6=\frac{5\pi}6$.
+w: $x=\dfrac\pi3,\ \dfrac{2\pi}3$ || $x=\dfrac\pi6,\ \dfrac{7\pi}6$ || $x=\dfrac\pi6$ only
+m: p2*
+
+Q: Solve $\cos x=-\dfrac{\sqrt3}{2}$ for $0\le x<2\pi$.
+A: $x=\dfrac{5\pi}6,\ \dfrac{7\pi}6$
+chk: list :: 5*pi/6, 7*pi/6
+x: Cosine is negative in quadrants II and III with reference angle $\frac\pi6$: $\pi-\frac\pi6$ and $\pi+\frac\pi6$.
+w: $x=\dfrac{\pi}6,\ \dfrac{11\pi}6$ || $x=\dfrac{2\pi}3,\ \dfrac{4\pi}3$ || $x=\dfrac{5\pi}6$ only
+m: p2
+
+Q: Solve $\tan x=1$ for $0\le x<2\pi$.
+A: $x=\dfrac\pi4,\ \dfrac{5\pi}4$
+chk: list :: pi/4, 5*pi/4
+x: Tangent has period $\pi$: add $\pi$ to the principal solution.
+w: $x=\dfrac\pi4,\ \dfrac{3\pi}4$ || $x=\dfrac\pi4$ only || $x=\dfrac{\pi}4,\ \dfrac{7\pi}4$
+m: p2
+
+Q: Solve $2\sin^2x-\sin x-1=0$ for $0\le x<2\pi$.
+A: $x=\dfrac\pi2,\ \dfrac{7\pi}6,\ \dfrac{11\pi}6$
+chk: list :: pi/2, 7*pi/6, 11*pi/6
+x: Factor: $(2\sin x+1)(\sin x-1)=0$, so $\sin x=-\tfrac12$ (giving $\frac{7\pi}6,\frac{11\pi}6$) or $\sin x=1$ (giving $\frac\pi2$).
+w: $x=\dfrac\pi6,\ \dfrac\pi2,\ \dfrac{5\pi}6$ || $x=\dfrac\pi2$ only || $x=\dfrac{7\pi}6,\ \dfrac{11\pi}6$ only
+m: p3
+
+Q: Write the general solution of $\sin x=\sin\alpha$.
+A: $x=\alpha+2n\pi$ or $x=\pi-\alpha+2n\pi$, $n\in\mathbb Z$
+chk: kw :: (alpha) ; (pi-alpha|π-α|pi minus alpha) ; (2n pi|2 n pi|2nπ|2pi n|n)
+x: Sine takes each value twice per cycle: at $\alpha$ and at $\pi-\alpha$. For $\cos x=\cos\alpha$: $x=\pm\alpha+2n\pi$; for $\tan x=\tan\alpha$: $x=\alpha+n\pi$.
+w: $x=\alpha+n\pi$ only || $x=\pm\alpha+2n\pi$ || $x=\alpha+2n\pi$ only
+m: m2*
+
+Q: Why must you check solutions when you square both sides of a trigonometric equation?
+A: Squaring can introduce extraneous solutions that do not satisfy the original equation.
+chk: kw :: (extraneous|false|spurious|extra|invalid|check)
+x: E.g. $\sin x=-\cos x$ squared gives $\sin^2x=\cos^2x$, which also admits $\sin x=\cos x$.
+w: It never does if the angle is in the first quadrant || It only affects equations with $\tan$ || Squaring always preserves all solutions
+m: c2
+
+## Graphs and periodicity
+Q: What is the period of $\sin x$ and of $\tan x$?
+A: $2\pi$ for $\sin x$ and $\pi$ for $\tan x$
+chk: kw :: (2pi|2π|2 pi|360) ; (pi|π|180)
+x: $\sin(x+2\pi)=\sin x$; $\tan(x+\pi)=\tan x$.
+w: $\pi$ for $\sin x$ and $2\pi$ for $\tan x$ || $2\pi$ for both || $\pi$ for both
+m: m1*
+
+Q: What are the amplitude and period of $y=3\sin(2x)$?
+A: Amplitude $3$, period $\pi$
+chk: kw :: 3 ; (pi|π)
+x: For $y=A\sin(Bx)$, the amplitude is $|A|$ and the period is $\dfrac{2\pi}{|B|}=\dfrac{2\pi}{2}=\pi$.
+w: Amplitude $2$, period $3\pi$ || Amplitude $3$, period $2\pi$ || Amplitude $6$, period $\pi$
+m: p1*
+
+Q: What is the period of $y=\cos\left(\dfrac{x}{3}\right)$?
+A: $6\pi$
+chk: expr :: 6*pi
+x: Period $=\dfrac{2\pi}{1/3}=6\pi$.
+w: $\dfrac{2\pi}{3}$ || $3\pi$ || $2\pi$
+m: p1
+
+Q: How does the graph of $y=\sin(x-\dfrac\pi3)$ differ from $y=\sin x$?
+A: It is shifted right by $\dfrac\pi3$.
+chk: kw :: (right|positive direction|later) ; (pi/3|π/3|60)
+x: Replacing $x$ by $x-c$ shifts a graph $c$ units to the right.
+w: It is shifted left by $\dfrac\pi3$ || It is shifted up by $\dfrac\pi3$ || It is stretched horizontally by $\dfrac\pi3$
+m: c2
+
+Q: Where are the vertical asymptotes of $y=\tan x$?
+A: $x=\dfrac\pi2+n\pi$
+chk: expr :: pi/2+n*pi
+x: $\tan x=\dfrac{\sin x}{\cos x}$ blows up wherever $\cos x=0$.
+w: $x=n\pi$ || $x=\dfrac{n\pi}{4}$ || $x=2n\pi$
+m: m1*
+
+Q: The function $y=A\sin(Bx+C)+D$: what do $A$, $B$, $C$ and $D$ control?
+A: $A$: amplitude; $B$: frequency (period $2\pi/B$); $C$: phase (horizontal shift $-C/B$); $D$: vertical shift.
+chk: kw :: (amplitude) ; (period|frequency) ; (phase|horizontal|shift) ; (vertical|midline|up)
+x: This form describes any sinusoid, e.g. simple harmonic motion $x(t)=A\sin(\omega t+\varphi)$.
+w: $A$: period; $B$: amplitude; $C$: vertical shift; $D$: phase || $A$: phase; $B$: vertical shift; $C$: amplitude; $D$: period || They have no standard meaning
+m: m1
+
+## Sine and cosine rules
+Q: State the sine rule for a triangle with sides $a,b,c$ opposite angles $A,B,C$.
+A: $\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}$
+chk: kw :: (a) ; (sin a|sin\(a\)|sinA) ; (sin b|sin\(b\)|sinB)
+x: Each ratio equals $2R$ where $R$ is the circumradius. Use it when you know an angle and its opposite side (AAS, ASA, or SSA).
+w: $\dfrac{a}{\cos A}=\dfrac{b}{\cos B}=\dfrac{c}{\cos C}$ || $a\sin A=b\sin B=c\sin C$ || $\dfrac{\sin a}{A}=\dfrac{\sin b}{B}=\dfrac{\sin c}{C}$
+m: m1*
+
+Q: State the cosine rule for the side $c$.
+A: $c^2=a^2+b^2-2ab\cos C$
+chk: expr :: c^2-(a^2+b^2-2*a*b*cos(C)) = 0
+x: A generalisation of Pythagoras (when $C=90^\circ$ the last term vanishes). Use it when you know SAS (two sides and the included angle) or SSS.
+w: $c^2=a^2+b^2+2ab\cos C$ || $c^2=a^2+b^2-2ab\sin C$ || $c=a+b-2ab\cos C$
+m: m1*
+
+Q: In triangle $ABC$, $a=7$, $b=10$ and $C=60^\circ$. Find $c$ (3 s.f.).
+A: $8.89$
+chk: num tol=0.5%
+calc: sqrt(7^2+10^2-2*7*10*cos(60*deg))
+x: $c^2=49+100-2(7)(10)\cos60^\circ=149-70=79$, so $c=\sqrt{79}\approx8.89$.
+w: $9.07$ || $12.2$ || $17.0$
+m: p2
+
+Q: In triangle $ABC$, $A=40^\circ$, $B=70^\circ$ and $a=8$. Find $b$ (3 s.f.).
+A: $11.7$
+chk: num tol=0.5%
+calc: 8*sin(70*deg)/sin(40*deg)
+x: $\dfrac{b}{\sin70^\circ}=\dfrac{8}{\sin40^\circ}$, so $b=\dfrac{8\sin70^\circ}{\sin40^\circ}=11.7$.
+w: $6.84$ || $8.00$ || $5.50$
+m: p2
+
+Q: In triangle $ABC$, $a=5$, $b=7$, $c=8$. Find angle $C$ (to the nearest degree).
+A: $82^\circ$
+chk: num u=deg tol=0.5%
+calc: acos((5^2+7^2-8^2)/(2*5*7))/deg
+x: $\cos C=\dfrac{a^2+b^2-c^2}{2ab}=\dfrac{25+49-64}{70}=\dfrac17$, so $C=\arccos\tfrac17\approx81.8^\circ\approx82^\circ$.
+w: $93^\circ$ || $38^\circ$ || $60^\circ$
+m: p3
+
+Q: When can the sine rule lead to two possible triangles (the ambiguous case)?
+A: In the SSA case, when the given angle is acute and the opposite side is shorter than the other given side but longer than the altitude.
+chk: kw :: (ssa|two sides and a non-included|non-included) ; (ambig|two|both)
+x: $\sin B=\dfrac{b\sin A}{a}$ can give $B$ and $180^\circ-B$; check whether the second angle fits within the $180^\circ$ total.
+w: Whenever the triangle is right-angled || In the SAS case || In the ASA case
+m: c3
+
+## Triangle area formulas
+Q: State the formula for the area of a triangle given two sides $a$, $b$ and the included angle $C$.
+A: $\text{Area}=\dfrac12ab\sin C$
+chk: expr :: a*b*sin(C)/2
+x: Because the altitude to side $a$ is $b\sin C$. It is the most useful general area formula in trigonometry.
+w: $\text{Area}=\dfrac12ab\cos C$ || $\text{Area}=ab\sin C$ || $\text{Area}=\dfrac12(a+b)\sin C$
+m: m1*
+
+Q: A triangle has sides $6$ and $8$ with an included angle of $30^\circ$. Find its area.
+A: $12$
+chk: num val=12
+calc: 0.5*6*8*sin(30*deg)
+x: $\tfrac12(6)(8)\sin30^\circ=24\cdot\tfrac12=12$.
+w: $24$ || $20.8$ || $6$
+m: p1
+
+Q: State Heron's formula for the area of a triangle with sides $a,b,c$.
+A: $\sqrt{s(s-a)(s-b)(s-c)}$ where $s=\dfrac{a+b+c}{2}$
+chk: kw :: (s) ; (s-a|s - a|s minus a) ; (s-b) ; (s-c)
+x: Use it when all three sides are known and no angle is given. $s$ is the semi-perimeter.
+w: $\dfrac12\sqrt{s(a+b+c)}$ || $\sqrt{(a+b+c)abc}$ || $s(s-a)(s-b)(s-c)$ without the root
+m: m1*
+
+Q: Find the area of a triangle with sides $13$, $14$ and $15$.
+A: $84$
+chk: num val=84
+calc: sqrt(21*(21-13)*(21-14)*(21-15))
+x: $s=21$; area $=\sqrt{21\cdot8\cdot7\cdot6}=\sqrt{7056}=84$.
+w: $91$ || $105$ || $42$
+m: p2
+
+Q: Find the area of an equilateral triangle of side $a$.
+A: $\dfrac{\sqrt3}{4}a^2$
+chk: expr :: sqrt(3)*a^2/4
+x: $\tfrac12a\cdot a\sin60^\circ=\tfrac12a^2\cdot\tfrac{\sqrt3}2=\dfrac{\sqrt3}4a^2$.
+w: $\dfrac{\sqrt3}{2}a^2$ || $\dfrac{a^2}{2}$ || $\dfrac{\sqrt3}{4}a$
+m: p2
+
+## Basic trigonometric limits
+Q: What is the standard limit of $\dfrac{\sin x}{x}$ as $x\to0$ (with $x$ in radians)?
+A: $1$
+chk: num val=1
+x: With $x$ in radians. It follows from the squeeze theorem and justifies the small-angle approximation $\sin x\approx x$.
+w: $0$ || $\infty$ || $\dfrac12$
+m: m1*
+
+Q: State $\displaystyle\lim_{x\to0}\dfrac{\tan x}{x}$.
+A: $1$
+chk: num val=1
+x: $\dfrac{\tan x}x=\dfrac{\sin x}{x}\cdot\dfrac1{\cos x}\to1\cdot1=1$.
+w: $0$ || $\infty$ || $\dfrac{\pi}{2}$
+m: m1
+
+Q: Evaluate $\displaystyle\lim_{x\to0}\dfrac{\sin5x}{x}$.
+A: $5$
+chk: num val=5
+x: $\dfrac{\sin5x}{x}=5\cdot\dfrac{\sin5x}{5x}\to5$.
+w: $1$ || $\dfrac15$ || $0$
+m: p1
+
+Q: Evaluate $\displaystyle\lim_{x\to0}\dfrac{1-\cos x}{x}$.
+A: $0$
+chk: num val=0
+x: $\dfrac{1-\cos x}{x}=\dfrac{1-\cos x}{x^2}\cdot x\to\dfrac12\cdot0=0$.
+w: $1$ || $\dfrac12$ || $\infty$
+m: p2
+
+Q: State the small-angle approximations for $\sin\theta$, $\cos\theta$ and $\tan\theta$ (in radians).
+A: $\sin\theta\approx\theta$, $\tan\theta\approx\theta$, $\cos\theta\approx1-\dfrac{\theta^2}{2}$
+chk: kw :: (sin) ; (theta|θ) ; (1-|1 minus) ; (theta\^2|θ\^2|theta squared|2)
+x: Valid for $|\theta|\lesssim0.2$ rad (about $11^\circ$). They are used throughout physics: pendulums, diffraction, optics.
+w: $\sin\theta\approx1$, $\tan\theta\approx0$, $\cos\theta\approx\theta$ || $\sin\theta\approx\theta^2$, $\cos\theta\approx\theta$, $\tan\theta\approx1$ || $\sin\theta\approx\cos\theta\approx\tan\theta\approx0$
+m: m1*

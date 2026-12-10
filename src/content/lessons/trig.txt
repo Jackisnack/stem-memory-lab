@@ -1,0 +1,272 @@
+// Instructional lessons: Trigonometry
+
+## trig | Degrees and radians
+L: Radians measure angle by arc length
+why: One radian is the angle that cuts an arc as long as the radius. A full turn is the circumference, $2\pi$ radii.
+rule: $180^\circ=\pi$ rad
+eg: Convert $135^\circ$ to radians.
+step: Choose the factor :: Degrees to radians: multiply by $\dfrac{\pi}{180}$.
+step: Multiply :: $\dfrac{135\pi}{180}$.
+step: Simplify :: Divide by $45$: $\dfrac{3\pi}{4}$.
+warn: The factor that cancels your unit is the right one: radians to degrees is $\times\dfrac{180}{\pi}$.
+try: Convert $\dfrac{2\pi}{3}$ radians to degrees.
+ans: $120^\circ$
+chk: num val=120
+alt: 120
+sol: $\dfrac{2\pi}{3}\cdot\dfrac{180}{\pi}=120$.
+
+## trig | Sine, cosine and tangent
+L: Three ratios of a right triangle
+why: In similar right triangles the side ratios depend only on the angle, so an angle and one side give you the others.
+rule: $\sin\theta=\dfrac{\text{opp}}{\text{hyp}}$, $\cos\theta=\dfrac{\text{adj}}{\text{hyp}}$, $\tan\theta=\dfrac{\text{opp}}{\text{adj}}$
+eg: A $10$ m ramp makes $30^\circ$ with the ground. How high does it rise?
+step: Label the sides from the angle :: The ramp is the hypotenuse; the height is opposite.
+step: Choose the ratio with those two :: Opposite and hypotenuse means sine.
+step: Rearrange :: $h=10\sin30^\circ$.
+step: Evaluate :: $h=10\times0.5=5$ m.
+warn: "Opposite" and "adjacent" depend on which angle you are looking from.
+try: A right triangle has opposite side $3$ and adjacent side $4$. What is $\sin\theta$?
+ans: $\dfrac35$
+chk: num val=0.6
+alt: 3/5
+sol: The hypotenuse is $\sqrt{9+16}=5$, so $\sin\theta=\dfrac35$.
+
+## trig | Reciprocal trigonometric functions
+L: sec, csc and cot are flips
+why: They name the reciprocals of the three basic ratios, which tidies many identities.
+rule: $\sec=\dfrac1{\cos}$, $\csc=\dfrac1{\sin}$, $\cot=\dfrac1{\tan}=\dfrac{\cos}{\sin}$
+eg: Evaluate $\csc 30^\circ+\sec 60^\circ$.
+step: Rewrite with sin and cos :: $\dfrac{1}{\sin30^\circ}+\dfrac{1}{\cos60^\circ}$.
+step: Insert exact values :: $\sin30^\circ=\cos60^\circ=\dfrac12$.
+step: Take reciprocals :: $2+2=4$.
+warn: Each pair has exactly one "co": secant goes with cosine, cosecant with sine.
+try: Evaluate $\sec 45^\circ$ exactly.
+ans: $\sqrt2$
+chk: expr :: sqrt(2)
+sol: $\dfrac{1}{\sqrt2/2}=\sqrt2$.
+
+## trig | Special triangles
+L: Two triangles give all the exact values
+why: Half a square and half an equilateral triangle have side ratios you can reconstruct in seconds.
+rule: $45$–$45$–$90$: $1:1:\sqrt2$. $30$–$60$–$90$: $1:\sqrt3:2$
+eg: Derive $\sin60^\circ$ and $\cos60^\circ$.
+step: Start with an equilateral triangle :: Take side $2$; all angles are $60^\circ$.
+step: Cut it in half :: You get a right triangle with hypotenuse $2$ and base $1$.
+step: Find the height :: $\sqrt{4-1}=\sqrt3$.
+step: Read the ratios :: $\sin60^\circ=\dfrac{\sqrt3}{2}$, $\cos60^\circ=\dfrac12$.
+warn: In the $30$–$60$–$90$ triangle the shortest side is opposite $30^\circ$.
+try: A $45$–$45$–$90$ triangle has legs $5$. How long is the hypotenuse?
+ans: $5\sqrt2$
+chk: expr :: 5*sqrt(2)
+sol: Hypotenuse = leg × $\sqrt2$.
+
+## trig | Unit circle
+L: Angles as points on a circle
+why: A right triangle only covers angles below $90^\circ$. The unit circle extends sine and cosine to every angle.
+rule: the point at angle $\theta$ is $(\cos\theta,\ \sin\theta)$
+eg: Find $\cos150^\circ$ and $\sin150^\circ$.
+step: Locate the quadrant :: $150^\circ$ is in quadrant II (top left).
+step: Find the reference angle :: $180^\circ-150^\circ=30^\circ$.
+step: Take the sizes from 30° :: $\dfrac{\sqrt3}{2}$ and $\dfrac12$.
+step: Add the signs from the quadrant :: x is negative, y positive: $\cos=-\dfrac{\sqrt3}{2}$, $\sin=\dfrac12$.
+warn: Cosine is the **x**-coordinate, sine the **y**-coordinate.
+try: What is $\sin270^\circ$?
+ans: $-1$
+chk: num val=-1
+sol: The point at $270^\circ$ is $(0,-1)$.
+
+## trig | Standard angles and their exact values
+L: Reference angle plus sign
+why: You need only the first-quadrant table; every other standard angle is a reflection of it.
+rule: sin: $\tfrac12,\tfrac{\sqrt2}2,\tfrac{\sqrt3}2$ at $30^\circ,45^\circ,60^\circ$; cos is the reverse order
+eg: Evaluate $\cos\dfrac{5\pi}{4}$.
+step: Convert if it helps :: $\dfrac{5\pi}{4}=225^\circ$.
+step: Quadrant :: III, where cosine is negative.
+step: Reference angle :: $225^\circ-180^\circ=45^\circ$.
+step: Combine :: $-\dfrac{\sqrt2}{2}$.
+warn: Quadrant signs: all positive (I), sine (II), tangent (III), cosine (IV).
+try: Evaluate $\tan 120^\circ$ exactly.
+ans: $-\sqrt3$
+chk: expr :: -sqrt(3)
+sol: Reference angle $60^\circ$, quadrant II where tangent is negative.
+
+## trig | Pythagorean identity
+L: Pythagoras on the unit circle
+why: The point $(\cos\theta,\sin\theta)$ is at distance $1$ from the origin, which is Pythagoras' theorem.
+rule: $\sin^2\theta+\cos^2\theta=1$
+eg: If $\cos\theta=-\dfrac{5}{13}$ with $\theta$ in quadrant II, find $\sin\theta$.
+step: Rearrange the identity :: $\sin^2\theta=1-\cos^2\theta$.
+step: Substitute :: $1-\dfrac{25}{169}=\dfrac{144}{169}$.
+step: Take the root :: $\sin\theta=\pm\dfrac{12}{13}$.
+step: Choose the sign from the quadrant :: Sine is positive in quadrant II: $\dfrac{12}{13}$.
+warn: The square root has two signs; the quadrant decides.
+try: $\sin\theta=\dfrac35$ and $\theta$ is acute. Find $\cos\theta$.
+ans: $\dfrac45$
+chk: num val=0.8
+alt: 4/5
+sol: $\cos^2\theta=1-\dfrac9{25}=\dfrac{16}{25}$.
+
+## trig | Fundamental trigonometric identities
+L: Rewrite everything in sin and cos
+why: When an expression looks complicated, converting to sine and cosine usually reveals what cancels.
+rule: $\tan=\dfrac{\sin}{\cos}$, $1+\tan^2=\sec^2$, $1+\cot^2=\csc^2$
+eg: Simplify $\dfrac{\tan\theta}{\sec\theta}$.
+step: Rewrite both :: $\dfrac{\sin\theta/\cos\theta}{1/\cos\theta}$.
+step: Divide by flipping :: $\dfrac{\sin\theta}{\cos\theta}\cdot\cos\theta$.
+step: Cancel :: $\sin\theta$.
+warn: Get the other Pythagorean identities by dividing $\sin^2+\cos^2=1$ by $\cos^2$ or $\sin^2$.
+try: Simplify $(1-\sin^2\theta)\sec\theta$.
+ans: $\cos\theta$
+chk: expr :: cos(theta)
+sol: $\cos^2\theta\cdot\dfrac{1}{\cos\theta}=\cos\theta$.
+
+## trig | Angle addition and subtraction formulas
+L: Split an angle into known ones
+why: $\sin(A+B)$ is not $\sin A+\sin B$; these formulas say what it really is.
+rule: $\sin(A\pm B)=\sin A\cos B\pm\cos A\sin B$; $\cos(A\pm B)=\cos A\cos B\mp\sin A\sin B$
+eg: Find $\sin75^\circ$ exactly.
+step: Split into standard angles :: $75^\circ=45^\circ+30^\circ$.
+step: Apply the formula :: $\sin45^\circ\cos30^\circ+\cos45^\circ\sin30^\circ$.
+step: Insert values :: $\dfrac{\sqrt2}{2}\cdot\dfrac{\sqrt3}{2}+\dfrac{\sqrt2}{2}\cdot\dfrac12$.
+step: Combine :: $\dfrac{\sqrt6+\sqrt2}{4}$.
+warn: In the cosine formula the sign is the opposite of the one inside the bracket.
+try: Find $\cos75^\circ$ exactly.
+ans: $\dfrac{\sqrt6-\sqrt2}{4}$
+chk: expr :: (sqrt(6)-sqrt(2))/4
+sol: $\cos45^\circ\cos30^\circ-\sin45^\circ\sin30^\circ$.
+
+## trig | Double-angle formulas
+L: Set both angles equal
+why: Putting $B=A$ in the addition formulas gives formulas for $2A$.
+rule: $\sin2A=2\sin A\cos A$; $\cos2A=\cos^2A-\sin^2A=1-2\sin^2A=2\cos^2A-1$
+eg: $\sin\theta=\dfrac35$, $\theta$ acute. Find $\sin2\theta$.
+step: Find the missing ratio :: $\cos\theta=\dfrac45$.
+step: Apply the formula :: $2\sin\theta\cos\theta$.
+step: Compute :: $2\cdot\dfrac35\cdot\dfrac45=\dfrac{24}{25}$.
+warn: $\sin2\theta\ne2\sin\theta$.
+try: $\cos\theta=\dfrac13$. Find $\cos2\theta$.
+ans: $-\dfrac79$
+chk: num val=-7/9
+alt: -7/9
+sol: $2\cdot\dfrac19-1=-\dfrac79$.
+
+## trig | Half-angle formulas
+L: Run the cos 2A formula backwards
+why: Solving $\cos\theta=1-2\sin^2\frac\theta2$ for the sine gives the half angle.
+rule: $\sin^2\dfrac\theta2=\dfrac{1-\cos\theta}{2}$, $\cos^2\dfrac\theta2=\dfrac{1+\cos\theta}{2}$
+eg: Find $\cos15^\circ$.
+step: Double the angle :: $15^\circ$ is half of $30^\circ$.
+step: Apply the formula :: $\cos^2 15^\circ=\dfrac{1+\sqrt3/2}{2}$.
+step: Tidy :: $\dfrac{2+\sqrt3}{4}$.
+step: Take the root with the right sign :: Quadrant I, so $\dfrac{\sqrt{2+\sqrt3}}{2}$.
+warn: The sign of the root depends on the quadrant of the **half** angle.
+try: If $\cos\theta=\dfrac{7}{25}$ and $\theta$ is acute, find $\sin\dfrac\theta2$.
+ans: $\dfrac35$
+chk: num val=0.6
+alt: 3/5
+sol: $\dfrac{1-7/25}{2}=\dfrac{9}{25}$.
+
+## trig | Sum-to-product and product-to-sum identities
+L: Add or subtract the addition formulas
+why: These come from adding two addition formulas, so you can rebuild them rather than memorise them.
+rule: $\sin A\cos B=\tfrac12[\sin(A+B)+\sin(A-B)]$
+eg: Write $\sin5x\cos3x$ as a sum.
+step: Recall where it comes from :: $\sin(A+B)+\sin(A-B)=2\sin A\cos B$.
+step: Identify A and B :: $A=5x$, $B=3x$.
+step: Substitute :: $\tfrac12(\sin8x+\sin2x)$.
+warn: Don't forget the factor $\tfrac12$.
+try: Write $2\cos A\cos B$ as a sum of cosines.
+ans: $\cos(A-B)+\cos(A+B)$
+chk: expr vars=A,B :: cos(A-B)+cos(A+B)
+sol: Adding the two cosine addition formulas cancels the sine terms.
+
+## trig | Graphs and periodicity
+L: Read amplitude, period and shift
+why: Every sinusoid is the basic wave stretched and moved.
+rule: $y=a\sin(bx+c)+d$: amplitude $|a|$, period $\dfrac{2\pi}{|b|}$, midline $y=d$
+eg: Describe $y=3\sin(2x)+1$.
+step: Amplitude :: $|a|=3$.
+step: Period :: $2\pi/2=\pi$.
+step: Midline :: $y=1$.
+step: Range :: From $1-3=-2$ to $1+3=4$.
+warn: A larger $b$ gives a **shorter** period. Tangent has period $\pi/|b|$.
+try: What is the period of $\cos(4x)$?
+ans: $\dfrac\pi2$
+chk: expr :: pi/2
+sol: $\dfrac{2\pi}{4}=\dfrac\pi2$.
+
+## trig | Inverse trigonometric functions
+L: From ratio back to angle
+why: $\arcsin$ asks which angle has this sine. Many angles do, so one standard range is chosen.
+rule: $\arcsin\in[-90^\circ,90^\circ]$, $\arccos\in[0^\circ,180^\circ]$, $\arctan\in(-90^\circ,90^\circ)$
+eg: Find $\arccos\left(-\dfrac12\right)$.
+step: Ask the question :: Which angle has cosine $-\frac12$?
+step: Find the reference angle :: $\cos60^\circ=\dfrac12$.
+step: Place it in the allowed range :: Negative cosine within $[0,180^\circ]$ is quadrant II: $120^\circ$.
+warn: $\sin^{-1}x$ means $\arcsin x$, not $\dfrac{1}{\sin x}$.
+try: Find $\arctan(-1)$ in degrees.
+ans: $-45^\circ$
+chk: num val=-45
+alt: -45
+sol: $\tan45^\circ=1$ and arctan keeps the answer between $-90^\circ$ and $90^\circ$.
+
+## trig | Trigonometric equations
+L: Find every solution in the interval
+why: The calculator gives one angle; symmetry of the circle gives the others.
+rule: $\sin x=k$: $x=\alpha,\ \pi-\alpha$; $\cos x=k$: $x=\alpha,\ 2\pi-\alpha$ (then add multiples of $2\pi$)
+eg: Solve $2\sin x-1=0$ for $0\le x<2\pi$.
+step: Isolate the function :: $\sin x=\dfrac12$.
+step: Principal value :: $\alpha=\dfrac\pi6$.
+step: Second solution by symmetry :: $\pi-\dfrac\pi6=\dfrac{5\pi}{6}$.
+step: Check the interval :: Both lie in $[0,2\pi)$.
+warn: Do not stop after the first angle, and do not divide by a function that might be zero.
+try: Solve $\cos x=0$ for $0\le x<2\pi$.
+ans: $\dfrac\pi2,\ \dfrac{3\pi}{2}$
+chk: list :: pi/2, 3*pi/2
+sol: The x-coordinate is zero at the top and bottom of the circle.
+
+## trig | Sine and cosine rules
+L: Choose the right rule
+why: These solve triangles with no right angle. Which one you need depends on what you know.
+rule: $\dfrac{a}{\sin A}=\dfrac{b}{\sin B}$; $c^2=a^2+b^2-2ab\cos C$
+eg: Two sides $5$ and $8$ enclose $60^\circ$. Find the third side.
+step: Identify the data :: Two sides and the angle **between** them: cosine rule.
+step: Substitute :: $c^2=25+64-2\cdot5\cdot8\cdot\cos60^\circ$.
+step: Evaluate :: $c^2=89-40=49$.
+step: Root :: $c=7$.
+warn: Use the sine rule when you know a side together with its opposite angle.
+try: A triangle has sides $3$, $5$, $7$. Find the largest angle in degrees.
+ans: $120^\circ$
+chk: num val=120
+alt: 120
+sol: $\cos C=\dfrac{9+25-49}{30}=-\dfrac12$.
+
+## trig | Triangle area formulas
+L: Pick the formula that fits the data
+why: Base and height, two sides and an angle, or three sides each have their own formula.
+rule: $\tfrac12bh$; $\tfrac12ab\sin C$; Heron $\sqrt{s(s-a)(s-b)(s-c)}$ with $s=\tfrac{a+b+c}{2}$
+eg: Find the area of a triangle with sides $13$, $14$, $15$.
+step: Only sides are known :: Use Heron.
+step: Semi-perimeter :: $s=21$.
+step: Substitute :: $\sqrt{21\cdot8\cdot7\cdot6}=\sqrt{7056}$.
+step: Evaluate :: $84$.
+warn: In $\tfrac12ab\sin C$ the angle must be the one between $a$ and $b$.
+try: Two sides $6$ and $10$ enclose $30^\circ$. Find the area.
+ans: $15$
+chk: num val=15
+sol: $\tfrac12\cdot6\cdot10\cdot\tfrac12=15$.
+
+## trig | Basic trigonometric limits
+L: Small angles look like their sine
+why: Near zero, $\sin x\approx x$ (in radians). That single fact drives the standard limits.
+rule: $\lim_{x\to0}\dfrac{\sin x}{x}=1$
+eg: Find $\displaystyle\lim_{x\to0}\dfrac{\sin 3x}{x}$.
+step: Match the angle :: We want $3x$ underneath.
+step: Multiply by 3/3 :: $3\cdot\dfrac{\sin3x}{3x}$.
+step: Apply the limit :: $\dfrac{\sin3x}{3x}\to1$, so the limit is $3$.
+warn: The angle must be in radians.
+try: Find $\displaystyle\lim_{x\to0}\dfrac{\sin 5x}{2x}$.
+ans: $\dfrac52$
+chk: num val=2.5
+alt: 5/2
+sol: $\dfrac52\cdot\dfrac{\sin5x}{5x}\to\dfrac52$.

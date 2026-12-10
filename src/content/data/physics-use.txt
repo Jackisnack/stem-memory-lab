@@ -1,0 +1,540 @@
+// "When and how do I use this?" cards for the physics subjects: choosing the right law, spotting its conditions, and the usual traps.
+# em
+
+## Electric charge
+Q: Two identical conducting spheres, one carrying $+6\ \mathrm{\mu C}$ and one neutral, touch and are separated. How should you find the charge on each, and what is it?
+A: Conservation of charge: the total is shared equally, so each has $+3\ \mathrm{\mu C}$.
+chk: kw :: (3) ; (mu|µ|micro|uc|c)
+x: Identical conductors share the total charge equally on contact: $(6+0)/2=3\ \mathrm{\mu C}$. Use charge conservation, not Coulomb's law, for contact problems.
+w: Each has $+6\ \mathrm{\mu C}$ || One keeps $+6\ \mathrm{\mu C}$ and the other stays neutral || Each has $-3\ \mathrm{\mu C}$
+m: c1
+
+## Coulomb's law
+Q: When is Coulomb's law $F=k\,|q_1q_2|/r^2$ valid, and what must you do with the signs?
+A: For point (or spherically symmetric) charges at rest; use magnitudes for $F$ and decide attraction or repulsion from the signs.
+chk: kw :: (point|spher) ; (sign|attract|repel)
+x: Coulomb's law is the electrostatic force between point charges. Compute the size with $|q_1q_2|$, then say attractive (opposite signs) or repulsive (like signs). For several charges, add the force *vectors* (superposition).
+w: For any two charged objects at any distance, regardless of shape || Only for charges that are moving in straight lines || For neutral objects as well, with a sign error
+m: c2
+
+## Electric fields and potential
+Q: A problem gives a point charge and asks for the field at a distance. When do you use $E=kQ/r^2$, and when $E=V/d$?
+A: $E=kQ/r^2$ for a point charge; $E=V/d$ for the uniform field between parallel plates.
+chk: kw :: (point) ; (plate|uniform|parallel)
+x: Field geometry decides the formula: the radial field of a point charge falls as $1/r^2$, while parallel plates give a uniform field $V/d$. Potential, in contrast, falls as $1/r$ for a point charge.
+w: $E=kQ/r^2$ between plates and $E=V/d$ around a point charge || Both formulas are interchangeable in every situation || $E=V/d$ only works in a vacuum
+m: c2
+
+## Electric potential energy
+Q: A charge moves between two points in an electric field. Why is it usually easier to use energy ($W=q\Delta V$) than forces?
+A: The field is conservative: the work depends only on the end points, so you avoid integrating a changing force.
+chk: kw :: (conservat|path|end|only on) ; (potential|energy|work|force)
+x: Electrostatic force is conservative, so $W=q\Delta V$ depends only on the start and end potentials, whatever the path. Energy conservation ($qV=\tfrac12mv^2$) then gives speeds directly.
+w: Forces are never defined in electric fields || Energy depends on the path taken, so forces are unreliable || Potential energy only applies to positive charges
+m: c2
+
+## Capacitance
+Q: How do you decide whether to add capacitances or add their reciprocals?
+A: Parallel capacitors add directly ($C=C_1+C_2$); series capacitors add reciprocals ($1/C=1/C_1+1/C_2$).
+chk: kw :: (parallel) ; (add|sum) ; (series) ; (reciprocal|inverse|1/)
+x: Parallel capacitors share the same voltage, so charges (and capacitances) add. Series capacitors carry the same charge, so voltages add and reciprocals add. It is the *opposite* of resistors.
+w: Series capacitors add directly and parallel ones add reciprocals || Both add reciprocals || Both add directly
+m: c2*
+
+## Current, voltage and resistance
+Q: A uniform wire has its length doubled and its radius halved. By what factor does its resistance change?
+A: $8$
+chk: num val=8
+x: $R=\rho L/A$ with $A=\pi r^2$. Doubling $L$ gives $\times2$; halving $r$ makes $A$ a quarter, giving $\times4$. Total: $2\times4=8$.
+w: $4$ || $2$ || $16$
+m: c3
+
+## Ohm's law
+Q: A lamp's current is not proportional to the voltage across it. Does that mean it breaks the law $V=IR$?
+A: No; the definition $R=V/I$ always holds, but the lamp is non-ohmic because $R$ changes with temperature.
+chk: kw :: (no|not|doesn) ; (non-ohmic|nonohmic|not ohmic|temperature|resistance (change|vary))
+x: Ohm's law in the strict sense says $R$ is *constant*. A filament heats up and its resistance rises, so $I$–$V$ is curved. $V=IR$ still defines the resistance at each instant.
+w: Yes, the lamp violates conservation of energy || Yes, so $V=IR$ can never be used for lamps || No, because lamps have zero resistance
+m: c2
+
+## Series and parallel circuits
+Q: Two bulbs are wired in parallel across a battery. If one bulb burns out, what happens to the other, and why?
+A: It keeps its brightness, because each parallel branch has the full battery voltage independently.
+chk: kw :: (same|unchang|keeps|stays|still|unaffected) ; (voltage|branch|independent)
+x: Parallel branches each see the full supply voltage, so one branch opening does not change the others. (In series, one break stops everything.)
+w: It goes out because current must pass through both bulbs || It gets brighter because the total current rises through it || It dims because the voltage halves
+m: c2
+
+## Kirchhoff's laws
+Q: Which conservation law underlies Kirchhoff's current law, and which underlies the voltage law?
+A: Current law: conservation of charge; voltage law: conservation of energy.
+chk: kw :: (current) ; (charge) ; (voltage|loop) ; (energy)
+x: At a junction charge cannot accumulate, so $\sum I_\text{in}=\sum I_\text{out}$. Around a closed loop a unit charge returns to its starting potential, so $\sum\Delta V=0$.
+w: Current law: conservation of energy; voltage law: conservation of charge || Both come from conservation of momentum || Current law: Ohm's law; voltage law: Coulomb's law
+m: m2
+
+## Electrical power
+Q: You need the power in a resistor. When do you pick $P=I^2R$ and when $P=V^2/R$?
+A: Use $I^2R$ when the current is known or shared (series); use $V^2/R$ when the voltage is known or shared (parallel).
+chk: kw :: (current|series) ; (voltage|parallel)
+x: In series the same current flows through each resistor, so $I^2R$ compares them easily (largest $R$ dissipates most). In parallel the same voltage is across each, so $V^2/R$ applies (smallest $R$ dissipates most).
+w: Always use $P=V^2/R$ || Use $I^2R$ in parallel and $V^2/R$ in series || The two give different answers depending on the formula chosen
+m: c3
+
+## Magnetic fields
+Q: Which formula gives the magnetic field of (a) a long straight wire and (b) a long solenoid, and how does each depend on distance?
+A: (a) $B=\mu_0I/2\pi r$, falling as $1/r$; (b) $B=\mu_0nI$, uniform inside and independent of position.
+chk: kw :: (mu_0|mu0|μ0|µ0) ; (1/r|inverse|falls|decreas) ; (uniform|constant|indep)
+x: A straight wire's field circles it and falls as $1/r$. Inside an ideal solenoid the field is uniform, set only by turns per metre $n$ and current.
+w: Both fall as $1/r^2$ || (a) $B=\mu_0nI$, (b) $B=\mu_0I/2\pi r$ || Both are uniform everywhere in space
+m: c3
+
+## Magnetic forces
+Q: A charged particle enters a uniform magnetic field. Why does the field do no work on it, and what path results?
+A: The force is always perpendicular to the velocity, so speed is constant and the path is a circle (or helix).
+chk: kw :: (perpendicular|right angle|90) ; (circle|circular|helix|helical|spiral)
+x: $\vec F=q\vec v\times\vec B$ is perpendicular to $\vec v$, so it changes direction but not speed; it supplies the centripetal force, giving radius $r=mv/qB$.
+w: The force is parallel to the velocity so the particle speeds up in a straight line || The field does positive work, increasing kinetic energy || The path is a parabola
+m: c3
+
+## Electromagnetic induction
+Q: When does a changing magnetic situation induce an emf in a loop, and what are the three ways to change the flux?
+A: Whenever the flux $\Phi=BA\cos\theta$ changes: by changing $B$, the area $A$ or the angle $\theta$.
+chk: kw :: (b|field) ; (area) ; (angle|orient)
+x: Induction needs a *changing* flux, not just a large field. Change $B$ (moving a magnet), $A$ (stretching the loop) or $\theta$ (rotating it - the basis of generators).
+w: Only when a strong constant field passes through the loop || Only when current already flows in the loop || Only when the loop is made of iron
+m: c2
+
+## Faraday's law
+Q: How do you find the average induced emf in an $N$-turn coil from flux readings at two times?
+A: $|\varepsilon|=N\,\Delta\Phi/\Delta t$: take the change in flux, divide by the time, and multiply by the number of turns.
+chk: kw :: (change|delta|Δ|difference) ; (flux) ; (time|dt) ; (turn|n)
+x: Each turn contributes the same emf, so they add: $\varepsilon=-N\,\dfrac{\Delta\Phi}{\Delta t}$. Use the *change* in flux over the elapsed time, not the flux itself.
+w: Multiply the flux by the time and divide by $N$ || Use the final flux only, divided by $N$ || Add the two flux readings and divide by the time
+m: c2
+
+## Lenz's law
+Q: How do you use Lenz's law to find the direction of an induced current?
+A: The induced current's own field opposes the change in flux that caused it.
+chk: kw :: (oppos|against|resist) ; (change) ; (flux|field)
+x: If flux increases, the induced field points opposite to it; if flux decreases, the induced field points the same way as the original. Then use the right-hand rule to get the current direction. It is energy conservation: induction resists the change.
+w: The induced field always points the same direction as the original field || The induced current flows to increase the flux || The induced current has no definite direction
+m: c2
+
+## Electromagnetic waves
+Q: How do you find the wavelength of an electromagnetic wave from its frequency, and what stays the same in different media?
+A: $\lambda=c/f$ in vacuum (or $v/f$ in a medium); the frequency is unchanged when the wave enters another medium.
+chk: kw :: (c/f|c over f|speed) ; (frequency) ; (same|unchang|constant)
+x: $c=f\lambda$. Entering glass slows the wave ($v=c/n$) and shortens $\lambda$, but $f$ is set by the source and does not change.
+w: The wavelength stays fixed and the frequency changes || Both frequency and wavelength stay fixed || $\lambda=cf$
+m: c2
+
+# waves
+
+## Wave properties
+Q: How do you tell a transverse wave from a longitudinal wave, and give an example of each?
+A: Transverse: oscillation perpendicular to the direction of travel (light, string); longitudinal: oscillation parallel to it (sound).
+chk: kw :: (perpendicular|right angle|at 90) ; (parallel|along) ; (sound|light|string)
+x: Compare the direction of particle motion with the direction of energy travel. Sound is a series of compressions and rarefactions along the direction of travel; light and string waves oscillate sideways.
+w: Transverse waves need a medium and longitudinal waves do not || Sound is transverse and light is longitudinal || There is no difference apart from the speed
+m: m2
+
+## Frequency, wavelength and period
+Q: A problem gives a graph of displacement against time and another of displacement against position. Which one gives the period and which the wavelength?
+A: The displacement–time graph gives the period; the displacement–position graph gives the wavelength.
+chk: kw :: (time) ; (period) ; (position|distance) ; (wavelength)
+x: Time on the horizontal axis: one full cycle is $T$. Position on the horizontal axis: one full cycle is $\lambda$. Then $v=\lambda/T$.
+w: The time graph gives the wavelength and the position graph the period || Both graphs give the amplitude only || Both graphs give the period
+m: c2
+
+## Wave speed
+Q: A wave moves from one medium into another. Which of $f$, $\lambda$, $v$ change, and which relationship do you use?
+A: $v$ and $\lambda$ change but $f$ does not; use $v=f\lambda$.
+chk: kw :: (frequency|f) ; (same|unchang|constant) ; (v=f|fλ|f lambda|f\*lambda|f\*λ)
+x: The source fixes the frequency. The medium fixes the speed. So the wavelength must adjust: $\lambda=v/f$.
+w: $f$ and $v$ change but $\lambda$ stays the same || All three stay the same || $f$ and $\lambda$ change but $v$ stays the same
+m: c2
+
+## Superposition
+Q: Two waves overlap at a point. How do you find the resultant displacement?
+A: Add the individual displacements at that instant (algebraically, with signs).
+chk: kw :: (add|sum) ; (displacement)
+x: The principle of superposition: the resultant displacement is the sum of the individual displacements. Waves then pass through each other unchanged.
+w: Multiply the displacements || Take the larger of the two displacements || Average the two amplitudes
+m: c1
+
+## Interference
+Q: In a double-slit set-up, how do you decide whether a point on the screen is bright or dark?
+A: Check the path difference: whole number of wavelengths gives a bright fringe, odd number of half-wavelengths gives a dark one.
+chk: kw :: (path difference) ; (whole|integer|n\\*λ|nλ|m\\*λ|mλ) ; (half)
+x: Constructive interference needs $\Delta=m\lambda$; destructive needs $\Delta=(m+\tfrac12)\lambda$. For small angles the fringe spacing is $\lambda L/d$.
+w: Bright if the path difference is half a wavelength || Bright if the path difference is zero only || Dark if the waves have equal amplitude
+m: c2
+
+## Standing waves
+Q: To find the allowed frequencies of a pipe, how do you decide between $f_n=nv/2L$ and $f_n=nv/4L$?
+A: Open at both ends (or a string fixed at both): $nv/2L$ with all integers; closed at one end: $nv/4L$ with odd $n$ only.
+chk: kw :: (both|string|open) ; (one end|closed) ; (odd)
+x: Count the ends. Two nodes (string) or two antinodes (open–open pipe) fit $L=n\lambda/2$. A pipe closed at one end has a node at one end and an antinode at the other: $L=n\lambda/4$ with $n$ odd.
+w: Closed pipes have all harmonics and open pipes only odd ones || Both pipe types give $nv/2L$ with all integers || The formula depends only on the length, not the ends
+m: c3
+
+## Sound
+Q: A source moves towards you. Which way does the observed frequency change and why?
+A: It rises, because the wavefronts are compressed and arrive more often.
+chk: kw :: (rise|increas|higher|up) ; (compress|more often|shorter|bunch)
+x: The Doppler effect: approaching source gives $f'=f\,v/(v-v_s)>f$. Receding gives $f'=f\,v/(v+v_s)<f$.
+w: It falls, because the sound travels more slowly || It stays the same because the speed of sound is constant || It becomes louder but the pitch is unchanged
+m: c2
+
+## Reflection and refraction
+Q: When light goes into a denser medium, which way does it bend and how do $v$ and $\lambda$ change?
+A: Towards the normal; its speed and wavelength decrease while its frequency stays the same.
+chk: kw :: (toward|towards) ; (normal) ; (decreas|slower|smaller|reduce)
+x: Higher $n$ means lower $v=c/n$. The ray bends towards the normal, and $\lambda=\lambda_0/n$ shrinks while $f$ is fixed by the source.
+w: Away from the normal, with a higher speed || Towards the normal, with a higher speed || It does not bend because the frequency is constant
+m: c2
+
+## Snell's law
+Q: You are given $n_1$, $n_2$ and $\theta_1$. How do you decide whether refraction or total internal reflection happens?
+A: Compute $\sin\theta_2=(n_1/n_2)\sin\theta_1$; if this exceeds $1$ there is total internal reflection.
+chk: kw :: (sin) ; (greater than 1|exceeds 1|more than 1|>1|above 1|larger than 1) ; (total internal|reflection|no refraction)
+x: Total internal reflection needs light going from higher to lower $n$ at an angle beyond the critical angle $\theta_c=\arcsin(n_2/n_1)$. If $\sin\theta_2>1$ there is no real refraction angle.
+w: There is always refraction, whatever the angle || Total internal reflection occurs when $\sin\theta_2=0$ || Total internal reflection happens when light enters a denser medium
+m: c3
+
+## Lenses and mirrors
+Q: How do you use the thin-lens equation correctly with sign conventions?
+A: $1/f=1/d_o+1/d_i$ with $f>0$ for converging lenses; a positive $d_i$ means a real image, a negative one means a virtual image.
+chk: kw :: (1/f|1 over f) ; (positive|\\+) ; (real) ; (negative|\\-) ; (virtual)
+x: With real objects $d_o>0$. A converging lens has $f>0$. Real images are formed on the far side ($d_i>0$) and are inverted; virtual images ($d_i<0$) are upright and on the same side as the object.
+w: A positive image distance always means a virtual image || $f$ is always negative for converging lenses || Use $f=d_o+d_i$ for all lenses
+m: c3
+
+## Diffraction
+Q: How do slit width and wavelength affect how much a wave spreads after passing through a gap?
+A: Diffraction is strongest when the gap is comparable to or smaller than the wavelength; a narrower slit or longer wavelength spreads more.
+chk: kw :: (narrow|smaller|comparable|similar) ; (wavelength) ; (spread|diffract)
+x: The first single-slit minimum is at $\sin\theta=\lambda/a$. Large $\lambda/a$ gives a wide spread; if $a\gg\lambda$ the wave barely spreads.
+w: A wider slit spreads the wave more || Wavelength has no effect on diffraction || Only particles diffract, not waves
+m: c2
+
+## Electromagnetic spectrum
+Q: Rank radio waves, visible light and X-rays in order of increasing photon energy.
+A: Radio waves, then visible light, then X-rays.
+chk: kw :: (radio) ; (visible|light) ; (x-ray|xray|x ray)
+x: $E=hf$ and $c=f\lambda$: higher frequency means shorter wavelength and more energy per photon. Radio has the longest wavelengths, X-rays are far shorter than visible light.
+w: X-rays, then visible light, then radio waves || Visible light, then radio waves, then X-rays || Radio waves, then X-rays, then visible light
+m: m1
+
+# thermo
+
+## Temperature and heat
+Q: Why must temperatures be converted to kelvin in gas-law problems but not in $Q=mc\Delta T$?
+A: Gas laws use absolute temperature ($T\propto$ energy), but $\Delta T$ is identical in kelvin and Celsius.
+chk: kw :: (absolute|kelvin|zero) ; (difference|change|delta|Δ|same|identical)
+x: A temperature *difference* of $1\ ^\circ\mathrm{C}$ equals $1\ \mathrm{K}$, so $Q=mc\Delta T$ works with either. Ratios (as in $PV=nRT$) need the absolute scale.
+w: Because the kelvin scale is always lower than Celsius || Because Celsius cannot be used with heat || Because gas laws need only $\Delta T$
+m: c2
+
+## Thermal expansion
+Q: A metal plate with a hole is heated. Does the hole get larger or smaller?
+A: Larger: the hole expands as if it were made of the same material.
+chk: kw :: (larger|bigger|expand|increase)
+x: Every length on the plate (including the diameter of the hole) scales by $1+\alpha\Delta T$. The material around a hole expands outward into the hole's space, but the hole itself grows.
+w: Smaller, because the material expands inward || It stays the same size || It gets larger only if the plate is thin
+m: c2
+
+## Specific heat capacity
+Q: Two objects exchange heat in an insulated container. How do you find the final temperature?
+A: Set the heat lost by the hotter object equal to the heat gained by the colder one and solve for $T_f$.
+chk: kw :: (lost|loses|lose|out) ; (gain|absorb) ; (equal|same|=)
+x: $m_1c_1(T_1-T_f)=m_2c_2(T_f-T_2)$. For equal specific heats $T_f$ is the mass-weighted average temperature; it always lies between the two starting temperatures.
+w: Average the two starting temperatures without regard to mass || Add the two temperatures || Multiply the specific heats
+m: c2
+
+## Latent heat
+Q: While ice is melting at $0\ ^\circ\mathrm{C}$, where does the heat energy go and why does the temperature stay constant?
+A: It breaks the bonds between molecules (potential energy), so there is no rise in kinetic energy or temperature.
+chk: kw :: (bond|potential|phase|structure|latent) ; (constant|same|no rise|not rise|not increase)
+x: Latent heat changes the arrangement of molecules, not their average kinetic energy. $Q=mL$ describes this stage; $Q=mc\Delta T$ applies when the temperature changes.
+w: It raises the kinetic energy of molecules, but a thermostat hides the change || It is lost to the surroundings immediately || Heat does not flow during melting
+m: c2
+
+## Ideal gases
+Q: Which assumptions make a real gas behave like an ideal gas?
+A: Low pressure and high temperature: molecules far apart with negligible volume and negligible intermolecular forces.
+chk: kw :: (low pressure|low density|dilute) ; (high temperature|high temp|temperature high|hot) ; (force|volume|interaction)
+x: Ideal gases have point-like, non-interacting molecules with elastic collisions. Real gases deviate when compressed or cooled, near condensation.
+w: High pressure and low temperature || Only when the gas is a liquid || The gas must be monatomic and at exactly 273 K
+m: c2
+
+## Gas laws
+Q: A problem changes the pressure, volume and temperature of a fixed amount of gas. Which law do you use and in what units?
+A: The combined gas law $P_1V_1/T_1=P_2V_2/T_2$, with $T$ in kelvin (P and V in matching units on each side).
+chk: kw :: (combined|p1v1) ; (kelvin|absolute)
+x: For fixed $n$, $PV/T$ is constant. Boyle (constant $T$), Charles (constant $P$) and Gay-Lussac (constant $V$) are special cases. Pressure and volume units cancel if consistent; temperature must be absolute.
+w: $P_1V_1=P_2V_2$ with $T$ in Celsius || $P_1/V_1=P_2/V_2$ with $T$ in kelvin || Use the law with only whichever variable changed most
+m: c2
+
+## First law of thermodynamics
+Q: What does each sign mean in $\Delta U=Q-W$, and how do you apply it to an isothermal ideal gas?
+A: $Q>0$ is heat in and $W>0$ is work done by the gas; for isothermal ideal gas $\Delta U=0$, so $Q=W$.
+chk: kw :: (heat in|added|absorb) ; (work done by|by the gas) ; (q=w|equal|same)
+x: Internal energy of an ideal gas depends on $T$ only. With $\Delta T=0$, all heat absorbed becomes work done by the gas.
+w: Isothermal means $Q=0$ so $\Delta U=-W$ || Isothermal means $W=0$ so $\Delta U=Q$ || $W>0$ means work done on the gas, giving $\Delta U=Q+W$ here
+m: c3
+
+## Internal energy
+Q: Why can you use $\Delta U=\tfrac32nR\Delta T$ for any process of a monatomic ideal gas, even when the pressure changes?
+A: Internal energy of an ideal gas is a function of temperature only, so $\Delta U$ depends only on $\Delta T$.
+chk: kw :: (temperature|t) ; (only|alone|depends)
+x: Internal energy is the molecular kinetic energy for ideal gases (no potential energy). It is a state function: path (constant $P$, constant $V$, ...) does not matter.
+w: It only applies at constant volume || It only applies at constant pressure || It depends on volume as well as temperature
+m: c3
+
+## Work and heat transfer
+Q: A hot object loses heat. How do you decide which of conduction, convection or radiation to model?
+A: Conduction in solids through contact, convection in fluids by bulk motion, radiation through empty space or at high temperature.
+chk: kw :: (conduction) ; (solid|contact) ; (convection) ; (fluid|liquid|gas) ; (radiation) ; (vacuum|space|empty|electromagnetic)
+x: Use $kA\Delta T/L$ for conduction, an empirical convection coefficient for fluids, and $\sigma AT^4$ for radiation (the only method that works in a vacuum).
+w: All three methods always work equally in every situation || Radiation needs a medium to carry it || Conduction only happens in gases
+m: c2
+
+## Entropy
+Q: How do you calculate the entropy change of a substance melting at constant temperature?
+A: $\Delta S=Q/T=mL/T$, with $T$ in kelvin.
+chk: kw :: (q/t|mL/T|ml/t|heat divided|divide) ; (kelvin|absolute)
+x: At constant $T$ the reversible heat is $Q=mL$. Entropy rises on melting because the molecules have more accessible arrangements.
+w: $\Delta S=QT$ || $\Delta S=mc\Delta T$ || $\Delta S=T/Q$ with $T$ in Celsius
+m: c2
+
+## Second law of thermodynamics
+Q: Why can no engine have an efficiency of 100%, and what sets the upper limit?
+A: Some heat must always be rejected to a cold reservoir; the Carnot efficiency $1-T_c/T_h$ is the maximum.
+chk: kw :: (reject|exhaust|cold|waste|lost) ; (carnot|1-t|1 - t|tc/th)
+x: Converting all heat to work would decrease total entropy. The best any engine can do between $T_h$ and $T_c$ is $1-T_c/T_h$ (temperatures in kelvin).
+w: Friction alone prevents 100%, and a perfect engine without friction would reach it || The limit is $T_h/T_c$ || There is no upper limit if the engine is large enough
+m: c2
+
+# rel
+
+## Classical versus relativistic mechanics
+Q: When can you safely use Newtonian mechanics instead of special relativity?
+A: When speeds are much smaller than $c$ ($v/c\ll1$, so $\gamma\approx1$).
+chk: kw :: (much|far|small|slow|low) ; (less|smaller|below|than) ; (c|light)
+x: For $v/c=0.01$, $\gamma-1\approx5\times10^{-5}$: the correction is negligible. Relativity matters at roughly $v\gtrsim0.1c$.
+w: When energies are very large || Only for objects at rest || Whenever the object is heavier than a proton
+m: c1
+
+## Einstein's postulates
+Q: Which two postulates is special relativity built on, and what does the second one forbid?
+A: The laws of physics are the same in all inertial frames; the speed of light is the same for all observers - so no observer can catch up with light or measure it as different.
+chk: kw :: (law|physics) ; (inertial) ; (speed of light|c) ; (same|constant|invariant)
+x: Postulate 1 (relativity): same laws in every inertial frame. Postulate 2: $c$ is the same in all inertial frames. Time dilation and length contraction follow.
+w: The speed of light depends on the speed of the source || Only the laws of mechanics (not electromagnetism) are the same in all frames || There is an absolute rest frame for light
+m: m2
+
+## Speed of light
+Q: Why do astronomers state distances in light-years, and how do you convert one to metres?
+A: Because $c$ is a natural scale for space; $1\ \mathrm{ly}=c\times1\ \mathrm{year}\approx9.46\times10^{15}\ \mathrm{m}$.
+chk: kw :: (distance|travel|light travels) ; (year|speed) ; (9.4|9.5|9.46)
+x: A light-year is a *distance* (not a time): $(3.00\times10^8)(3.156\times10^7)\approx9.46\times10^{15}\ \mathrm{m}$.
+w: It is a unit of time equal to $3\times10^8$ seconds || It is the energy of light in one year || It is the speed of light measured in a year
+m: m2
+
+## Time dilation
+Q: How do you decide which time interval in a problem is the proper time $\Delta t_0$?
+A: It is the time between two events measured by a clock present at both events (in the frame where they happen at the same place).
+chk: kw :: (same place|same location|at rest|one clock|single clock|present at both|clock) ; (event|both)
+x: Proper time is the shortest interval. The observer who sees the events at different places measures the longer time $\Delta t=\gamma\Delta t_0$. Misidentifying which is proper is the most common error.
+w: It is always the time measured by the Earth observer || It is the longer of the two measured intervals || It is whichever time is measured with an atomic clock
+m: c3
+
+## Length contraction
+Q: A rod flies past you along its length. Which length is the proper length and which direction contracts?
+A: The proper length $L_0$ is measured in the rod's rest frame; only lengths along the direction of motion contract: $L=L_0/\gamma$.
+chk: kw :: (rest) ; (along|direction of motion|parallel) ; (contract)
+x: Lengths perpendicular to the motion are unchanged. The moving observer measures the shorter length $L=L_0/\gamma$.
+w: The proper length is the length measured in the lab frame, and perpendicular lengths contract || All lengths contract equally in every direction || The rod gets longer in the direction of motion
+m: c2
+
+## Relativistic energy and momentum
+Q: At what speed should you stop using $K=\tfrac12mv^2$ and use $K=(\gamma-1)mc^2$ instead?
+A: When $v$ is no longer much smaller than $c$ (roughly above $0.1c$, where $\gamma$ differs noticeably from $1$).
+chk: kw :: (not much|no longer|comparable|close|near|above) ; (c|light|0.1)
+x: At $v=0.1c$ the two formulas differ by under 1%; at $0.5c$ by about 20%. Relativistic momentum is $p=\gamma mv$ and $E^2=(pc)^2+(mc^2)^2$.
+w: Only for massless particles || Only below $0.01c$ || Never; the classical formula is always right for kinetic energy
+m: c2
+
+## Mass-energy equivalence
+Q: In a nuclear reaction, how do you find the energy released from the masses?
+A: Subtract the final total mass from the initial total mass and multiply by $c^2$: $E=\Delta m\,c^2$.
+chk: kw :: (initial|before|reactant) ; (final|after|product) ; (c\\^2|c2|c squared|c²|931)
+x: Mass lost (the mass defect) appears as energy. With masses in u, use $1\ \mathrm{u}\to931.5\ \mathrm{MeV}$.
+w: Add the initial and final masses and multiply by $c$ || Multiply the number of nucleons by $c^2$ || Mass is conserved so no energy is released
+m: c2
+
+## Lorentz transformations at an introductory level
+Q: Two events and two frames: when should you use the Lorentz transformation rather than just time dilation or length contraction?
+A: When events are separated in both space and time and you need the coordinates $(x',t')$ in another frame.
+chk: kw :: (both|space and time|x and t|coordinates) ; (event|frame)
+x: Time dilation and length contraction are special cases (events at the same place, or ends measured simultaneously). The general transformation is $x'=\gamma(x-vt)$, $t'=\gamma(t-vx/c^2)$.
+w: Only when the relative speed is smaller than $0.1c$ || Only for light signals, never for particles || Never; time dilation always suffices
+m: c3
+
+# qm
+
+## Wave-particle duality
+Q: Which kind of experiment shows the wave nature of matter and which shows its particle nature?
+A: Diffraction/interference (e.g. electron or double-slit) shows waves; the photoelectric effect or Compton scattering shows particles.
+chk: kw :: (diffraction|interference|double slit|double-slit) ; (photoelectric|compton|photon|particle)
+x: The same entity shows wave or particle behaviour depending on the experiment. Electrons diffract from crystals (waves) yet arrive at a detector one at a time (particles).
+w: The photoelectric effect shows waves and diffraction shows particles || Both show only the particle nature || Neither - waves and particles are always separate
+m: c2
+
+## Photoelectric effect
+Q: Why does bright light below the threshold frequency eject no electrons, while dim light above it does?
+A: Each photon has energy $hf$; an electron needs one photon with $hf\ge\phi$ - intensity only changes the number of photons, not their energy.
+chk: kw :: (photon) ; (hf|energy) ; (work function|threshold|phi|φ) ; (intensity|number|brightness)
+x: Electrons absorb single photons (one-to-one). Below $f_0=\phi/h$ no photon has enough energy; above it electrons are emitted immediately, however dim.
+w: Brighter light accumulates energy until the electron escapes || Dim light has a higher frequency, so it works || Electrons need many photons absorbed together
+m: c3
+
+## Planck's constant
+Q: When you see $E=hf$, what does the equation say about energy being "quantised"?
+A: Radiation of frequency $f$ comes only in packets (quanta) of energy $hf$, never in smaller amounts.
+chk: kw :: (packet|quantum|quanta|discrete|multiple) ; (hf|h f|energy)
+x: $h=6.626\times10^{-34}\ \mathrm{J\,s}$ sets the size of the packet for each frequency. Planck introduced it to explain black-body radiation.
+w: Energy can take any value, and $h$ is just a unit conversion || Energy is quantised only for atoms, not radiation || $h$ is the speed of light divided by wavelength
+m: m2
+
+## Photons
+Q: A light source has a given power and wavelength. How do you find the number of photons emitted per second?
+A: Divide the power by the energy of one photon: $N/t=P/(hc/\lambda)$.
+chk: kw :: (power|p) ; (divide|per|/) ; (photon) ; (hc|h c|hf|energy)
+x: Power is energy per second; photon energy is $hc/\lambda$. Remember to convert $\lambda$ to metres.
+w: Multiply the power by the wavelength || Divide the wavelength by the power || Multiply the power by the photon energy
+m: c2
+
+## de Broglie wavelength
+Q: When does the wave nature of a moving object become noticeable?
+A: When its de Broglie wavelength $h/p$ is comparable to the size of the objects or gaps it interacts with.
+chk: kw :: (comparable|similar|same order) ; (wavelength|h/p) ; (size|gap|spacing|slit)
+x: For a ball $\lambda\sim10^{-34}\ \mathrm{m}$ (unobservable); for an electron at keV energies $\lambda\sim10^{-10}\ \mathrm{m}$, similar to atomic spacings, so crystals diffract it.
+w: When the object is travelling at the speed of light || When the object is heavy and slow || Only when the object is charged
+m: c2
+
+## Atomic energy levels
+Q: Why do atoms emit light only at particular wavelengths, and how do you find them?
+A: Electrons jump between discrete levels, emitting a photon of energy $\Delta E=E_i-E_f$, so $\lambda=hc/\Delta E$.
+chk: kw :: (discrete|quantis|fixed|specific) ; (level) ; (photon) ; (difference|ΔE|delta|between)
+x: Only differences between allowed energies are possible. A line spectrum is the "fingerprint" of the element.
+w: Electrons spiral inwards and emit a continuous spectrum || Atoms emit all wavelengths but we see only a few || Photon energy equals the energy of one level
+m: c2
+
+## Bohr model
+Q: Which quantisation condition does the Bohr model impose, and what does it predict that classical physics cannot?
+A: Angular momentum is quantised as $L=n\hbar$, giving stable orbits and discrete hydrogen spectral lines.
+chk: kw :: (angular momentum) ; (quantis|n\\*ħ|nħ|n hbar|nh) ; (stable|spectral|lines|discrete)
+x: Classically an orbiting electron would radiate and spiral into the nucleus. Bohr's condition gives radii $r_n=n^2a_0$ and energies $E_n=-13.6/n^2$ eV.
+w: Energy is quantised as $E=n\hbar$ and orbits are unstable || Charge is quantised, which makes orbits circular || Linear momentum is quantised in units of $h$
+m: m3
+
+## Basic quantum numbers
+Q: How do the quantum numbers $n$, $l$, $m_l$ constrain each other?
+A: $l$ runs from $0$ to $n-1$ and $m_l$ from $-l$ to $+l$.
+chk: kw :: (0|zero) ; (n-1|n - 1|n minus 1) ; (-l|minus l|−l) ; (\\+l|plus l|l)
+x: These rules count the states: $n=3$ allows $l=0,1,2$; for $l=2$ the values $m_l=-2,\dots,2$. Each state also has two spin values.
+w: $l$ runs from $1$ to $n$ and $m_l$ from $0$ to $l$ || $m_l$ runs from $0$ to $n$ only || $l$ can be any integer
+m: m2
+
+## Heisenberg uncertainty principle
+Q: How do you use $\Delta x\,\Delta p\ge\hbar/2$ to estimate the minimum momentum or energy of a confined particle?
+A: Take $\Delta x$ as the confinement size, then $\Delta p\gtrsim\hbar/2\Delta x$, and $K\sim(\Delta p)^2/2m$.
+chk: kw :: (confine|size|width|region) ; (hbar|ħ|h-bar) ; (divide|/|over|2) ; (momentum)
+x: Squeezing a particle into a smaller region forces a larger momentum spread - this "zero-point" motion is why atoms have size.
+w: The uncertainties multiply to exactly zero for a confined particle || Smaller $\Delta x$ allows smaller $\Delta p$ || The principle only applies to photons
+m: c3
+
+## Introductory wave functions and probability
+Q: A normalised wave function is given. How do you find the probability of finding the particle in a region?
+A: Integrate $|\psi|^2$ over that region (or multiply by the width if $|\psi|^2$ is roughly constant).
+chk: kw :: (integrat|multiply|area|sum) ; (\\|ψ\\||psi|probability density|square)
+x: $|\psi|^2$ is a probability *density*; probability = $\int|\psi|^2dx$ and the integral over all space is $1$ (normalisation).
+w: Take $\psi$ itself as the probability || Differentiate $|\psi|^2$ over the region || Add $\psi$ at the two end points
+m: c2
+
+# nuclear
+
+## Atomic structure
+Q: How do you find the numbers of protons, neutrons and electrons from the notation $^A_Z\mathrm{X}$ for a neutral atom?
+A: Protons $=Z$, neutrons $=A-Z$, electrons $=Z$.
+chk: kw :: (protons) ; (z) ; (neutrons) ; (a-z|a - z|a minus z) ; (electrons)
+x: $Z$ is the atomic number (charge), $A$ is the mass number (protons + neutrons). Neutral atoms have equal protons and electrons.
+w: Protons $=A$, neutrons $=Z$, electrons $=A-Z$ || Protons $=A-Z$, neutrons $=Z$, electrons $=A$ || Protons $=Z$, neutrons $=A+Z$, electrons $=0$
+m: m1
+
+## Radioactivity
+Q: How do you tell whether a decay is alpha, beta or gamma from the change in $A$ and $Z$?
+A: Alpha: $A-4$, $Z-2$; beta-minus: $A$ unchanged, $Z+1$; gamma: neither changes.
+chk: kw :: (alpha) ; (4) ; (beta) ; (z\\+1|z plus 1|\\+1) ; (gamma)
+x: Conserve both $A$ and $Z$ in every equation. Gamma rays are photons emitted when a nucleus drops to a lower energy level.
+w: Alpha: $A-2$, $Z-4$; beta: $Z-1$; gamma: $A-1$ || Alpha: $A$ unchanged, $Z-2$; beta: $A-4$ || Alpha and beta both change $A$ by $2$
+m: c2
+
+## Half-life
+Q: Given the initial amount and the elapsed time, how do you find what remains?
+A: Compute the number of half-lives $n=t/T_{1/2}$, then $N=N_0\,(1/2)^n$.
+chk: kw :: (t/t|n=t|elapsed|divide|number of half) ; (1/2|half|0.5) ; (power|\\^|exponent)
+x: Each half-life halves the remainder. For non-integer $n$ use a calculator: $N=N_0\,2^{-t/T_{1/2}}$.
+w: Subtract the elapsed time from the half-life || Multiply $N_0$ by $t/T_{1/2}$ || Halve the sample only once, whatever the time
+m: c2
+
+## Nuclear reactions
+Q: How do you balance a nuclear equation and decide what the missing particle is?
+A: Conserve total mass number $A$ and atomic number $Z$ on both sides; the missing particle makes up the difference.
+chk: kw :: (conserv|balance|equal|same) ; (mass number|a|nucleon) ; (atomic number|z|charge)
+x: Add the superscripts and subscripts on the left, subtract those of the known products on the right; the remainder identifies the particle (e.g. $A=1,Z=1$ is a proton).
+w: Only the mass number must balance || Only the charge must balance, since mass is not conserved || The numbers on each side need not match if energy is released
+m: c2
+
+## Mass defect
+Q: Why is the mass of a nucleus less than the sum of the masses of its separate protons and neutrons?
+A: Energy was released when the nucleons bound together, and that lost energy corresponds to mass ($\Delta m=E_b/c^2$).
+chk: kw :: (energy) ; (release|lost|binding|given off) ; (mass)
+x: Binding energy leaves the system, so the bound nucleus has less mass: $\Delta m\,c^2=E_b$.
+w: Some nucleons are destroyed during binding || Neutrons are lighter inside a nucleus because they are slowed || The nucleus is smaller so it weighs less
+m: c2
+
+## Binding energy
+Q: What does the binding energy per nucleon tell you, and which nuclei are most stable?
+A: How tightly each nucleon is held; nuclei near iron-56 have the highest value and so are the most stable.
+chk: kw :: (tight|strong|stable|stab) ; (iron|fe|56)
+x: The curve rises steeply for light nuclei, peaks near $^{56}\mathrm{Fe}$ ($\approx8.8$ MeV) and slowly falls for heavy nuclei. This explains why fusion of light nuclei and fission of heavy nuclei both release energy.
+w: Uranium has the highest binding energy per nucleon || Hydrogen is the most stable nucleus || Binding energy per nucleon is identical for all nuclei
+m: c2
+
+## Fission and fusion
+Q: Why does fusion release energy for light nuclei but fission for heavy nuclei?
+A: Both move the products towards iron-56, where binding energy per nucleon is highest.
+chk: kw :: (iron|fe|56|peak|maximum) ; (binding)
+x: Light nuclei gain binding energy per nucleon when they combine; heavy nuclei gain when they split. The difference is released as kinetic energy and radiation.
+w: Because fusion creates new matter and fission destroys it || Because heavy nuclei have the lowest binding energy per nucleon of all || Both always require energy input
+m: c2
+
+## Standard Model overview
+Q: How are the Standard Model's matter particles divided, and which particles carry the forces?
+A: Quarks and leptons make up matter; gauge bosons (photon, W/Z, gluons) carry the forces.
+chk: kw :: (quark) ; (lepton) ; (boson|photon|gluon|force carrier)
+x: Quarks (six flavours) feel the strong force; leptons (electron, muon, tau and their neutrinos) do not. The Higgs boson is associated with mass.
+w: Quarks carry forces and bosons make matter || Protons and neutrons are fundamental particles || Leptons are made of quarks
+m: m2
+
+## Fundamental particles and interactions
+Q: Which force is mediated by each of the photon, the $W^\pm/Z$ bosons and gluons?
+A: Photon: electromagnetic; $W^\pm/Z$: weak; gluons: strong.
+chk: kw :: (photon) ; (electromagnetic|em) ; (w|z) ; (weak) ; (gluon) ; (strong)
+x: Gravity is not part of the Standard Model; its hypothetical carrier, the graviton, has not been observed.
+w: Photon: weak; $W^\pm/Z$: strong; gluons: electromagnetic || Photon: strong; $W^\pm/Z$: gravity; gluons: weak || All three carry the electromagnetic force
+m: m2

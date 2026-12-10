@@ -1,0 +1,517 @@
+// Instructional lessons: Fast Mental Mathematics
+
+## mental | Addition and subtraction
+L: Add and subtract by rounding and compensating
+why: Numbers like 998 or 497 are awkward to add column by column but easy if you borrow the nearby round number and then correct the difference.
+rule: $a+b=(a+k)+(b-k)$
+eg: Compute $998+457$.
+step: Spot the near-round number :: $998$ is only $2$ short of $1000$.
+step: Add the round number instead :: $1000+457=1457$.
+step: Undo what you borrowed :: You added $2$ too much, so subtract it: $1457-2=1455$.
+warn: Decide the direction of the correction by asking "did I add too much or too little?"
+try: Compute $703-298$.
+ans: $405$
+chk: num val=405
+sol: Subtract $300$ instead of $298$: $703-300=403$. You took away $2$ too many, so add them back: $405$.
+eq: 998+457 == 1455
+
+## mental | Multiplication tables
+L: Rebuild any times-table fact
+why: If a fact slips your mind you can rebuild it from one you do know, by splitting one factor.
+rule: $a\times(b+c)=ab+ac$
+eg: Find $7\times8$ if you only trust $7\times5$.
+step: Split the awkward factor :: $8=5+3$.
+step: Multiply each part :: $7\times5=35$ and $7\times3=21$.
+step: Add the parts :: $35+21=56$.
+warn: Split a number by adding its parts, not by multiplying them: $8=5+3$, so you *add* the two products.
+try: Rebuild $9\times12$ starting from $10\times12$.
+ans: $108$
+chk: num val=108
+sol: $9=10-1$, so $9\times12=120-12=108$.
+
+## mental | Division
+L: Split the number you are dividing
+why: Large divisions become easy if you break the number into chunks you know the divisor goes into.
+rule: $\dfrac{a+b}{d}=\dfrac ad+\dfrac bd$
+eg: Compute $203\div7$.
+step: Take out the biggest easy chunk :: $7\times20=140$, and $203-140=63$.
+step: Divide the rest :: $63\div7=9$.
+step: Add the partial answers :: $20+9=29$.
+warn: You may split the number being divided, never the divisor: $\dfrac{a}{b+c}\ne\dfrac ab+\dfrac ac$.
+try: Compute $156\div6$.
+ans: $26$
+chk: num val=26
+sol: $156=120+36$, and $120\div6=20$, $36\div6=6$, giving $26$.
+
+## mental | Multiplication of two-digit numbers
+L: Split one factor into tens and ones
+why: A two-digit product is just two easy products added together.
+rule: $a\times(10t+u)=10at+au$
+eg: Compute $37\times24$.
+step: Split the second number :: $24=20+4$.
+step: Multiply by the tens :: $37\times20=740$.
+step: Multiply by the ones :: $37\times4=148$.
+step: Add :: $740+148=888$.
+warn: Don't forget the zero: $37\times20$ is $740$, not $74$.
+try: Compute $26\times34$.
+ans: $884$
+chk: num val=884
+sol: $26\times30=780$ and $26\times4=104$, so $884$.
+
+L: Numbers either side of a round number
+why: When two factors sit the same distance above and below a round number, the product is one square minus another.
+rule: $(m-d)(m+d)=m^2-d^2$
+eg: Compute $47\times53$.
+step: Find the middle :: The midpoint of $47$ and $53$ is $50$, and each is $3$ away.
+step: Square the middle :: $50^2=2500$.
+step: Subtract the distance squared :: $2500-3^2=2491$.
+warn: This only works when both are the *same* distance from the middle.
+try: Compute $68\times72$.
+ans: $4896$
+chk: num val=4896
+sol: Middle $70$, distance $2$: $4900-4=4896$.
+
+## mental | Negative numbers
+L: Signs, one move at a time
+why: Adding and subtracting negatives is movement on a number line; multiplying them is flipping direction.
+rule: $a-(-b)=a+b$, and (negative) × (negative) = positive
+eg: Evaluate $-4-(-9)+(-2)\times3$.
+step: Multiply first :: $(-2)\times3=-6$ (one negative factor gives a negative product).
+step: Turn the double minus into a plus :: $-4-(-9)=-4+9=5$.
+step: Combine :: $5+(-6)=-1$.
+warn: $-3^2=-9$ but $(-3)^2=9$: the minus is only squared if it is inside the brackets.
+try: Evaluate $-7+(-3)\times(-4)$.
+ans: $5$
+chk: num val=5
+sol: $(-3)(-4)=12$, then $-7+12=5$.
+
+## mental | Order of operations
+L: The priority ladder
+why: An expression has one agreed meaning only because everyone performs operations in the same order.
+rule: Brackets → Powers (and roots) → × and ÷ left to right → + and − left to right
+eg: Evaluate $18-2\times(1+2)^2$.
+step: Brackets :: $(1+2)=3$, giving $18-2\times3^2$.
+step: Powers :: $3^2=9$, giving $18-2\times9$.
+step: Multiply :: $2\times9=18$, giving $18-18$.
+step: Subtract :: $18-18=0$.
+warn: Multiplication does not beat division; they are equal rank and go left to right: $12\div3\times2=8$.
+try: Evaluate $5+24\div4\times2$.
+ans: $17$
+chk: num val=17
+sol: $24\div4=6$, then $6\times2=12$, then $5+12=17$.
+
+## mental | Squaring small integers
+L: Square any number near one you know
+why: You only need to memorise a few squares; the rest follow from a nearby one.
+rule: $(n+d)^2=n^2+2nd+d^2$
+eg: Compute $23^2$.
+step: Choose a friendly neighbour :: $23=20+3$.
+step: Square the parts :: $20^2=400$ and $3^2=9$.
+step: Add the double cross-term :: $2\times20\times3=120$.
+step: Total :: $400+120+9=529$.
+warn: $(20+3)^2$ is **not** $20^2+3^2$. The middle term $2ab$ is the part people drop.
+try: Compute $31^2$.
+ans: $961$
+chk: num val=961
+sol: $900+2\times30\times1+1=961$.
+eq: 23^2 == 529
+
+L: Squares of numbers ending in 5
+why: There is a one-line pattern for $15^2, 25^2, 35^2,\dots$
+rule: $(10n+5)^2 = 100\,n(n+1)+25$
+eg: Compute $65^2$.
+step: Take the tens digit :: $n=6$.
+step: Multiply it by the next integer :: $6\times7=42$.
+step: Write 25 after it :: $4225$.
+warn: The trick needs the number to end in exactly $5$.
+try: Compute $85^2$.
+ans: $7225$
+chk: num val=7225
+sol: $8\times9=72$, then append $25$: $7225$.
+
+## mental | Squares and cubes
+L: What squaring and cubing mean
+why: A square is the area of a square with that side; a cube is the volume of a cube with that side. Knowing the small ones lets you recognise them later inside roots.
+rule: $n^2=n\times n$, $n^3=n\times n\times n$
+eg: Find $6^3$.
+step: Square first :: $6\times6=36$.
+step: Multiply by the base once more :: $36\times6=216$.
+step: Remember the list :: Cubes: $1, 8, 27, 64, 125, 216, 343, 512, 729, 1000$.
+warn: $6^3$ means three sixes multiplied, not $6\times3$.
+try: Find $9^3$.
+ans: $729$
+chk: num val=729
+sol: $9^2=81$ and $81\times9=729$.
+
+## mental | Square roots of common perfect squares
+L: A square root asks "what was squared?"
+why: $\sqrt{196}$ is the positive number whose square is $196$. Trap it between two easy squares and use the last digit.
+rule: $\sqrt{a}=b$ means $b^2=a$ and $b\ge0$
+eg: Find $\sqrt{196}$.
+step: Trap it :: $10^2=100$ and $20^2=400$, so the root is between $10$ and $20$.
+step: Check the last digit :: A square ending in $6$ comes from a number ending in $4$ or $6$.
+step: Test :: $14^2=196$, so $\sqrt{196}=14$.
+warn: $\sqrt{x}$ means the non-negative root only. The equation $x^2=196$ has two solutions, $\pm14$.
+try: Find $\sqrt{289}$.
+ans: $17$
+chk: num val=17
+sol: Between $10$ and $20$, ends in $9$ so the root ends in $3$ or $7$; $17^2=289$.
+
+## mental | Powers of 2 and 10
+L: Doubling ladders and counting zeros
+why: Powers of $2$ and $10$ appear everywhere (computing, units, logarithms). Both can be built rather than memorised.
+rule: $2^{a+b}=2^a\cdot2^b$, and $10^n$ is a $1$ followed by $n$ zeros
+eg: Find $2^{13}$.
+step: Anchor on a landmark :: $2^{10}=1024$.
+step: Find what is left :: $13=10+3$ and $2^3=8$.
+step: Multiply :: $1024\times8=8192$.
+warn: Adding exponents corresponds to *multiplying* the powers, not adding them.
+try: Find $2^{12}$.
+ans: $4096$
+chk: num val=4096
+sol: $2^{10}\times2^2=1024\times4=4096$.
+
+## mental | Scientific notation
+L: Write very big and very small numbers
+why: $0.00000042$ is hard to read; $4.2\times10^{-7}$ is not. The power of ten records how far the decimal point moved.
+rule: $x=a\times10^{n}$ with $1\le a<10$
+eg: Write $0.00036$ in scientific notation.
+step: Find the first non-zero digit :: The number in front must be $3.6$.
+step: Count the moves :: The point moves $4$ places right to turn $0.00036$ into $3.6$.
+step: Set the sign of the power :: The original number is smaller than $1$, so the power is negative: $3.6\times10^{-4}$.
+warn: Big numbers get positive powers, numbers below $1$ get negative powers.
+try: Write $52\,000$ in scientific notation.
+ans: $5.2\times10^{4}$
+chk: num val=52000
+sol: The point moves $4$ places left: $5.2\times10^4$.
+
+L: Multiply and divide in scientific notation
+why: Keep the front numbers and the powers separate, then tidy up.
+rule: $(a\times10^m)(b\times10^n)=ab\times10^{m+n}$
+eg: Compute $(4\times10^5)(5\times10^{-2})$.
+step: Multiply the front numbers :: $4\times5=20$.
+step: Add the exponents :: $5+(-2)=3$, giving $20\times10^3$.
+step: Normalise :: $20=2\times10^1$, so the answer is $2\times10^4$.
+warn: The front number must end up between $1$ and $10$.
+try: Compute $\dfrac{9\times10^{7}}{3\times10^{2}}$.
+ans: $3\times10^{5}$
+chk: num val=300000
+sol: $9\div3=3$ and $7-2=5$.
+
+## mental | Fraction simplification
+L: Cancel the common factors
+why: A fraction in lowest terms is easier to compare and calculate with.
+rule: $\dfrac{ak}{bk}=\dfrac{a}{b}$
+eg: Simplify $\dfrac{84}{126}$.
+step: Remove an obvious factor :: Both are even: $\dfrac{42}{63}$.
+step: Keep going :: Both divide by $3$: $\dfrac{14}{21}$.
+step: And again :: Both divide by $7$: $\dfrac{2}{3}$.
+step: Stop when nothing is shared :: $2$ and $3$ have no common factor, so this is final.
+warn: Only cancel *factors* (things multiplied), never terms being added: $\dfrac{a+2}{b+2}\ne\dfrac ab$.
+try: Simplify $\dfrac{60}{96}$.
+ans: $\dfrac{5}{8}$
+chk: num simp val=5/8
+alt: 5/8
+sol: The highest common factor is $12$: $\dfrac{60}{96}=\dfrac58$.
+
+## mental | Equivalent fractions
+L: Same value, different cut
+why: Cutting each slice of a pizza in two doubles both numbers without changing the amount. This is how you create common denominators.
+rule: $\dfrac{a}{b}=\dfrac{a\cdot k}{b\cdot k}$
+eg: Find $x$ if $\dfrac{3}{8}=\dfrac{x}{40}$.
+step: Compare the denominators :: $40=8\times5$.
+step: Scale the top by the same factor :: $3\times5=15$.
+step: Write the result :: $x=15$.
+warn: Multiply top and bottom; adding the same number to both changes the value.
+try: Find $x$: $\dfrac{5}{6}=\dfrac{35}{x}$.
+ans: $42$
+chk: num val=42
+sol: The top was multiplied by $7$, so $x=6\times7=42$.
+
+## mental | Fraction addition and subtraction
+L: Get a common denominator first
+why: You can only add pieces of the same size, so both fractions must be cut into the same number of parts.
+rule: $\dfrac ab+\dfrac cd=\dfrac{ad+bc}{bd}$
+eg: Compute $\dfrac{5}{6}+\dfrac{3}{4}$.
+step: Find the lowest common denominator :: The smallest number both $6$ and $4$ divide is $12$.
+step: Convert each fraction :: $\dfrac56=\dfrac{10}{12}$ and $\dfrac34=\dfrac{9}{12}$.
+step: Add the numerators only :: $\dfrac{10+9}{12}=\dfrac{19}{12}$.
+warn: Never add the denominators: $\frac12+\frac12$ is $1$, not $\frac24$.
+try: Compute $\dfrac{7}{10}-\dfrac{1}{4}$.
+ans: $\dfrac{9}{20}$
+chk: num simp val=9/20
+alt: 9/20
+sol: Common denominator $20$: $\dfrac{14}{20}-\dfrac{5}{20}=\dfrac{9}{20}$.
+
+## mental | Fraction multiplication and division
+L: Multiply across; to divide, flip
+why: "A third of three quarters" is multiplication; "how many quarters fit in a half" is division.
+rule: $\dfrac ab\cdot\dfrac cd=\dfrac{ac}{bd}$ and $\dfrac ab\div\dfrac cd=\dfrac ab\cdot\dfrac dc$
+eg: Compute $\dfrac{4}{9}\div\dfrac{10}{3}$.
+step: Flip the second fraction :: $\dfrac49\cdot\dfrac{3}{10}$.
+step: Cancel before multiplying :: $4$ and $10$ share $2$; $3$ and $9$ share $3$: $\dfrac{2}{3}\cdot\dfrac{1}{5}$.
+step: Multiply :: $\dfrac{2}{15}$.
+warn: Only the fraction you divide *by* is flipped.
+try: Compute $\dfrac{3}{5}\cdot\dfrac{10}{9}$.
+ans: $\dfrac{2}{3}$
+chk: num simp val=2/3
+alt: 2/3
+sol: Cancel $3$ with $9$ and $5$ with $10$: $\dfrac11\cdot\dfrac23=\dfrac23$.
+
+## mental | Converting fractions to decimals
+L: Make the denominator 10, 100 or 1000
+why: A fraction is a division. Often you can avoid long division by scaling the denominator to a power of ten.
+rule: $\dfrac{a}{b}=a\div b$
+eg: Write $\dfrac{7}{8}$ as a decimal.
+step: Know the unit piece :: $\dfrac18=\dfrac{125}{1000}=0.125$.
+step: Take as many as you need :: $7\times0.125=0.875$.
+step: Sanity check :: $\dfrac78$ is just under $1$, and so is $0.875$.
+warn: Thirds, sixths, sevenths and ninths never terminate: $\frac13=0.333\ldots$
+try: Write $\dfrac{3}{20}$ as a decimal.
+ans: $0.15$
+chk: num val=0.15
+sol: Multiply top and bottom by $5$: $\dfrac{15}{100}=0.15$.
+
+## mental | Converting decimals to fractions
+L: Read the place value, then simplify
+why: $0.375$ literally says "375 thousandths".
+rule: $0.d_1d_2d_3=\dfrac{d_1d_2d_3}{1000}$
+eg: Write $0.375$ as a fraction.
+step: Write over the place value :: Three decimal places: $\dfrac{375}{1000}$.
+step: Cancel by 25 :: $\dfrac{15}{40}$.
+step: Cancel by 5 :: $\dfrac{3}{8}$.
+warn: Count the decimal places carefully: $0.05$ is $\frac{5}{100}$, not $\frac{5}{10}$.
+try: Write $0.64$ as a fraction in lowest terms.
+ans: $\dfrac{16}{25}$
+chk: num simp val=16/25
+alt: 16/25
+sol: $\dfrac{64}{100}=\dfrac{16}{25}$.
+
+L: Recurring decimals
+why: A repeating tail can be cancelled by shifting the number and subtracting.
+rule: $10x-x=9x$
+eg: Write $0.\overline{7}$ as a fraction.
+step: Name it :: Let $x=0.777\ldots$
+step: Shift one place :: $10x=7.777\ldots$
+step: Subtract to kill the tail :: $10x-x=7$, so $9x=7$.
+step: Solve :: $x=\dfrac79$.
+warn: If two digits repeat, multiply by $100$ instead of $10$.
+try: Write $0.\overline{36}$ as a fraction in lowest terms.
+ans: $\dfrac{4}{11}$
+chk: num simp val=4/11
+alt: 4/11
+sol: $100x-x=36$, so $x=\dfrac{36}{99}=\dfrac{4}{11}$.
+
+## mental | Fractions of quantities
+L: "Of" means multiply
+why: To take a fraction of an amount, find one part first and then take as many parts as needed.
+rule: $\dfrac ab\text{ of }N=(N\div b)\times a$
+eg: Find $\dfrac{5}{8}$ of $240$.
+step: Find one eighth :: $240\div8=30$.
+step: Take five of them :: $30\times5=150$.
+step: Sanity check :: $\frac58$ is a bit more than half, and $150$ is a bit more than $120$.
+warn: Divide by the bottom number, multiply by the top, not the other way round.
+try: Find $\dfrac{3}{7}$ of $91$.
+ans: $39$
+chk: num val=39
+sol: $91\div7=13$ and $13\times3=39$.
+
+## mental | Ratios and proportions
+L: Share an amount in a ratio
+why: A ratio $5:8$ says: cut the total into $5+8$ equal parts and hand them out.
+rule: one part $=\dfrac{\text{total}}{\text{sum of ratio numbers}}$
+eg: Share $91$ in the ratio $3:4$.
+step: Count the parts :: $3+4=7$.
+step: Find one part :: $91\div7=13$.
+step: Hand out the parts :: $3\times13=39$ and $4\times13=52$.
+step: Check :: $39+52=91$.
+warn: In ratio $3:4$ the first share is $\frac37$ of the total, not $\frac34$.
+try: Share $120$ in the ratio $5:7$. What is the larger share?
+ans: $70$
+chk: num val=70
+sol: $12$ parts of $10$ each; the larger share is $7\times10=70$.
+
+## mental | Percentage calculations
+L: Percent means "out of 100"
+why: Build awkward percentages from easy ones: 10%, 5% and 1%.
+rule: $p\%\text{ of }N=\dfrac{p}{100}\times N$
+eg: Find $35\%$ of $240$.
+step: Find 10% :: $24$.
+step: Find 5% (half of 10%) :: $12$.
+step: Combine :: $35\%=3\times10\%+5\%=72+12=84$.
+warn: To find *what percentage* $14$ is of $40$, divide first: $\frac{14}{40}\times100=35\%$.
+try: Find $18\%$ of $50$.
+ans: $9$
+chk: num val=9
+sol: $18\%$ of $50$ equals $50\%$ of $18$, which is $9$.
+
+## mental | Percentage increase and decrease
+L: Use a single multiplier
+why: Instead of calculating the change and adding it, multiply once. This also makes repeated changes easy.
+rule: increase by $p\%$: $\times(1+\frac{p}{100})$; decrease: $\times(1-\frac{p}{100})$
+eg: A price of $80$ rises by $15\%$.
+step: Turn the change into a multiplier :: $1+0.15=1.15$.
+step: Multiply :: $80\times1.15=92$.
+step: Reverse it when needed :: To get the original back, **divide**: $92\div1.15=80$.
+warn: Undoing a $20\%$ rise is not a $20\%$ fall; divide by $1.2$.
+try: After a $20\%$ discount an item costs $48$. What was the original price?
+ans: $60$
+chk: num val=60
+sol: The multiplier was $0.8$, so the original is $48\div0.8=60$.
+
+## mental | Direct and inverse proportionality
+L: Find the constant, then use it
+why: "Directly proportional" means the ratio stays fixed; "inversely proportional" means the product stays fixed.
+rule: direct: $y=kx$; inverse: $y=\dfrac{k}{x}$
+eg: $y$ is inversely proportional to $x$, and $y=12$ when $x=5$. Find $y$ when $x=15$.
+step: Write the model :: $y=\dfrac kx$.
+step: Use the known pair to get k :: $k=yx=60$.
+step: Apply it :: $y=\dfrac{60}{15}=4$.
+step: Sanity check :: $x$ tripled, so $y$ became a third. Correct.
+warn: Decide which type it is first: does doubling $x$ double $y$ or halve it?
+try: $y\propto x$ and $y=42$ when $x=6$. Find $y$ when $x=10$.
+ans: $70$
+chk: num val=70
+sol: $k=7$, so $y=70$.
+
+## mental | Ratios
+L: Simplify a ratio
+why: Ratios behave like fractions: you may multiply or divide both sides by the same number.
+rule: $a:b=ka:kb$
+eg: Write $2.5:4$ with whole numbers in lowest terms.
+step: Clear the decimal :: Multiply both by $2$: $5:8$.
+step: Look for a common factor :: $5$ and $8$ share none.
+step: Result :: $5:8$.
+warn: Order matters: $5:8$ is not $8:5$.
+try: Simplify $42:56$.
+ans: $3:4$
+chk: tuple :: 3, 4
+alt: 3:4
+sol: Divide both by $14$.
+
+## mental | Rule of three
+L: Go through one unit
+why: If you know the value of several items, find one item's value, then scale up.
+rule: if $a\to b$ then $c\to \dfrac{b}{a}\times c$
+eg: $6$ notebooks cost $21$. What do $10$ cost?
+step: Find the unit value :: $21\div6=3.5$.
+step: Scale to what you want :: $3.5\times10=35$.
+step: Sanity check :: More notebooks, higher price. Good.
+warn: For inverse situations (more workers, less time) multiply to find the total work first.
+try: $4$ workers need $9$ days. How many days do $6$ workers need?
+ans: $6$
+chk: num val=6
+sol: Total work is $36$ worker-days, and $36\div6=6$.
+
+## mental | Estimation and approximation
+L: Round to one significant figure
+why: A 5-second estimate tells you whether a calculator answer is plausible.
+rule: estimate by replacing each number with its 1 s.f. value
+eg: Estimate $\dfrac{412\times 5.8}{19.7}$.
+step: Round every number :: $400$, $6$ and $20$.
+step: Calculate :: $\dfrac{400\times6}{20}=120$.
+step: Judge the answer :: The true value is about $121$, so a result like $12$ or $1200$ would signal a slip.
+warn: Keep full precision for the real calculation; the estimate is only a check.
+try: Estimate $31\times 49$ to one significant figure on each number.
+ans: $1500$
+chk: num val=1500
+sol: $30\times50=1500$.
+
+## mental | Decimal arithmetic
+L: Ignore the points, then put them back
+why: Decimal multiplication is whole-number multiplication followed by counting decimal places.
+rule: places in product = sum of places in the factors
+eg: Compute $0.12\times0.4$.
+step: Multiply as integers :: $12\times4=48$.
+step: Count the decimal places :: $2+1=3$.
+step: Place the point :: $0.048$.
+warn: For addition and subtraction, line up the decimal points instead.
+try: Compute $1.5\times0.06$.
+ans: $0.09$
+chk: num val=0.09
+sol: $15\times6=90$ with $3$ decimal places: $0.090$.
+
+## mental | Significant figures
+L: Which digits count
+why: Significant figures say how precisely a number is known.
+rule: start counting at the first non-zero digit
+eg: How many significant figures are in $0.004050$?
+step: Skip the leading zeros :: The first significant digit is the $4$.
+step: Count everything after it :: $4, 0, 5, 0$.
+step: Result :: $4$ significant figures; the final zero was written deliberately, so it counts.
+warn: Leading zeros only locate the decimal point and are never significant.
+try: How many significant figures are in $30.20$?
+ans: $4$
+chk: num val=4
+sol: $3, 0, 2, 0$ are all significant.
+
+## mental | Rounding
+L: Look at the next digit only
+why: Rounding keeps a chosen number of places and decides the last one from the digit right after it.
+rule: next digit $\ge5$ → round up; otherwise leave
+eg: Round $7.3962$ to 2 decimal places.
+step: Mark the cut :: Keep $7.39$; the next digit is $6$.
+step: Round up :: $6\ge5$, so the $9$ goes up.
+step: Carry :: $7.39+0.01=7.40$. Keep the zero to show 2 decimal places.
+warn: Round once from the original number, not in stages.
+try: Round $12.449$ to 1 decimal place.
+ans: $12.4$
+chk: num val=12.4
+sol: The next digit after the first decimal is $4$, so round down.
+
+## mental | Powers of ten
+L: Exponent rules with base 10
+why: Multiplying by powers of ten just shifts the decimal point.
+rule: $10^a10^b=10^{a+b}$, $\dfrac{10^a}{10^b}=10^{a-b}$
+eg: Simplify $\dfrac{10^{5}\times10^{-2}}{10^{-4}}$.
+step: Combine the top :: $5+(-2)=3$, giving $10^3$.
+step: Subtract the bottom exponent :: $3-(-4)=7$.
+step: Result :: $10^7$.
+warn: Subtracting a negative exponent adds.
+try: Simplify $(10^{3})^{2}\times10^{-5}$ to a plain number.
+ans: $10$
+chk: num val=10
+sol: $10^{6}\times10^{-5}=10^{1}=10$.
+
+## mental | Common logarithms
+L: A logarithm counts powers of ten
+why: $\log_{10}1000$ asks: ten to what power gives $1000$?
+rule: $\log_{10}x=y \iff 10^y=x$
+eg: Evaluate $\log_{10}0.001$.
+step: Ask the question :: $10^{?}=0.001$.
+step: Write as a power of ten :: $0.001=10^{-3}$.
+step: Read off the exponent :: $\log_{10}0.001=-3$.
+warn: You cannot take the logarithm of zero or a negative number.
+try: Evaluate $\log_{10}100\,000$.
+ans: $5$
+chk: num val=5
+sol: $100\,000=10^5$.
+
+## mental | Unit conversions
+L: Multiply by a fraction equal to one
+why: Writing the conversion as a fraction lets the unwanted units cancel, so you never guess whether to multiply or divide.
+rule: $1=\dfrac{1000\,\text m}{1\,\text{km}}=\dfrac{1\,\text h}{3600\,\text s}$
+eg: Convert $90$ km/h to m/s.
+step: Convert the distance :: $90\,\dfrac{\text{km}}{\text h}\times\dfrac{1000\,\text m}{1\,\text{km}}=90\,000\,\dfrac{\text m}{\text h}$.
+step: Convert the time :: $90\,000\,\dfrac{\text m}{\text h}\times\dfrac{1\,\text h}{3600\,\text s}=25\,\text{m/s}$.
+step: Remember the shortcut :: km/h ÷ $3.6$ = m/s.
+warn: For areas and volumes the factor is squared or cubed: $1\,\text m^2=10^4\,\text{cm}^2$.
+try: Convert $15$ m/s to km/h.
+ans: $54$ km/h
+chk: num val=54
+alt: 54
+sol: $15\times3.6=54$.
+
+## mental | Mental estimation
+L: Use nearby friendly numbers
+why: Adjusting both numbers to friendly values, and correcting if needed, beats written multiplication.
+rule: $(m-1)(m+1)=m^2-1$
+eg: Calculate $29\times31$.
+step: Find the middle :: Both are $1$ away from $30$.
+step: Square the middle :: $30^2=900$.
+step: Correct :: $900-1=899$.
+warn: If the two numbers are not symmetric, split one of them instead.
+try: Calculate $99\times24$ mentally.
+ans: $2376$
+chk: num val=2376
+sol: $100\times24-24=2376$.

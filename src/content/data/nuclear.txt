@@ -1,0 +1,267 @@
+// Modern and nuclear physics.  1 u = 931.5 MeV/c^2 = 1.661e-27 kg, c = 3.00e8 m/s, m_p = 1.00728 u, m_n = 1.00866 u, m_e = 0.000549 u.
+# nuclear
+
+## Atomic structure
+Q: What particles make up an atom, and which are in the nucleus?
+A: Protons and neutrons (nucleons) are in the nucleus; electrons orbit outside it.
+chk: kw :: proton ; neutron ; electron
+x: The nucleus is about $10^{-15}$ m across; the atom about $10^{-10}$ m, so the nucleus is $\sim10^{-5}$ of the atom's diameter yet holds $>99.9\%$ of its mass.
+w: Protons and electrons are in the nucleus; neutrons orbit it || Only protons are in the nucleus; neutrons orbit with electrons || Neutrons and electrons are in the nucleus
+m: m1*
+
+Q: For the nuclide $^{A}_{Z}\mathrm{X}$, what do $A$ and $Z$ stand for?
+A: $A$ is the mass number (protons + neutrons); $Z$ is the atomic number (protons).
+chk: kw :: (a|mass number|nucleon) ; (z|atomic number|proton)
+f: $N=A-Z$
+x: The number of neutrons is $N=A-Z$. Isotopes share the same $Z$ but have different $N$.
+w: $A$ is the number of protons; $Z$ is the number of neutrons || $A$ is the number of electrons; $Z$ is the nuclear charge in coulombs || $A$ is the atomic weight in grams; $Z$ is the number of shells
+m: m1*
+
+Q: How many protons, neutrons and electrons are in a neutral atom of $^{14}_{6}\mathrm{C}$?
+A: 6 protons, 8 neutrons, 6 electrons
+chk: kw :: 6 ; 8
+x: $Z=6$ protons and $6$ electrons (neutral); neutrons $=A-Z=14-6=8$.
+w: 6 protons, 14 neutrons, 6 electrons || 8 protons, 6 neutrons, 8 electrons || 14 protons, 6 neutrons, 14 electrons
+m: p1
+
+Q: What are isotopes?
+A: Nuclides of the same element (same $Z$) with different numbers of neutrons.
+chk: kw :: (same) ; (proton|element|atomic number|z) ; (different) ; (neutron|mass)
+x: They have almost identical chemistry but different nuclear stability. E.g. $^{12}\mathrm{C}$, $^{13}\mathrm{C}$ and radioactive $^{14}\mathrm{C}$.
+w: Nuclides with the same mass number but different $Z$ || Atoms of different elements with the same number of neutrons || Ions of the same element with different charges
+m: m1
+
+## Radioactivity
+Q: Name the three common types of radioactive decay and the particle emitted in each.
+A: alpha ($^4_2$He nucleus), beta (electron or positron) and gamma (photon).
+chk: kw :: alpha ; beta ; gamma
+x: Alpha is stopped by paper, beta by a few mm of aluminium, gamma needs thick lead or concrete.
+w: alpha (photon), beta (helium nucleus), gamma (electron) || alpha (electron), beta (neutron), gamma (proton) || alpha, beta and gamma are all helium nuclei with different energies
+m: m1*
+
+Q: A nucleus $^{238}_{92}\mathrm{U}$ undergoes alpha decay. What are the $A$ and $Z$ of the daughter nucleus?
+A: $A=234$, $Z=90$ (thorium-234)
+chk: kw :: 234 ; 90
+x: Alpha particle $=\,^4_2\mathrm{He}$, so $A\to A-4=234$ and $Z\to Z-2=90$ (Th).
+w: $A=238$, $Z=93$ || $A=234$, $Z=94$ || $A=242$, $Z=94$
+m: p2*
+
+Q: In $\beta^-$ decay, how do $A$ and $Z$ change?
+A: $A$ is unchanged and $Z$ increases by 1.
+chk: kw :: (unchang|same|constant|stays) ; (increase|plus|\+1|one more|up)
+x: A neutron turns into a proton: $n\to p+e^-+\bar\nu_e$. The nucleon count is unchanged but the nuclear charge rises by one.
+w: $A$ decreases by 4 and $Z$ decreases by 2 || $Z$ is unchanged and $A$ increases by 1 || $A$ is unchanged and $Z$ decreases by 1
+m: c2*
+
+Q: A radioactive sample has activity $A=\lambda N$. What are the SI unit of activity and its meaning?
+A: becquerel (Bq): one decay per second
+chk: kw :: becquerel|bq
+x: Older unit: the curie, $1\,\mathrm{Ci}=3.7\times10^{10}\,\mathrm{Bq}$. Activity is proportional to the number of undecayed nuclei $N$.
+w: curie (Ci): one decay per hour || sievert (Sv): one decay per second || gray (Gy): one decay per second
+m: m1
+
+## Half-life
+Q: Define half-life.
+A: The time for half of the radioactive nuclei in a sample to decay (equivalently, for the activity to halve).
+chk: kw :: (time) ; (half) ; (decay|activity|nuclei|sample|atoms)
+x: The half-life is a constant for a given nuclide, independent of the sample size or age.
+w: Half of the time needed for all nuclei to decay || The time for the sample's mass to fall to zero || The time for one nucleus to decay with 50% probability — and the sample then is gone
+m: m1*
+
+Q: Write the exponential decay law, linking $N$, $N_0$, the decay constant $\lambda$ and time $t$.
+A: $N=N_0e^{-\lambda t}$
+chk: expr :: N_0*exp(-lambda*t)
+x: Activity follows the same law: $A=A_0e^{-\lambda t}$.
+w: $N=N_0e^{\lambda t}$ || $N=N_0(1-e^{-\lambda t})$ || $N=N_0-\lambda t$
+m: m1*
+
+Q: What is the relation between the half-life $T_{1/2}$ and the decay constant $\lambda$?
+A: $T_{1/2}=\dfrac{\ln2}{\lambda}$
+chk: expr :: ln(2)/lambda
+x: Set $N=N_0/2$ in $N=N_0e^{-\lambda t}$: $\ln2=\lambda T_{1/2}$.
+w: $T_{1/2}=\dfrac{1}{\lambda}$ || $T_{1/2}=\lambda\ln2$ || $T_{1/2}=\dfrac{\lambda}{\ln2}$
+m: m1*
+
+Q: A sample has half-life $5.0$ days. What fraction of the original nuclei remain after $20$ days?
+A: $\tfrac1{16}$
+chk: num val=0.0625 tol=0.5%
+alt: 1/16
+calc: 0.5^(20/5)
+x: $20/5=4$ half-lives, so the fraction is $\left(\tfrac12\right)^4=\tfrac1{16}=0.0625$.
+w: $\tfrac18$ || $\tfrac14$ || $\tfrac1{32}$
+m: p2*
+
+Q: A source has activity $800\ \mathrm{Bq}$ and a half-life of $12$ hours. What is the activity after $36$ hours?
+A: $100\ \mathrm{Bq}$
+chk: num u=Bq
+calc: 800*0.5^(36/12)
+x: $36/12=3$ half-lives: $800\to400\to200\to100\,\mathrm{Bq}$.
+w: $200\ \mathrm{Bq}$ || $267\ \mathrm{Bq}$ || $50\ \mathrm{Bq}$
+m: p1
+
+Q: The half-life of a nuclide is $6.0$ h. Calculate its decay constant. (Give the answer in $\mathrm{h^{-1}}$.)
+A: $0.116\ \mathrm{h^{-1}}$
+chk: num u=1/h tol=0.5%
+calc: ln(2)/6.0
+x: $\lambda=\dfrac{\ln2}{T_{1/2}}=\dfrac{0.693}{6.0}=0.116\,\mathrm{h^{-1}}$.
+w: $4.2\ \mathrm{h^{-1}}$ || $0.693\ \mathrm{h^{-1}}$ || $0.0116\ \mathrm{h^{-1}}$
+m: p2
+
+## Nuclear reactions
+Q: What two quantities are conserved in a nuclear reaction (equation)?
+A: Mass number (nucleon number) and charge (atomic number), along with energy and momentum.
+chk: kw :: (nucleon|mass number|a) ; (charge|atomic number|z|proton)
+x: Balance the top numbers ($A$) and bottom numbers ($Z$) on both sides. Lepton number is also conserved.
+w: Mass in kilograms and the number of neutrons || Only the number of neutrons || Only the total rest mass
+m: m1*
+
+Q: Complete the reaction: $^{14}_{7}\mathrm{N}+\,^4_2\mathrm{He}\rightarrow\,^{17}_{8}\mathrm{O}+\,?$
+A: a proton, $^1_1\mathrm{H}$
+chk: kw :: proton|h-1|1h|hydrogen
+x: $A$: $14+4=18=17+1$. $Z$: $7+2=9=8+1$. The missing particle has $A=1,Z=1$: a proton. This was Rutherford's first artificial transmutation (1917).
+w: a neutron, $^1_0\mathrm{n}$ || an electron, $^{\ 0}_{-1}\mathrm{e}$ || an alpha particle, $^4_2\mathrm{He}$
+m: p2
+
+Q: In the reaction $^{9}_{4}\mathrm{Be}+\,^4_2\mathrm{He}\rightarrow\,^{12}_{6}\mathrm{C}+X$, what is $X$?
+A: a neutron
+chk: kw :: neutron
+x: $A$: $9+4=13=12+1$; $Z$: $4+2=6=6+0$. So $X$ has $A=1$, $Z=0$ — a neutron. This is how Chadwick discovered the neutron.
+w: a proton || an electron || a gamma ray
+m: p2
+
+## Mass defect
+Q: Define the mass defect of a nucleus.
+A: The difference between the total mass of the separate nucleons and the mass of the nucleus: $\Delta m=Zm_p+Nm_n-m_{\text{nucleus}}$.
+chk: kw :: (difference|less|smaller|missing) ; (mass) ; (nucleon|separate|constituent|individual)
+x: The nucleus is lighter than its parts; the missing mass equals the binding energy: $E_b=\Delta m\,c^2$.
+w: The mass lost by a nucleus when it undergoes beta decay || The mass of the electrons removed during ionisation || The extra mass a nucleus gains when it absorbs neutrons
+m: m1*
+
+Q: Calculate the mass defect of helium-4 in u. ($m_p=1.00728\ \mathrm{u}$, $m_n=1.00866\ \mathrm{u}$, nuclear mass $=4.00151\ \mathrm{u}$)
+A: $0.0304\ \mathrm{u}$
+chk: num u=u tol=0.5%
+calc: 2*1.00728+2*1.00866-4.00151
+x: $\Delta m=2(1.00728)+2(1.00866)-4.00151=4.03188-4.00151=0.03037\,\mathrm{u}$.
+w: $0.304\ \mathrm{u}$ || $4.03\ \mathrm{u}$ || $0.00304\ \mathrm{u}$
+m: p3
+
+Q: A mass defect of $1\ \mathrm{u}$ corresponds to what energy?
+A: $931.5\ \mathrm{MeV}$
+chk: num u=MeV val=931.5 tol=0.3%
+x: $1\,\mathrm{u}=1.661\times10^{-27}\,\mathrm{kg}$ and $E=mc^2=1.492\times10^{-10}\,\mathrm{J}=931.5\,\mathrm{MeV}$.
+w: $9.315\ \mathrm{MeV}$ || $93.15\ \mathrm{MeV}$ || $0.5110\ \mathrm{MeV}$
+m: m1*
+
+## Binding energy
+Q: Define the binding energy of a nucleus.
+A: The energy needed to separate the nucleus completely into its individual nucleons.
+chk: kw :: (energy) ; (separate|split|break|pull|remov|free) ; (nucleon|proton|neutron|constituent)
+f: $E_b=\Delta m\,c^2$
+x: It is also the energy released when the nucleus is assembled from free nucleons.
+w: The energy needed to remove one electron from the atom || The kinetic energy of the nucleons in the nucleus || The energy released when the nucleus decays
+m: m1*
+
+Q: The mass defect of helium-4 is $0.0304\ \mathrm{u}$. What is its binding energy in MeV? ($1\ \mathrm{u}=931.5\ \mathrm{MeV}/c^2$)
+A: $28.3\ \mathrm{MeV}$
+chk: num u=MeV tol=0.5%
+calc: 0.0304*931.5
+x: $E_b=(0.0304)(931.5)=28.3\,\mathrm{MeV}$, or $7.07\,\mathrm{MeV}$ per nucleon.
+w: $0.0304\ \mathrm{MeV}$ || $283\ \mathrm{MeV}$ || $7.07\ \mathrm{MeV}$
+m: p2*
+
+Q: Which nuclide has the highest binding energy per nucleon, and what does this imply?
+A: Iron-56 (and nearby nuclides); fusion of light nuclei and fission of heavy nuclei both release energy.
+chk: kw :: (iron|fe|56|nickel|ni)
+x: Nuclei lighter than iron gain binding by fusing; nuclei heavier than iron gain binding by splitting. Peak is $\approx8.8\,\mathrm{MeV}$ per nucleon.
+w: Uranium-238, so heavy nuclei are the most stable || Hydrogen-1, so fusion is always endothermic || Helium-4, so alpha decay releases no energy
+m: m1*
+
+## Fission and fusion
+Q: What is nuclear fission?
+A: The splitting of a heavy nucleus (e.g. $^{235}$U) into two lighter nuclei, releasing neutrons and energy.
+chk: kw :: (split|divid|break) ; (heavy|large|uranium|plutonium|nucleus)
+x: Each fission releases about $200\,\mathrm{MeV}$, mostly as kinetic energy of fragments. The released neutrons can trigger a chain reaction.
+w: The joining of two light nuclei into a heavier nucleus || The emission of an alpha particle from a heavy nucleus || The capture of an electron by a nucleus
+m: m1*
+
+Q: What is nuclear fusion, and why does it require extreme temperatures?
+A: Light nuclei combine into a heavier nucleus; high temperature is needed to overcome Coulomb repulsion between the positively charged nuclei.
+chk: kw :: (combin|join|fuse|merge) ; (repuls|coulomb|barrier|positive|charge)
+x: In the Sun's core ($\sim1.5\times10^7\,\mathrm{K}$) protons fuse via the $p$–$p$ chain, with quantum tunnelling helping. Fusion reactors need $\sim10^8\,\mathrm{K}$.
+w: Heavy nuclei split in two; high temperature makes the nucleus unstable || Nuclei fuse only if they are neutral; heat removes the charge || Fusion requires high pressure only; temperature plays no role
+m: m1*
+
+Q: In a fission reactor, what is the role of the moderator and of the control rods?
+A: The moderator slows neutrons so they cause fission; the control rods absorb neutrons to regulate the chain reaction.
+chk: kw :: (moderator|slow) ; (control|absorb)
+x: Slow ("thermal") neutrons are much more likely to be captured by $^{235}\mathrm{U}$. Control rods (cadmium, boron) can shut the reaction down.
+w: The moderator absorbs neutrons; control rods slow them down || The moderator cools the reactor; control rods generate neutrons || The moderator shields radiation; control rods start the chain reaction
+m: c2
+
+Q: The fusion reaction $^2\mathrm{H}+\,^3\mathrm{H}\rightarrow\,^4\mathrm{He}+n$ releases $17.6\ \mathrm{MeV}$. What is the approximate mass converted to energy, in u?
+A: $0.0189\ \mathrm{u}$
+chk: num u=u tol=0.5%
+calc: 17.6/931.5
+x: $\Delta m=\dfrac{E}{c^2}=\dfrac{17.6\,\mathrm{MeV}}{931.5\,\mathrm{MeV/u}}=0.0189\,\mathrm{u}$.
+w: $0.189\ \mathrm{u}$ || $16\,400\ \mathrm{u}$ || $0.00189\ \mathrm{u}$
+m: p2
+
+## Standard Model overview
+Q: What are the two classes of fundamental matter particles in the Standard Model?
+A: Quarks and leptons
+chk: kw :: quark ; lepton
+x: Each class has three generations. Quarks feel the strong force; leptons do not.
+w: Protons and neutrons || Bosons and mesons || Hadrons and baryons
+m: m1*
+
+Q: Name the six quark flavours.
+A: up, down, charm, strange, top, bottom
+chk: kw :: up ; down ; charm ; strange ; top ; bottom
+x: Up ($+\tfrac23e$), charm and top have charge $+\tfrac23e$; down, strange and bottom have charge $-\tfrac13e$.
+w: up, down, left, right, front, back || up, down, charm, strange, spin, colour || red, green, blue, up, down, flavour
+m: m1
+
+Q: What is the quark content of a proton and of a neutron?
+A: Proton: $uud$; neutron: $udd$.
+chk: kw :: uud ; udd
+x: Proton charge: $\tfrac23+\tfrac23-\tfrac13=+1$. Neutron: $\tfrac23-\tfrac13-\tfrac13=0$.
+w: Proton: $udd$; neutron: $uud$ || Proton: $uuu$; neutron: $ddd$ || Proton: $uds$; neutron: $uus$
+m: c2*
+
+Q: What is the total electric charge of a particle with quarks $uud$, in units of $e$?
+A: $+1$
+chk: num val=1
+calc: 2/3+2/3-1/3
+x: $u$ has $+\tfrac23$ and $d$ has $-\tfrac13$, so $uud=\tfrac43-\tfrac13=+1$ (a proton).
+w: $0$ || $+\tfrac13$ || $+\tfrac23$
+m: p2
+
+## Fundamental particles and interactions
+Q: List the four fundamental interactions and their relative strengths (strongest to weakest).
+A: strong, electromagnetic, weak, gravitational
+chk: list ord :: strong, electromagnetic, weak, gravitational
+alt: strong, electromagnetic, weak, gravity
+x: Relative strengths: $1:10^{-2}:10^{-6}:10^{-39}$ at the nucleon scale. Gravity dominates at large scale because it is always attractive and long-ranged.
+w: gravitational, weak, electromagnetic, strong || electromagnetic, strong, weak, gravitational || strong, weak, electromagnetic, gravitational
+m: m1*
+
+Q: Match each interaction with its exchange (gauge) boson: electromagnetic, strong, weak.
+A: photon (EM); gluon (strong); $W^\pm$ and $Z^0$ (weak)
+chk: kw :: photon ; gluon ; w
+x: The graviton is the hypothesised boson of gravity, but is not in the Standard Model. The Higgs boson gives mass to particles via the Higgs field.
+w: gluon (EM); photon (strong); Higgs (weak) || photon (weak); $W$ (EM); gluon (gravity) || graviton (EM); photon (strong); gluon (weak)
+m: m1*
+
+Q: What is a lepton? Name the three charged leptons.
+A: A fundamental fermion that does not feel the strong force; electron, muon and tau.
+chk: kw :: electron ; muon ; tau
+x: Each charged lepton has an associated neutrino: $\nu_e,\nu_\mu,\nu_\tau$.
+w: A particle made of three quarks: proton, neutron and delta || A force carrier: photon, gluon and $W$ || A particle with no mass: photon, gluon and graviton
+m: m1
+
+Q: What distinguishes a baryon from a meson?
+A: A baryon is made of three quarks (e.g. proton, neutron); a meson of a quark–antiquark pair (e.g. pion).
+chk: kw :: (baryon) ; (three|3) ; (meson) ; (pair|antiquark|two|2)
+x: Both are hadrons and both feel the strong force. Baryon number is conserved in all known interactions.
+w: A baryon is made of a quark–antiquark pair; a meson of three quarks || Baryons are leptons; mesons are bosons with no quark content || Baryons have integer spin; mesons have half-integer spin
+m: c1

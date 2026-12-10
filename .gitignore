@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.claude/
+.DS_Store
+*.log
+
+# your own exports (progress backups, card CSVs) should not end up in a public repository
+stem-memory-lab-backup-*.json
+stem-memory-lab-content-*.json
+*-cards-*.csv
+ids.txt

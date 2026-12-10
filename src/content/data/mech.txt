@@ -1,0 +1,891 @@
+// Classical Mechanics.  g = 9.81 m/s^2 unless a question says otherwise.
+# mech
+
+## SI units and dimensional analysis
+Q: What is the SI base unit of mass?
+A: kilogram (kg)
+alt: kg
+alt: kilogram
+x: The kilogram is the only SI base unit whose name carries a prefix; the gram is *not* the base unit.
+w: gram (g) || newton (N) || tonne (t)
+m: m1
+
+Q: Write the dimensions of force using $\mathrm{M}$ (mass), $\mathrm{L}$ (length) and $\mathrm{T}$ (time).
+A: $\mathrm{M\,L\,T^{-2}}$
+chk: expr :: M*L*T^(-2)
+x: From $F=ma$: $[F]=\mathrm{M}\cdot\mathrm{L}\mathrm{T}^{-2}$. This is why $1\,\mathrm{N}=1\,\mathrm{kg\,m\,s^{-2}}$.
+w: $\mathrm{M\,L\,T^{-1}}$ || $\mathrm{M\,L^{2}\,T^{-2}}$ || $\mathrm{M\,L^{-1}\,T^{-2}}$
+h: Use $F=ma$.
+m: m2*
+
+Q: Which quantity has dimensions $\mathrm{M\,L^2\,T^{-2}}$?
+A: Energy (or work)
+chk: kw :: energy|work|joule
+x: $E=\tfrac12mv^2$ has dimensions $\mathrm{M}(\mathrm{L/T})^2=\mathrm{M\,L^2\,T^{-2}}$; the unit is the joule.
+w: Momentum || Power || Pressure
+m: m2
+
+Q: Convert $72\ \mathrm{km/h}$ to $\mathrm{m/s}$.
+A: $20\ \mathrm{m/s}$
+chk: num u=m/s
+calc: 72/3.6
+x: $72\times\frac{1000\ \text{m}}{3600\ \text{s}}=20\ \mathrm{m/s}$. Dividing km/h by $3.6$ gives m/s.
+m: p1
+
+Q: What power of ten is the prefix "micro" ($\mu$)?
+A: $10^{-6}$
+chk: num val=1e-6 tol=0.001
+x: milli $=10^{-3}$, micro $=10^{-6}$, nano $=10^{-9}$, pico $=10^{-12}$.
+w: $10^{-3}$ || $10^{-9}$ || $10^{6}$
+m: m1
+
+Q: The period $T$ of a pendulum depends on its length $l$ and on $g$. Which combination of $l$ and $g$ has the dimension of time?
+A: $\sqrt{l/g}$
+chk: expr :: sqrt(l/g)
+x: $[l/g]=\mathrm{L}/(\mathrm{L\,T^{-2}})=\mathrm{T^2}$, so $\sqrt{l/g}$ has dimension $\mathrm{T}$. Dimensional analysis cannot give the factor $2\pi$ – the true period is $2\pi\sqrt{l/g}$.
+w: $\sqrt{g/l}$ || $l/g$ || $lg$
+m: c2
+
+## Scalars and vectors
+Q: Which of these is a vector: speed, distance, displacement, mass?
+A: Displacement
+chk: kw :: displacement
+x: Displacement has both magnitude and direction. Speed, distance and mass are scalars.
+w: Speed || Distance || Mass
+m: c1
+
+Q: Two perpendicular vectors have magnitudes $3$ and $4$. What is the magnitude of their sum?
+A: $5$
+chk: num
+calc: sqrt(3^2+4^2)
+x: Perpendicular vectors add by Pythagoras: $\sqrt{3^2+4^2}=5$.
+m: p1
+
+Q: A vector of magnitude $A$ points at angle $\theta$ above the $+x$ axis. Give its components $(A_x,A_y)$.
+A: $(A\cos\theta,\ A\sin\theta)$
+chk: tuple :: A*cos(theta), A*sin(theta)
+x: $\cos\theta$ is adjacent over hypotenuse (the $x$-part) and $\sin\theta$ is opposite over hypotenuse (the $y$-part).
+w: $(A\sin\theta,\ A\cos\theta)$ || $(A\tan\theta,\ A)$ || $(A\cos\theta,\ A\tan\theta)$
+m: m1*
+
+Q: Find the magnitude of the vector $(-6,\ 8)$.
+A: $10$
+chk: num
+calc: sqrt(36+64)
+x: $\sqrt{(-6)^2+8^2}=\sqrt{100}=10$. Signs vanish when squaring.
+m: p1
+
+Q: How do you add two vectors graphically?
+A: Place them tip-to-tail; the resultant runs from the first tail to the last tip.
+chk: kw :: tip|head, tail
+x: Vector addition is commutative, so the order does not matter. The parallelogram rule gives the same resultant.
+w: Add their magnitudes and keep the larger direction || Multiply the magnitudes and add the angles || Subtract the shorter from the longer
+m: c1
+
+## Position, displacement, velocity and acceleration
+Q: Define the average velocity in terms of displacement $\Delta x$ and time interval $\Delta t$.
+A: $\bar v=\dfrac{\Delta x}{\Delta t}$
+chk: expr :: Delta_x/Delta_t
+alt: $\dfrac{x_f-x_i}{t_f-t_i}$
+x: Velocity is displacement per unit time – a vector. Average speed uses total *distance* instead.
+w: $\dfrac{\Delta t}{\Delta x}$ || $\Delta x\,\Delta t$ || $\dfrac{\Delta x}{\Delta t^{2}}$
+m: m1
+
+Q: A runner completes one 400 m lap of a track in 80 s and ends where she started. What are her average speed and average velocity (in that order)?
+A: $5\ \mathrm{m/s}$ and $0$
+chk: tuple u=m/s :: 5, 0
+x: Average speed $=\text{distance}/\text{time}=400/80=5\ \mathrm{m/s}$. The displacement over a full lap is zero, so the average velocity is $0$.
+m: c2*
+
+Q: Instantaneous acceleration is the derivative of what with respect to time?
+A: Velocity ($a=\dfrac{dv}{dt}$)
+chk: kw :: velocity|speed|v
+x: $a=\dfrac{dv}{dt}=\dfrac{d^2x}{dt^2}$.
+w: Position ($a=dx/dt$) || Force ($a=dF/dt$) || Momentum ($a=dp/dt$)
+m: m1
+
+Q: On a velocity–time graph, what do the gradient and the area under the curve represent?
+A: Gradient = acceleration; area = displacement
+chk: kw :: acceleration, displacement|distance
+x: $a=\Delta v/\Delta t$ is the slope, and $\Delta x=\int v\,dt$ is the area.
+w: Gradient = displacement; area = acceleration || Gradient = jerk; area = speed || Gradient = force; area = energy
+m: c1*
+
+Q: A particle's position is $x(t)=3t^2-2t$ (metres, seconds). What is its velocity at $t=2\ \mathrm{s}$?
+A: $10\ \mathrm{m/s}$
+chk: num u=m/s
+calc: 6*2-2
+x: $v=\dfrac{dx}{dt}=6t-2$, so $v(2)=12-2=10\ \mathrm{m/s}$.
+m: p2
+
+## Linear motion
+Q: A car travels $90\ \mathrm{km}$ in $1.5\ \mathrm{h}$ at constant speed. What is its speed?
+A: $60\ \mathrm{km/h}$
+chk: num u=km/h
+calc: 90/1.5
+x: Speed $=\text{distance}/\text{time}$.
+m: p1
+
+Q: A car drives $30\ \mathrm{km}$ at $60\ \mathrm{km/h}$ and then $30\ \mathrm{km}$ at $30\ \mathrm{km/h}$. What is the average speed for the whole trip?
+A: $40\ \mathrm{km/h}$
+chk: num u=km/h
+calc: 60/(30/60+30/30)
+x: Total distance $60\ \mathrm{km}$; total time $0.5+1=1.5\ \mathrm{h}$; average $=40\ \mathrm{km/h}$. It is *not* the mean of the two speeds ($45$) because more time is spent going slowly.
+w: $45\ \mathrm{km/h}$ || $50\ \mathrm{km/h}$ || $36\ \mathrm{km/h}$
+m: p2*
+
+Q: What does a horizontal straight line on a position–time graph mean?
+A: The object is at rest.
+chk: kw :: rest|stationary|not moving|zero velocity
+x: The gradient of an $x$–$t$ graph is velocity. A zero gradient means zero velocity.
+w: Constant acceleration || Constant non-zero velocity || Free fall
+m: c1
+
+Q: A train moves at $25\ \mathrm{m/s}$ for $2$ minutes. How far does it travel?
+A: $3000\ \mathrm{m}$
+chk: num u=m
+calc: 25*120
+x: Convert time first: $2\ \text{min}=120\ \text{s}$, then $d=vt=25\times120=3000\ \mathrm{m}$.
+m: p1
+
+## Uniformly accelerated motion
+Q: Write $v$ in terms of $u$, $a$ and $t$ (constant acceleration).
+A: $v=u+at$
+chk: expr :: u+a*t
+x: Definition of constant acceleration: $a=(v-u)/t$.
+w: $v=u+\tfrac12at^2$ || $v=ut+\tfrac12at^2$ || $v=u-at^2$
+m: m1*
+
+Q: Write the displacement $s$ in terms of $u$, $a$ and $t$.
+A: $s=ut+\tfrac12at^2$
+chk: expr :: u*t+0.5*a*t^2
+x: Average velocity $\tfrac12(u+v)$ times $t$, with $v=u+at$.
+w: $s=ut+at^2$ || $s=\tfrac12(u+v)t^2$ || $s=u+\tfrac12at^2$
+m: m1*
+
+Q: Write $v^2$ in terms of $u$, $a$ and the displacement $s$ (no time).
+A: $v^2=u^2+2as$
+chk: expr :: u^2+2*a*s
+x: Eliminate $t$ between $v=u+at$ and $s=ut+\tfrac12at^2$. Use it whenever $t$ is neither given nor wanted.
+w: $v^2=u^2+as$ || $v^2=u^2-2as$ || $v^2=u+2as$
+m: m1*
+
+Q: Write $s$ using the average velocity: in terms of $u$, $v$ and $t$.
+A: $s=\dfrac{u+v}{2}\,t$
+chk: expr :: (u+v)/2*t
+x: For constant acceleration the average velocity is the mean of initial and final velocities.
+m: m1
+
+Q: A car starts from rest and accelerates at $3\ \mathrm{m/s^2}$ for $8\ \mathrm{s}$. How fast is it going?
+A: $24\ \mathrm{m/s}$
+chk: num u=m/s
+calc: 3*8
+x: $v=u+at=0+3\times8=24\ \mathrm{m/s}$.
+m: p1
+
+Q: The same car (from rest, $a=3\ \mathrm{m/s^2}$) – how far does it travel in those $8\ \mathrm{s}$?
+A: $96\ \mathrm{m}$
+chk: num u=m
+calc: 0.5*3*8^2
+x: $s=\tfrac12at^2=\tfrac12\times3\times64=96\ \mathrm{m}$.
+m: p1
+
+Q: A car moving at $20\ \mathrm{m/s}$ brakes with constant deceleration $5\ \mathrm{m/s^2}$. What is its stopping distance?
+A: $40\ \mathrm{m}$
+chk: num u=m
+calc: 20^2/(2*5)
+x: Use $v^2=u^2+2as$ with $v=0$: $s=\dfrac{u^2}{2|a|}=\dfrac{400}{10}=40\ \mathrm{m}$. Doubling the speed quadruples the distance.
+m: p2*
+
+Q: A stone is dropped from rest. How fast is it moving after $2.0\ \mathrm{s}$ (take $g=9.81\ \mathrm{m/s^2}$, ignore drag)?
+A: $19.6\ \mathrm{m/s}$
+chk: num u=m/s
+calc: g*2
+x: $v=gt=9.81\times2.0\approx19.6\ \mathrm{m/s}$.
+m: p1
+
+## Projectile motion
+Q: A projectile is launched with speed $v_0$ at angle $\theta$ above the horizontal. Give the initial velocity components $(v_{0x},v_{0y})$.
+A: $(v_0\cos\theta,\ v_0\sin\theta)$
+chk: tuple :: v_0*cos(theta), v_0*sin(theta)
+x: Horizontal motion is uniform; vertical motion has acceleration $-g$. The two components are independent.
+m: m1*
+
+Q: What is the vertical velocity of a projectile at the top of its path, and what is its acceleration there?
+A: $v_y=0$ and $a=g$ downward
+chk: kw :: zero|0, g|9.8|downward
+x: Gravity still acts at the peak: only the vertical velocity is momentarily zero. The horizontal velocity is unchanged.
+w: $v_y=0$ and $a=0$ || $v_y=v_0$ and $a=g$ downward || $v_y=0$ and $a=g$ upward
+m: c2*
+
+Q: Give the range $R$ of a projectile on level ground (no drag) in terms of $v_0$, $\theta$ and $g$.
+A: $R=\dfrac{v_0^2\sin2\theta}{g}$
+chk: expr :: v_0^2*sin(2*theta)/g
+x: Time of flight $2v_0\sin\theta/g$ times horizontal speed $v_0\cos\theta$, then $2\sin\theta\cos\theta=\sin2\theta$.
+w: $R=\dfrac{v_0\sin2\theta}{g}$ || $R=\dfrac{v_0^2\sin\theta}{g}$ || $R=\dfrac{v_0^2\sin2\theta}{2g}$
+m: m2*
+
+Q: Give the maximum height $H$ of a projectile launched at $v_0$, angle $\theta$.
+A: $H=\dfrac{v_0^2\sin^2\theta}{2g}$
+chk: expr :: v_0^2*sin(theta)^2/(2*g)
+x: At the top $v_y=0$, so $0=(v_0\sin\theta)^2-2gH$.
+w: $H=\dfrac{v_0^2\sin2\theta}{2g}$ || $H=\dfrac{v_0\sin\theta}{2g}$ || $H=\dfrac{v_0^2\cos^2\theta}{2g}$
+m: m2*
+
+Q: Give the time of flight $T$ for a projectile that lands at the launch height.
+A: $T=\dfrac{2v_0\sin\theta}{g}$
+chk: expr :: 2*v_0*sin(theta)/g
+x: Vertical motion returns to zero displacement: $0=v_0\sin\theta\,T-\tfrac12gT^2$.
+m: m2
+
+Q: For a given launch speed on level ground without drag, what launch angle gives the maximum range?
+A: $45^\circ$
+chk: num u=deg
+calc: 45
+x: $R\propto\sin2\theta$ is largest when $2\theta=90^\circ$. Angles $\theta$ and $90^\circ-\theta$ give equal ranges.
+w: $30^\circ$ || $60^\circ$ || $90^\circ$
+m: m1*
+
+Q: A ball is kicked horizontally at $10\ \mathrm{m/s}$ from a $20\ \mathrm{m}$ cliff. How long until it hits the ground ($g=9.81\ \mathrm{m/s^2}$)?
+A: $2.02\ \mathrm{s}$
+chk: num u=s tol=1%
+calc: sqrt(2*20/g)
+x: Only the vertical motion matters: $h=\tfrac12gt^2\Rightarrow t=\sqrt{2h/g}=\sqrt{40/9.81}\approx2.02\ \mathrm{s}$.
+m: p2
+
+Q: A ball is thrown at $20\ \mathrm{m/s}$ at $30^\circ$ above the horizontal from level ground. What is its time of flight ($g=9.81$)?
+A: $2.04\ \mathrm{s}$
+chk: num u=s tol=1%
+calc: 2*20*sin(30*deg)/g
+x: $T=2v_0\sin\theta/g=2\times20\times0.5/9.81\approx2.04\ \mathrm{s}$.
+m: p2
+
+## Circular motion
+Q: Give the centripetal acceleration in terms of speed $v$ and radius $r$.
+A: $a_c=\dfrac{v^2}{r}$
+chk: expr :: v^2/r
+alt: $\omega^2 r$
+x: Directed toward the centre. With $v=\omega r$ this is also $\omega^2r$.
+w: $\dfrac{v}{r^2}$ || $vr$ || $\dfrac{v^2}{r^2}$
+m: m1*
+
+Q: How are linear speed $v$, angular speed $\omega$ and radius $r$ related?
+A: $v=\omega r$
+chk: expr :: omega*r
+x: Arc length $s=r\theta$; differentiate with respect to time.
+m: m1
+
+Q: How are the angular speed $\omega$, period $T$ and frequency $f$ related?
+A: $\omega=\dfrac{2\pi}{T}=2\pi f$
+chk: expr :: 2*pi/T
+alt: $2\pi f$
+x: One revolution is $2\pi$ radians and takes time $T=1/f$.
+m: m1
+
+Q: A car takes a circular bend of radius $50\ \mathrm{m}$ at $20\ \mathrm{m/s}$. What is its centripetal acceleration?
+A: $8\ \mathrm{m/s^2}$
+chk: num u=m/s^2
+calc: 20^2/50
+x: $a_c=v^2/r=400/50=8\ \mathrm{m/s^2}$.
+m: p1
+
+Q: A $1200\ \mathrm{kg}$ car goes round that same bend (radius $50\ \mathrm{m}$, speed $20\ \mathrm{m/s}$). What centripetal force is needed?
+A: $9600\ \mathrm{N}$
+chk: num u=N
+calc: 1200*20^2/50
+x: $F=ma_c=mv^2/r=1200\times8=9600\ \mathrm{N}$, supplied by friction between tyres and road.
+m: p2
+
+Q: Does the centripetal force do work on an object moving in a circle at constant speed?
+A: No – the force is perpendicular to the velocity, so $W=0$.
+chk: kw :: no|zero|none|doesn't|does not
+x: Work is $Fd\cos\theta$ with $\theta=90^\circ$. The speed (and kinetic energy) stays constant.
+m: c2
+
+Q: A wheel turns at $120\ \mathrm{rpm}$. What is its angular speed in rad/s?
+A: $12.6\ \mathrm{rad/s}$
+chk: num u=rad/s tol=0.5%
+calc: 120*2*pi/60
+x: $120\ \text{rev/min}=2\ \text{rev/s}$, and each revolution is $2\pi\ \text{rad}$, so $\omega=4\pi\approx12.6\ \mathrm{rad/s}$.
+m: p2
+
+## Newton's laws
+Q: State Newton's second law for a body of constant mass $m$: the net force equals…
+A: $F_{\text{net}}=ma$
+chk: expr :: m*a
+x: More generally $\vec F_{\text{net}}=\dfrac{d\vec p}{dt}$. The acceleration points along the net force.
+w: $mv$ || $\dfrac{m}{a}$ || $\dfrac12ma^2$
+m: m1*
+
+Q: State Newton's first law.
+A: A body stays at rest or moves with constant velocity unless a net external force acts on it.
+chk: kw :: net|resultant|unbalanced, force, constant velocity|uniform|at rest|rest
+x: Also called the law of inertia. Zero net force means zero acceleration, not zero velocity.
+w: Force equals mass times acceleration || Every action has an equal and opposite reaction || A body always moves in the direction of the net force
+m: c1
+
+Q: Do an action force and its Newton's-third-law reaction cancel each other?
+A: No – they act on different bodies, so they never appear on the same free-body diagram.
+chk: kw :: no, different|two bodies|other body|separate|each other
+x: Third-law pairs: equal magnitude, opposite direction, same type of force, acting on *different* objects.
+m: c2*
+
+Q: What net force gives a $1500\ \mathrm{kg}$ car an acceleration of $2\ \mathrm{m/s^2}$?
+A: $3000\ \mathrm{N}$
+chk: num u=N
+calc: 1500*2
+x: $F=ma=1500\times2=3000\ \mathrm{N}$.
+m: p1
+
+Q: What is the weight of a $70\ \mathrm{kg}$ person on Earth ($g=9.81\ \mathrm{m/s^2}$)?
+A: $687\ \mathrm{N}$
+chk: num u=N tol=0.5%
+calc: 70*g
+x: Weight is a force: $W=mg=70\times9.81\approx687\ \mathrm{N}$. Mass ($70\ \mathrm{kg}$) does not change with location.
+m: p1
+
+Q: A $2\ \mathrm{kg}$ block is pulled by $10\ \mathrm{N}$ to the right and $4\ \mathrm{N}$ to the left. What is its acceleration?
+A: $3\ \mathrm{m/s^2}$
+chk: num u=m/s^2
+calc: (10-4)/2
+x: Net force $=10-4=6\ \mathrm{N}$ to the right; $a=F/m=6/2=3\ \mathrm{m/s^2}$ in that direction.
+m: p1
+
+## Free-body diagrams
+Q: Which forces act on a book resting on a horizontal table?
+A: Its weight (down) and the normal force from the table (up).
+chk: kw :: weight|gravity|mg, normal|support
+x: At rest, the two forces balance: $N=mg$. Do not draw the force the book exerts on the table – it acts on the table.
+w: Weight and friction || Weight, normal force and a force "of motion" || Only its weight
+m: c1
+
+Q: A mass $m$ rests on a level surface. Give the normal force $N$.
+A: $N=mg$
+chk: expr :: m*g
+x: Vertical equilibrium: $N-mg=0$.
+m: m1
+
+Q: A person of mass $m$ stands on a scale in a lift accelerating upward at $a$. What does the scale read (the normal force)?
+A: $N=m(g+a)$
+chk: expr :: m*(g+a)
+x: Newton's second law upward: $N-mg=ma$. Accelerating up feels heavier; accelerating down ($a<0$) feels lighter.
+w: $m(g-a)$ || $mg$ || $ma$
+m: c2*
+
+Q: A $5\ \mathrm{kg}$ mass hangs at rest from a rope. What is the tension?
+A: $49\ \mathrm{N}$
+chk: num u=N tol=0.5%
+calc: 5*g
+x: Equilibrium: $T=mg=5\times9.81\approx49\ \mathrm{N}$.
+m: p1
+
+Q: A $70\ \mathrm{kg}$ person stands in a lift accelerating upward at $2\ \mathrm{m/s^2}$. What is the normal force from the floor?
+A: $827\ \mathrm{N}$
+chk: num u=N tol=0.5%
+calc: 70*(g+2)
+x: $N=m(g+a)=70\times(9.81+2)\approx827\ \mathrm{N}$, compared with $687\ \mathrm{N}$ at rest.
+m: p2
+
+Q: In a free-body diagram, which forces do you draw?
+A: Only the forces acting *on* the chosen object (not the forces it exerts on others, and not net force).
+chk: kw :: on, object|body
+x: Choose one body, isolate it, and draw every external force on it. Then resolve along convenient axes and apply $\sum\vec F=m\vec a$.
+m: c1
+
+## Friction and inclined planes
+Q: Give the upper limit on static friction in terms of $\mu_s$ and the normal force $N$.
+A: $f_s\le\mu_sN$
+chk: expr :: mu_s*N
+x: Static friction adjusts to match the applied force up to this maximum.
+m: m1
+
+Q: Give the kinetic friction force in terms of $\mu_k$ and $N$.
+A: $f_k=\mu_kN$
+chk: expr :: mu_k*N
+x: Kinetic friction is roughly independent of speed and contact area.
+m: m1
+
+Q: A block slides down a frictionless incline of angle $\theta$. Give its acceleration.
+A: $a=g\sin\theta$
+chk: expr :: g*sin(theta)
+x: Along the slope the only force is the component of weight, $mg\sin\theta$, so $a=g\sin\theta$ – independent of mass.
+w: $g\cos\theta$ || $g\tan\theta$ || $g$
+m: m1*
+
+Q: A block of mass $m$ rests on an incline of angle $\theta$. Give the normal force.
+A: $N=mg\cos\theta$
+chk: expr :: m*g*cos(theta)
+x: Perpendicular to the slope: $N=mg\cos\theta$. Parallel: $mg\sin\theta$.
+w: $mg\sin\theta$ || $mg$ || $mg\tan\theta$
+m: m1*
+
+Q: A block slides down a frictionless $30^\circ$ incline. Find its acceleration ($g=9.81\ \mathrm{m/s^2}$).
+A: $4.91\ \mathrm{m/s^2}$
+chk: num u=m/s^2 tol=0.5%
+calc: g*sin(30*deg)
+x: $a=g\sin30^\circ=9.81\times0.5=4.905\ \mathrm{m/s^2}$.
+m: p1
+
+Q: A block is just about to slide on an incline of angle $\theta$. What is the coefficient of static friction $\mu_s$?
+A: $\mu_s=\tan\theta$
+chk: expr :: tan(theta)
+x: Parallel: $mg\sin\theta=\mu_smg\cos\theta$, so $\mu_s=\tan\theta$.
+w: $\sin\theta$ || $\cos\theta$ || $\cot\theta$
+m: c2*
+
+Q: A $10\ \mathrm{kg}$ box slides on a rough floor with $\mu_k=0.3$. What is the kinetic friction force?
+A: $29.4\ \mathrm{N}$
+chk: num u=N tol=0.5%
+calc: 0.3*10*g
+x: $f_k=\mu_kN=\mu_kmg=0.3\times10\times9.81\approx29.4\ \mathrm{N}$.
+m: p1
+
+Q: In the simple friction model, does the friction force depend on the contact area of the surfaces?
+A: No – only on the normal force and the coefficient of friction.
+chk: kw :: no|independent|doesn't|does not
+x: $f=\mu N$ contains no area term (an approximation that works well for many dry surfaces).
+m: c1
+
+## Work, energy and power
+Q: Write the work done by a constant force $F$ over displacement $d$ at angle $\theta$ to the force.
+A: $W=Fd\cos\theta$
+chk: expr :: F*d*cos(theta)
+x: Only the component of force along the displacement does work.
+w: $W=Fd\sin\theta$ || $W=Fd\tan\theta$ || $W=\dfrac{F}{d}\cos\theta$
+m: m1*
+
+Q: Give the kinetic energy of a body of mass $m$ moving at speed $v$.
+A: $K=\tfrac12mv^2$
+chk: expr :: 0.5*m*v^2
+x: Doubling the speed quadruples the kinetic energy.
+w: $mv$ || $mv^2$ || $\tfrac12mv$
+m: m1*
+
+Q: Give the gravitational potential energy of mass $m$ at height $h$ near the Earth's surface.
+A: $U=mgh$
+chk: expr :: m*g*h
+x: Valid when $g$ is approximately constant (height small compared with Earth's radius).
+m: m1*
+
+Q: State the work–energy theorem.
+A: The net work done on a body equals its change in kinetic energy: $W_{\text{net}}=\Delta K$.
+chk: kw :: net work|total work|work done, kinetic energy
+x: $W_{\text{net}}=\tfrac12mv_f^2-\tfrac12mv_i^2$. It holds for every force, conservative or not.
+m: c1
+
+Q: Define power and give two formulae for it.
+A: $P=\dfrac{W}{t}=Fv$
+chk: expr :: F*v
+alt: $W/t$
+x: Power is the rate of doing work; the SI unit is the watt, $1\ \mathrm{W}=1\ \mathrm{J/s}$. $P=Fv$ uses instantaneous force and speed along the force.
+m: m1
+
+Q: What is the kinetic energy of a $1000\ \mathrm{kg}$ car at $20\ \mathrm{m/s}$?
+A: $200\ \mathrm{kJ}$
+chk: num u=J
+calc: 0.5*1000*20^2
+x: $\tfrac12mv^2=\tfrac12\times1000\times400=200000\ \mathrm{J}$.
+m: p1
+
+Q: What average power is needed to lift a $50\ \mathrm{kg}$ load by $10\ \mathrm{m}$ in $20\ \mathrm{s}$ at constant speed ($g=9.81$)?
+A: $245\ \mathrm{W}$
+chk: num u=W tol=0.5%
+calc: 50*g*10/20
+x: Work $=mgh=50\times9.81\times10=4905\ \mathrm{J}$; power $=4905/20\approx245\ \mathrm{W}$.
+m: p2
+
+Q: Give the energy stored in a spring of constant $k$ compressed or stretched by $x$.
+A: $U=\tfrac12kx^2$
+chk: expr :: 0.5*k*x^2
+x: The work done against the force $F=kx$: $\int_0^xkx'\,dx'=\tfrac12kx^2$.
+w: $kx$ || $\tfrac12kx$ || $kx^2$
+m: m1*
+
+Q: How many joules are there in one kilowatt-hour?
+A: $3.6\times10^6\ \mathrm{J}$
+chk: num u=J
+calc: 1000*3600
+x: $1\ \mathrm{kW\cdot h}=1000\ \mathrm{W}\times3600\ \mathrm{s}=3.6\ \mathrm{MJ}$.
+m: p1
+
+## Conservation of energy
+Q: Under what condition is the total mechanical energy of a system conserved?
+A: When only conservative forces (e.g. gravity, ideal springs) do work – no friction or other dissipative forces.
+chk: kw :: conservative|no friction|no dissipat|no non-conservative|only gravity
+x: Then $K+U=\text{constant}$. With friction, mechanical energy is converted to thermal energy, but total energy is still conserved.
+m: c1*
+
+Q: A ball is dropped from rest from a height of $5\ \mathrm{m}$. How fast is it moving just before it hits the ground ($g=9.81$, no drag)?
+A: $9.9\ \mathrm{m/s}$
+chk: num u=m/s tol=1%
+calc: sqrt(2*g*5)
+x: $mgh=\tfrac12mv^2\Rightarrow v=\sqrt{2gh}=\sqrt{98.1}\approx9.9\ \mathrm{m/s}$.
+m: p2
+
+Q: A mass is released from rest at height $h$ above the lowest point of a smooth curve. Give its speed at the bottom.
+A: $v=\sqrt{2gh}$
+chk: expr :: sqrt(2*g*h)
+x: Independent of mass and of the shape of the curve.
+w: $\sqrt{gh}$ || $2gh$ || $\sqrt{2g/h}$
+m: m1*
+
+Q: A mass $m$ compresses a spring (constant $k$) by $x$ and is released on a frictionless surface. Give its maximum speed.
+A: $v=x\sqrt{\dfrac{k}{m}}$
+chk: expr :: x*sqrt(k/m)
+x: $\tfrac12kx^2=\tfrac12mv^2$.
+w: $x\sqrt{\dfrac{m}{k}}$ || $\dfrac{kx}{m}$ || $\sqrt{kx}$
+m: c2
+
+Q: At what point of a swinging pendulum is the kinetic energy greatest?
+A: At the lowest point of the swing.
+chk: kw :: lowest|bottom|equilibrium|middle
+x: There the potential energy is smallest, so the kinetic energy is largest; at the extremes the speed is momentarily zero.
+w: At the highest point || At the extremes of the swing || It is the same everywhere
+m: c1
+
+Q: A $2\ \mathrm{kg}$ block is released from rest at the top of a frictionless ramp $1.5\ \mathrm{m}$ high. What is its kinetic energy at the bottom ($g=9.81$)?
+A: $29.4\ \mathrm{J}$
+chk: num u=J tol=0.5%
+calc: 2*g*1.5
+x: All the potential energy $mgh=2\times9.81\times1.5\approx29.4\ \mathrm{J}$ becomes kinetic energy.
+m: p1
+
+## Momentum and impulse
+Q: Define the linear momentum of a body.
+A: $\vec p=m\vec v$
+chk: expr :: m*v
+x: A vector with the direction of the velocity; the SI unit is $\mathrm{kg\,m/s}$ ($=\mathrm{N\,s}$).
+m: m1
+
+Q: State the impulse–momentum theorem.
+A: Impulse equals the change in momentum: $J=F\Delta t=\Delta p$.
+chk: kw :: change in momentum|momentum change|delta p|Δp|mv
+x: For a variable force the impulse is $\int F\,dt$, the area under the force–time graph.
+m: m1*
+
+Q: What is the momentum of a $0.5\ \mathrm{kg}$ ball moving at $12\ \mathrm{m/s}$?
+A: $6\ \mathrm{kg\,m/s}$
+chk: num u=kg*m/s
+calc: 0.5*12
+x: $p=mv=0.5\times12=6\ \mathrm{kg\,m/s}$.
+m: p1
+
+Q: A $0.15\ \mathrm{kg}$ ball hits a wall at $20\ \mathrm{m/s}$ and rebounds at $15\ \mathrm{m/s}$ along the same line. What is the magnitude of the impulse on the ball?
+A: $5.25\ \mathrm{N\,s}$
+chk: num u=N*s
+calc: 0.15*(20+15)
+x: Take the rebound direction positive: $\Delta p=0.15\times15-0.15\times(-20)=0.15\times35=5.25\ \mathrm{N\,s}$. The velocity *reverses*, so the changes add.
+m: p2*
+
+Q: If that impact lasts $0.01\ \mathrm{s}$, what is the average force on the ball?
+A: $525\ \mathrm{N}$
+chk: num u=N
+calc: 5.25/0.01
+x: $F_{\text{avg}}=\Delta p/\Delta t=5.25/0.01=525\ \mathrm{N}$.
+m: p1
+
+Q: Why does an airbag reduce injury in a crash?
+A: It lengthens the stopping time, so the same change in momentum needs a smaller average force.
+chk: kw :: time|longer|longer time|duration, force
+x: $F_{\text{avg}}=\Delta p/\Delta t$. Increasing $\Delta t$ for the same $\Delta p$ reduces $F_{\text{avg}}$.
+m: c1
+
+## Collisions
+Q: What quantity is conserved in every collision between bodies of an isolated system?
+A: Total linear momentum
+chk: kw :: momentum
+x: No external net force means $\sum\vec p$ is constant. Kinetic energy is conserved only in elastic collisions.
+w: Total kinetic energy || Total velocity || Total mechanical energy
+m: c1*
+
+Q: What distinguishes an elastic collision from an inelastic one?
+A: In an elastic collision kinetic energy is conserved; in an inelastic one some is converted to other forms.
+chk: kw :: kinetic energy, conserved|conservation|same|constant
+x: Momentum is conserved in both. A perfectly inelastic collision is one where the bodies stick together (maximum energy lost).
+m: c1
+
+Q: Masses $m_1$ and $m_2$ with velocities $v_1$, $v_2$ collide and stick together. Give their common final velocity.
+A: $v=\dfrac{m_1v_1+m_2v_2}{m_1+m_2}$
+chk: expr :: (m_1*v_1+m_2*v_2)/(m_1+m_2)
+x: Momentum conservation: $m_1v_1+m_2v_2=(m_1+m_2)v$.
+m: m1*
+
+Q: A $2\ \mathrm{kg}$ cart moving at $3\ \mathrm{m/s}$ hits a stationary $1\ \mathrm{kg}$ cart and they stick. Find the final speed.
+A: $2\ \mathrm{m/s}$
+chk: num u=m/s
+calc: 2*3/(2+1)
+x: $p=2\times3=6\ \mathrm{kg\,m/s}$ is shared by $3\ \mathrm{kg}$: $v=6/3=2\ \mathrm{m/s}$. Energy lost: $9-6=3\ \mathrm{J}$.
+m: p1
+
+Q: In a head-on elastic collision between equal masses, with one initially at rest, what happens?
+A: They exchange velocities – the moving one stops and the other moves off with its speed.
+chk: kw :: exchange|swap, velocit|speed
+x: Solve momentum and kinetic energy conservation together: $v_1'=0$, $v_2'=v_1$.
+m: c2
+
+Q: In a one-dimensional elastic collision, how does the relative speed of separation compare with the relative speed of approach?
+A: They are equal.
+chk: kw :: equal|same
+x: Combining momentum and kinetic energy conservation gives $v_2'-v_1'=-(v_2-v_1)$.
+m: c2
+
+## Centre of mass
+Q: Give the $x$-coordinate of the centre of mass of two point masses $m_1$ at $x_1$ and $m_2$ at $x_2$.
+A: $x_{\text{cm}}=\dfrac{m_1x_1+m_2x_2}{m_1+m_2}$
+chk: expr :: (m_1*x_1+m_2*x_2)/(m_1+m_2)
+x: A mass-weighted average position.
+m: m1*
+
+Q: A $2\ \mathrm{kg}$ mass is at $x=0$ and a $3\ \mathrm{kg}$ mass at $x=5\ \mathrm{m}$. Where is the centre of mass?
+A: $3\ \mathrm{m}$
+chk: num u=m
+calc: (2*0+3*5)/(2+3)
+x: $(2\times0+3\times5)/5=3\ \mathrm{m}$ – closer to the heavier mass.
+m: p1
+
+Q: Where is the centre of mass of a uniform rod?
+A: At its midpoint.
+chk: kw :: middle|midpoint|centre|center|half
+x: Symmetry puts the mass-weighted average at the geometric centre.
+m: c1
+
+Q: What can you say about the motion of the centre of mass of a system when the net external force is zero?
+A: It moves with constant velocity (and total momentum is conserved).
+chk: kw :: constant velocity|constant speed|uniform|doesn't accelerate|momentum
+x: $M\vec a_{\text{cm}}=\vec F_{\text{ext}}$ – internal forces cannot change the motion of the centre of mass.
+m: c2*
+
+Q: A thrown spinning rod follows a complicated motion. What path does its centre of mass follow (no drag)?
+A: A parabola, like a point projectile.
+chk: kw :: parabola|parabolic
+x: The only external force is gravity, so the centre of mass accelerates at $g$ downward regardless of the spin.
+m: c2
+
+## Rotational motion
+Q: Write the rotational analogue of $v=u+at$: $\omega$ in terms of $\omega_0$, $\alpha$ and $t$.
+A: $\omega=\omega_0+\alpha t$
+chk: expr :: omega_0+alpha*t
+x: Linear → angular: $x\to\theta$, $v\to\omega$, $a\to\alpha$.
+m: m1
+
+Q: Give the rotational kinetic energy of a body with moment of inertia $I$ and angular speed $\omega$.
+A: $K=\tfrac12I\omega^2$
+chk: expr :: 0.5*I*omega^2
+x: Compare $\tfrac12mv^2$: $m\to I$, $v\to\omega$.
+m: m1*
+
+Q: Give the moment of inertia of a point mass $m$ at distance $r$ from the axis.
+A: $I=mr^2$
+chk: expr :: m*r^2
+x: For many masses, $I=\sum m_ir_i^2$.
+m: m1*
+
+Q: Give the moment of inertia of a uniform solid disc (or cylinder) of mass $M$ and radius $R$ about its central axis.
+A: $I=\tfrac12MR^2$
+chk: expr :: 0.5*M*R^2
+w: $MR^2$ || $\tfrac25MR^2$ || $\tfrac13MR^2$
+x: Other results to remember: thin hoop $MR^2$; solid sphere $\tfrac25MR^2$; thin rod about its centre $\tfrac1{12}ML^2$, about one end $\tfrac13ML^2$.
+m: m2*
+
+Q: Give the moment of inertia of a uniform solid sphere of mass $M$ and radius $R$ about a diameter.
+A: $I=\tfrac25MR^2$
+chk: expr :: 0.4*M*R^2
+x: Mass is concentrated nearer the axis than in a disc, so the coefficient ($0.4$) is smaller than the disc's $0.5$.
+w: $\tfrac12MR^2$ || $\tfrac23MR^2$ || $MR^2$
+m: m2
+
+Q: A wheel starts from rest with angular acceleration $2\ \mathrm{rad/s^2}$ for $5\ \mathrm{s}$. What is its final angular speed?
+A: $10\ \mathrm{rad/s}$
+chk: num u=rad/s
+calc: 2*5
+x: $\omega=\omega_0+\alpha t=0+2\times5=10\ \mathrm{rad/s}$.
+m: p1
+
+Q: Through what angle does that wheel turn in those $5\ \mathrm{s}$?
+A: $25\ \mathrm{rad}$
+chk: num u=rad
+calc: 0.5*2*5^2
+x: $\theta=\omega_0t+\tfrac12\alpha t^2=\tfrac12\times2\times25=25\ \mathrm{rad}$ ($\approx4$ revolutions).
+m: p1
+
+## Torque
+Q: Give the magnitude of the torque of a force $F$ applied at distance $r$ from the pivot at angle $\theta$ between $\vec r$ and $\vec F$.
+A: $\tau=rF\sin\theta$
+chk: expr :: r*F*sin(theta)
+x: $\vec\tau=\vec r\times\vec F$. Only the component of $F$ perpendicular to $\vec r$ turns the body.
+w: $\tau=rF\cos\theta$ || $\tau=\dfrac{F}{r}\sin\theta$ || $\tau=rF\tan\theta$
+m: m1*
+
+Q: State Newton's second law for rotation.
+A: $\tau_{\text{net}}=I\alpha$
+chk: expr :: I*alpha
+x: The rotational counterpart of $F=ma$.
+m: m1*
+
+Q: A $20\ \mathrm{N}$ force is applied perpendicular to a spanner $0.4\ \mathrm{m}$ from the bolt. What torque does it produce?
+A: $8\ \mathrm{N\,m}$
+chk: num u=N*m
+calc: 20*0.4
+x: $\tau=rF\sin90^\circ=0.4\times20=8\ \mathrm{N\,m}$.
+m: p1
+
+Q: A $40\ \mathrm{kg}$ child sits $1.5\ \mathrm{m}$ from the pivot of a balanced seesaw. How far from the pivot must a $30\ \mathrm{kg}$ child sit on the other side?
+A: $2\ \mathrm{m}$
+chk: num u=m
+calc: 40*1.5/30
+x: Balance of torques: $40g\times1.5=30g\times d\Rightarrow d=2\ \mathrm{m}$.
+m: p2
+
+Q: What two conditions must hold for a rigid body to be in static equilibrium?
+A: Net force $=0$ and net torque $=0$.
+chk: kw :: force, torque|moment
+x: Both translation and rotation must be unchanged. Torques may be taken about any convenient point.
+m: c1
+
+## Angular momentum
+Q: Give the angular momentum of a rigid body with moment of inertia $I$ and angular speed $\omega$.
+A: $L=I\omega$
+chk: expr :: I*omega
+x: For a point mass, $\vec L=\vec r\times\vec p$, magnitude $mvr\sin\theta$.
+m: m1*
+
+Q: When is angular momentum conserved?
+A: When the net external torque is zero.
+chk: kw :: torque, zero|no|net
+x: $\tau_{\text{net}}=dL/dt$. This explains a skater speeding up when pulling in her arms.
+m: c1*
+
+Q: A skater spins at $2\ \mathrm{rev/s}$ and pulls her arms in so that her moment of inertia halves. What is her new rate?
+A: $4\ \mathrm{rev/s}$
+alt: $4\ \mathrm{Hz}$
+chk: num u=rev/s
+calc: 2*2
+x: $I_1\omega_1=I_2\omega_2$ with $I_2=I_1/2$ gives $\omega_2=2\omega_1$. Her rotational kinetic energy doubles (she does work pulling in).
+m: p2
+
+Q: A $2\ \mathrm{kg}$ mass moves tangentially at $4\ \mathrm{m/s}$ on a circle of radius $3\ \mathrm{m}$. What is its angular momentum about the centre?
+A: $24\ \mathrm{kg\,m^2/s}$
+chk: num u=kg*m^2/s
+calc: 2*4*3
+x: $L=mvr=2\times4\times3=24\ \mathrm{kg\,m^2/s}$.
+m: p1
+
+## Gravitation and orbital motion
+Q: State Newton's law of universal gravitation for the force between masses $m_1$ and $m_2$ at separation $r$.
+A: $F=\dfrac{Gm_1m_2}{r^2}$
+chk: expr :: G*m_1*m_2/r^2
+x: Attractive, inverse-square; $G=6.674\times10^{-11}\ \mathrm{N\,m^2\,kg^{-2}}$.
+w: $F=\dfrac{Gm_1m_2}{r}$ || $F=\dfrac{G(m_1+m_2)}{r^2}$ || $F=\dfrac{m_1m_2}{Gr^2}$
+m: m1*
+
+Q: Give the gravitational field strength at the surface of a planet of mass $M$ and radius $R$.
+A: $g=\dfrac{GM}{R^2}$
+chk: expr :: G*M/R^2
+x: Set $mg=GMm/R^2$. At height $r$ above the centre use $GM/r^2$.
+m: m1*
+
+Q: Give the orbital speed for a circular orbit of radius $r$ around a mass $M$.
+A: $v=\sqrt{\dfrac{GM}{r}}$
+chk: expr :: sqrt(G*M/r)
+x: Gravity supplies the centripetal force: $GMm/r^2=mv^2/r$.
+w: $\sqrt{\dfrac{GM}{r^2}}$ || $\dfrac{GM}{r}$ || $\sqrt{\dfrac{2GM}{r}}$
+m: m2*
+
+Q: Express Kepler's third law for a circular orbit: $T^2$ in terms of $r$, $G$ and $M$.
+A: $T^2=\dfrac{4\pi^2r^3}{GM}$
+chk: expr :: 4*pi^2*r^3/(G*M)
+x: With $v=2\pi r/T$ in $v^2=GM/r$. In general $T^2\propto a^3$ (semi-major axis).
+m: m2*
+
+Q: Give the escape speed from the surface of a body of mass $M$ and radius $R$.
+A: $v_{\text{esc}}=\sqrt{\dfrac{2GM}{R}}$
+chk: expr :: sqrt(2*G*M/R)
+x: Set $\tfrac12mv^2=GMm/R$. It is $\sqrt2$ times the circular-orbit speed at the surface.
+m: m2*
+
+Q: Give the gravitational potential energy of masses $M$ and $m$ separated by $r$ (zero at infinity).
+A: $U=-\dfrac{GMm}{r}$
+chk: expr :: -G*M*m/r
+x: Negative because gravity is attractive: you must add energy to separate the masses to infinity.
+m: m2
+
+Q: Estimate $g$ at Earth's surface from $M=5.97\times10^{24}\ \mathrm{kg}$ and $R=6.371\times10^{6}\ \mathrm{m}$.
+A: $9.81\ \mathrm{m/s^2}$
+chk: num u=m/s^2 tol=0.5%
+calc: G*5.97e24/(6.371e6)^2
+x: $g=GM/R^2=\dfrac{6.674\times10^{-11}\times5.97\times10^{24}}{(6.371\times10^6)^2}\approx9.82\ \mathrm{m/s^2}$.
+m: p2
+
+Q: Estimate Earth's escape speed ($M=5.97\times10^{24}\ \mathrm{kg}$, $R=6.371\times10^{6}\ \mathrm{m}$).
+A: $11.2\ \mathrm{km/s}$
+chk: num u=km/s tol=0.5%
+calc: sqrt(2*G*5.97e24/6.371e6)/1000
+x: $\sqrt{2GM/R}\approx1.12\times10^4\ \mathrm{m/s}$.
+m: p2
+
+Q: State Kepler's three laws.
+A: (1) Orbits are ellipses with the Sun at one focus; (2) a line from the Sun to a planet sweeps equal areas in equal times; (3) $T^2\propto a^3$.
+chk: kw :: ellip, equal area|equal areas|areal, t^2|period squared|t²|cube|a^3
+x: The second law is conservation of angular momentum; the third follows from inverse-square gravity.
+m: c2*
+
+## Simple harmonic motion
+Q: What is the defining equation of simple harmonic motion (acceleration in terms of $\omega$ and displacement $x$)?
+A: $a=-\omega^2x$
+chk: expr :: -omega^2*x
+x: The restoring acceleration is proportional to the displacement and opposite to it. Solutions: $x=A\cos(\omega t+\phi)$.
+w: $a=\omega x$ || $a=\omega^2x$ || $a=-\omega x^2$
+m: m1*
+
+Q: Give the period of a mass $m$ on a spring of constant $k$.
+A: $T=2\pi\sqrt{\dfrac mk}$
+chk: expr :: 2*pi*sqrt(m/k)
+x: $\omega=\sqrt{k/m}$ and $T=2\pi/\omega$. The period is independent of the amplitude.
+w: $2\pi\sqrt{\dfrac km}$ || $\dfrac1{2\pi}\sqrt{\dfrac km}$ || $2\pi\dfrac mk$
+m: m1*
+
+Q: Give the period of a simple pendulum of length $l$ (small angles).
+A: $T=2\pi\sqrt{\dfrac lg}$
+chk: expr :: 2*pi*sqrt(l/g)
+x: Independent of mass and (for small angles) of amplitude.
+w: $2\pi\sqrt{\dfrac gl}$ || $\pi\sqrt{\dfrac lg}$ || $2\pi\dfrac lg$
+m: m1*
+
+Q: Write the displacement in SHM with amplitude $A$, angular frequency $\omega$ and phase constant $\phi$.
+A: $x=A\cos(\omega t+\phi)$
+chk: expr :: A*cos(omega*t+phi)
+alt: $A\sin(\omega t+\phi)$
+x: The phase constant sets where in the cycle the motion starts at $t=0$.
+m: m1
+
+Q: Give the maximum speed and maximum acceleration in SHM of amplitude $A$ and angular frequency $\omega$.
+A: $v_{\max}=A\omega$ and $a_{\max}=A\omega^2$
+chk: tuple :: A*omega, A*omega^2
+x: Max speed occurs at the equilibrium point; max acceleration at the turning points.
+m: m2*
+
+Q: Give the total mechanical energy of a spring–mass oscillator of amplitude $A$.
+A: $E=\tfrac12kA^2$
+chk: expr :: 0.5*k*A^2
+x: At the turning points all the energy is elastic: $\tfrac12kA^2$. It is constant throughout the motion.
+m: m1*
+
+Q: A $0.5\ \mathrm{kg}$ mass on a spring with $k=200\ \mathrm{N/m}$ oscillates. What is its period?
+A: $0.314\ \mathrm{s}$
+chk: num u=s tol=0.5%
+calc: 2*pi*sqrt(0.5/200)
+x: $T=2\pi\sqrt{m/k}=2\pi\sqrt{0.0025}=2\pi\times0.05\approx0.314\ \mathrm{s}$.
+m: p2
+
+Q: What is the period of a $1.00\ \mathrm{m}$ pendulum on Earth ($g=9.81\ \mathrm{m/s^2}$)?
+A: $2.01\ \mathrm{s}$
+chk: num u=s tol=0.5%
+calc: 2*pi*sqrt(1/g)
+x: $T=2\pi\sqrt{1/9.81}\approx2.006\ \mathrm{s}$ – a "seconds pendulum" has $T=2\ \mathrm{s}$ and length $\approx0.994\ \mathrm{m}$.
+m: p1
+
+Q: In SHM, how does the velocity phase compare with the displacement?
+A: The velocity leads the displacement by a quarter of a cycle ($90^\circ$, $\pi/2$).
+chk: kw :: 90|quarter|π/2|pi/2
+x: If $x=A\cos\omega t$, then $v=-A\omega\sin\omega t=A\omega\cos(\omega t+\pi/2)$.
+m: c2

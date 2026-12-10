@@ -1,0 +1,478 @@
+// Instructional lessons: Linear Algebra
+
+## linalg | Vector notation
+L: A vector is a list of movements
+why: A vector has size and direction. Writing it as components says how far to move along each axis.
+rule: $a\mathbf i+b\mathbf j+c\mathbf k=\begin{pmatrix}a\\b\\c\end{pmatrix}$
+eg: Write $4\mathbf i-2\mathbf k$ as components.
+step: Match each unit vector to an axis :: $\mathbf i$ is x, $\mathbf j$ is y, $\mathbf k$ is z.
+step: Fill missing directions with zero :: There is no $\mathbf j$ term.
+step: Result :: $(4,\,0,\,-2)$.
+warn: Don't drop the zero: position in the list matters.
+try: Write $3\mathbf j+\mathbf k$ in components $(x,y,z)$.
+ans: $(0,\ 3,\ 1)$
+chk: tuple :: 0, 3, 1
+sol: No $\mathbf i$ term gives a zero first component.
+
+## linalg | Vector components
+L: Split a vector with sine and cosine
+why: A slanted vector is easier to handle as a horizontal part plus a vertical part.
+rule: $v_x=|v|\cos\theta$, $v_y=|v|\sin\theta$ ($\theta$ from the x-axis)
+eg: A vector of length $10$ is at $30^\circ$. Find its components.
+step: Draw the right triangle :: The vector is the hypotenuse.
+step: Horizontal part :: $10\cos30^\circ=5\sqrt3\approx8.66$.
+step: Vertical part :: $10\sin30^\circ=5$.
+step: Check :: $\sqrt{75+25}=10$.
+warn: If the angle is measured from the **y**-axis, sine and cosine swap.
+try: A vector of length $4$ points at $90^\circ$. Give $(v_x, v_y)$.
+ans: $(0,\ 4)$
+chk: tuple :: 0, 4
+sol: $\cos90^\circ=0$ and $\sin90^\circ=1$.
+
+## linalg | Vector addition and subtraction
+L: Component by component
+why: Adding vectors is doing one movement after another.
+rule: $\mathbf a\pm\mathbf b=(a_1\pm b_1,\ a_2\pm b_2)$
+eg: Find $(7,6)-(-2,5)$.
+step: First components :: $7-(-2)=9$.
+step: Second components :: $6-5=1$.
+step: Result :: $(9,\,1)$.
+warn: Magnitudes do not add: $|\mathbf a+\mathbf b|$ is usually less than $|\mathbf a|+|\mathbf b|$.
+try: Compute $(1,-3)+(4,5)$.
+ans: $(5,\ 2)$
+chk: tuple :: 5, 2
+sol: $1+4=5$, $-3+5=2$.
+
+## linalg | Scalar multiplication
+L: Stretch, shrink or flip
+why: Multiplying by a number scales the length; a negative number also reverses the direction.
+rule: $k(a_1,a_2)=(ka_1,ka_2)$
+eg: Find $-3(2,-1)$.
+step: Multiply the first component :: $-6$.
+step: Multiply the second :: $3$.
+step: Interpret :: Three times as long, pointing the opposite way.
+warn: Every component is multiplied, not just the first.
+try: Compute $4(1,0,-2)$.
+ans: $(4,\ 0,\ -8)$
+chk: tuple :: 4, 0, -8
+sol: Multiply each entry by $4$.
+
+## linalg | Magnitude
+L: Pythagoras in any dimension
+why: The length of a vector is the diagonal of the box its components make.
+rule: $|\mathbf v|=\sqrt{v_1^2+v_2^2+v_3^2}$
+eg: Find $|(2,-3,6)|$.
+step: Square each component :: $4, 9, 36$.
+step: Add :: $49$.
+step: Take the root :: $7$.
+warn: Squares are positive, so negative components never reduce the length.
+try: Find $|(5,\,-12)|$.
+ans: $13$
+chk: num val=13
+sol: $\sqrt{25+144}=13$.
+
+## linalg | Unit vectors
+L: Divide by the length
+why: A unit vector keeps only the direction.
+rule: $\hat{\mathbf v}=\dfrac{\mathbf v}{|\mathbf v|}$
+eg: Find the unit vector along $(3,4)$.
+step: Find the length :: $|\mathbf v|=5$.
+step: Divide each component :: $(3/5,\,4/5)$.
+step: Check :: $\dfrac9{25}+\dfrac{16}{25}=1$.
+warn: The zero vector has no direction, so no unit vector.
+try: Find the unit vector along $(0,-7)$.
+ans: $(0,\ -1)$
+chk: tuple :: 0, -1
+sol: The length is $7$.
+
+## linalg | Dot product
+L: Multiply matching components and add
+why: The dot product measures how much two vectors point the same way. The result is a number.
+rule: $\mathbf a\cdot\mathbf b=a_1b_1+a_2b_2+a_3b_3=|\mathbf a||\mathbf b|\cos\theta$
+eg: Compute $(-3,1)\cdot(6,5)$.
+step: First pair :: $(-3)(6)=-18$.
+step: Second pair :: $(1)(5)=5$.
+step: Add :: $-13$.
+step: Interpret :: Negative means the angle is more than $90^\circ$.
+warn: A dot product of zero means the vectors are perpendicular.
+try: For which $k$ are $(2,k)$ and $(3,-2)$ perpendicular?
+ans: $3$
+chk: num val=3
+sol: $6-2k=0$.
+
+## linalg | Angles between vectors
+L: Solve the dot product for the angle
+why: The two formulas for the dot product together give the angle.
+rule: $\cos\theta=\dfrac{\mathbf a\cdot\mathbf b}{|\mathbf a||\mathbf b|}$
+eg: Find the angle between $(1,0)$ and $(1,1)$.
+step: Dot product :: $1$.
+step: Lengths :: $1$ and $\sqrt2$.
+step: Cosine :: $\dfrac{1}{\sqrt2}$.
+step: Angle :: $45^\circ$.
+warn: Divide by **both** lengths before applying arccos.
+try: Find the angle in degrees between $(1,0)$ and $(0,3)$.
+ans: $90^\circ$
+chk: num val=90
+alt: 90
+sol: The dot product is $0$.
+
+## linalg | Projections
+L: The shadow of one vector on another
+why: The projection is the part of $\mathbf a$ that lies along $\mathbf b$.
+rule: $\mathrm{proj}_{\mathbf b}\mathbf a=\dfrac{\mathbf a\cdot\mathbf b}{\mathbf b\cdot\mathbf b}\,\mathbf b$
+eg: Project $(3,4)$ onto $(1,0)$.
+step: Dot of a with b :: $3$.
+step: Dot of b with itself :: $1$.
+step: Scale b :: $3(1,0)=(3,0)$.
+step: Check :: The remainder $(0,4)$ is perpendicular to $\mathbf b$.
+warn: The result is a vector along $\mathbf b$, the one you project **onto**.
+try: Project $(2,2)$ onto $(0,5)$.
+ans: $(0,\ 2)$
+chk: tuple :: 0, 2
+sol: $\dfrac{10}{25}(0,5)=(0,2)$.
+
+## linalg | Cross product
+L: A vector perpendicular to both
+why: In three dimensions the cross product gives a normal to the plane of two vectors; its length is the parallelogram's area.
+rule: $\mathbf a\times\mathbf b=(a_2b_3-a_3b_2,\ a_3b_1-a_1b_3,\ a_1b_2-a_2b_1)$
+eg: Compute $(1,2,3)\times(4,5,6)$.
+step: First component (cover row 1) :: $2\cdot6-3\cdot5=-3$.
+step: Second component (note the order) :: $3\cdot4-1\cdot6=6$.
+step: Third component (cover row 3) :: $1\cdot5-2\cdot4=-3$.
+step: Check perpendicularity :: $(-3,6,-3)\cdot(1,2,3)=-3+12-9=0$.
+warn: Order matters: $\mathbf b\times\mathbf a=-\,\mathbf a\times\mathbf b$.
+try: Compute $(1,0,0)\times(0,1,0)$.
+ans: $(0,\ 0,\ 1)$
+chk: tuple :: 0, 0, 1
+sol: This is $\mathbf i\times\mathbf j=\mathbf k$.
+
+## linalg | Matrix notation
+L: Rows first, then columns
+why: A matrix is a rectangular table; its size and entries are always named row first.
+rule: an $m\times n$ matrix has $m$ rows and $n$ columns; $a_{ij}$ is row $i$, column $j$
+eg: In $A=\begin{pmatrix}1&2&3\\4&5&6\end{pmatrix}$ give the size and $a_{21}$.
+step: Count the rows :: $2$.
+step: Count the columns :: $3$, so $A$ is $2\times3$.
+step: Locate a21 :: Row $2$, column $1$: the entry $4$.
+warn: $a_{21}$ and $a_{12}$ are different entries.
+try: For the same $A$, what is $a_{13}$?
+ans: $3$
+chk: num val=3
+sol: Row $1$, column $3$.
+
+## linalg | Matrix addition and multiplication
+L: Row times column
+why: Matrix multiplication composes two linear transformations; each entry is a dot product.
+rule: $(AB)_{ij}=(\text{row }i\text{ of }A)\cdot(\text{column }j\text{ of }B)$
+eg: Multiply $\begin{pmatrix}1&2\\3&4\end{pmatrix}\begin{pmatrix}5&6\\7&8\end{pmatrix}$.
+step: Check the sizes :: $(2\times2)(2\times2)$ works: inner numbers match.
+step: Row 1 with each column :: $1\cdot5+2\cdot7=19$ and $1\cdot6+2\cdot8=22$.
+step: Row 2 with each column :: $3\cdot5+4\cdot7=43$ and $3\cdot6+4\cdot8=50$.
+step: Assemble :: $\begin{pmatrix}19&22\\43&50\end{pmatrix}$.
+warn: Usually $AB\ne BA$. Addition, by contrast, is entry by entry and needs equal sizes.
+try: Multiply $\begin{pmatrix}2&0\\1&3\end{pmatrix}\begin{pmatrix}1&1\\0&2\end{pmatrix}$. Type rows separated by ;
+ans: $\begin{pmatrix}2&2\\1&7\end{pmatrix}$
+chk: mat :: 2 2; 1 7
+sol: Row 1: $(2,2)$. Row 2: $(1,\,1+6)=(1,7)$.
+
+## linalg | Matrix-vector multiplication
+L: A combination of the columns
+why: $A\mathbf v$ applies the transformation $A$ to the vector $\mathbf v$.
+rule: each output entry is a row of $A$ dotted with $\mathbf v$
+eg: Compute $\begin{pmatrix}2&1\\0&3\end{pmatrix}\begin{pmatrix}4\\5\end{pmatrix}$.
+step: Row 1 dot v :: $2\cdot4+1\cdot5=13$.
+step: Row 2 dot v :: $0\cdot4+3\cdot5=15$.
+step: Result :: $(13,\,15)$.
+warn: The number of columns of $A$ must equal the length of $\mathbf v$.
+try: Compute $\begin{pmatrix}1&-1\\2&2\end{pmatrix}\begin{pmatrix}3\\1\end{pmatrix}$.
+ans: $(2,\ 8)$
+chk: tuple :: 2, 8
+sol: $3-1=2$ and $6+2=8$.
+
+## linalg | Matrix transpose
+L: Flip across the diagonal
+why: Rows become columns; this appears in dot products and symmetric matrices.
+rule: $(A^{\mathsf T})_{ij}=A_{ji}$, $(AB)^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}$
+eg: Transpose $\begin{pmatrix}1&2&3\\4&5&6\end{pmatrix}$.
+step: First row becomes first column :: $(1,2,3)^{\mathsf T}$.
+step: Second row becomes second column :: $(4,5,6)^{\mathsf T}$.
+step: Result :: $\begin{pmatrix}1&4\\2&5\\3&6\end{pmatrix}$.
+warn: A $2\times3$ matrix transposes to $3\times2$.
+try: Transpose $\begin{pmatrix}7&1\\0&2\end{pmatrix}$. Type rows separated by ;
+ans: $\begin{pmatrix}7&0\\1&2\end{pmatrix}$
+chk: mat :: 7 0; 1 2
+sol: Swap the off-diagonal entries.
+
+## linalg | Identity matrix
+L: The "1" of matrices
+why: Multiplying by $I$ changes nothing, which is what makes inverses meaningful.
+rule: $AI=IA=A$
+eg: Verify with $A=\begin{pmatrix}3&4\\5&6\end{pmatrix}$ and $I=\begin{pmatrix}1&0\\0&1\end{pmatrix}$.
+step: Row 1 of A with columns of I :: $(3,\,4)$.
+step: Row 2 of A with columns of I :: $(5,\,6)$.
+step: Conclude :: $AI=A$.
+warn: A matrix of all ones is not the identity.
+try: What is the determinant of the $3\times3$ identity matrix?
+ans: $1$
+chk: num val=1
+sol: The product of the diagonal ones.
+
+## linalg | Determinants
+L: 2×2 and 3×3 determinants
+why: The determinant is the factor by which the matrix scales area (or volume). Zero means space gets flattened.
+rule: $\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc$
+eg: Find $\det\begin{pmatrix}1&2&0\\0&3&1\\2&0&1\end{pmatrix}$.
+step: Expand along the first row with signs + − + :: $1\cdot M_{11}-2\cdot M_{12}+0\cdot M_{13}$.
+step: First minor :: $M_{11}=3\cdot1-1\cdot0=3$.
+step: Second minor :: $M_{12}=0\cdot1-1\cdot2=-2$.
+step: Combine :: $1(3)-2(-2)+0=7$.
+warn: The middle term of the expansion carries a minus sign.
+try: Find $\det\begin{pmatrix}4&2\\3&5\end{pmatrix}$.
+ans: $14$
+chk: num val=14
+sol: $20-6=14$.
+
+## linalg | Inverse matrices
+L: The 2×2 inverse
+why: $A^{-1}$ undoes $A$. It exists only when the determinant is not zero.
+rule: $A^{-1}=\dfrac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$
+eg: Invert $\begin{pmatrix}2&1\\5&3\end{pmatrix}$.
+step: Determinant :: $6-5=1$.
+step: Swap the diagonal entries :: $3$ and $2$.
+step: Negate the other two :: $-1$ and $-5$.
+step: Divide by the determinant :: $\begin{pmatrix}3&-1\\-5&2\end{pmatrix}$.
+warn: Check with $AA^{-1}=I$.
+try: Invert $\begin{pmatrix}1&2\\1&3\end{pmatrix}$. Type rows separated by ;
+ans: $\begin{pmatrix}3&-2\\-1&1\end{pmatrix}$
+chk: mat :: 3 -2; -1 1
+sol: The determinant is $1$, so just swap and negate.
+
+## linalg | Linear systems
+L: What a solution is
+why: Each equation is a line (or plane); a solution is a point lying on all of them.
+rule: check a solution by substituting it into every equation
+eg: Solve $x+y=5$, $2x-y=4$.
+step: See that y cancels if added :: $+y$ and $-y$.
+step: Add the equations :: $3x=9$, so $x=3$.
+step: Back-substitute :: $3+y=5$, so $y=2$.
+step: Verify both :: $3+2=5$ and $6-2=4$.
+warn: A solution must satisfy **all** equations, not just one.
+try: Solve $x+2y=7$, $x-2y=-1$. Give $(x,y)$.
+ans: $(3,\ 2)$
+chk: tuple :: 3, 2
+sol: Adding gives $2x=6$, then $y=2$.
+
+## linalg | Substitution
+L: Solve for one, insert into the other
+why: Best when one equation already gives a variable directly.
+rule: express one unknown, substitute, solve, back-substitute
+eg: Solve $y=3x-1$ and $2x+y=9$.
+step: Insert y into the second equation :: $2x+(3x-1)=9$.
+step: Solve for x :: $5x=10$, so $x=2$.
+step: Back-substitute :: $y=3(2)-1=5$.
+warn: Keep brackets round the substituted expression, especially after a minus sign.
+try: Solve $x=2y$ and $x+y=12$. Give $(x,y)$.
+ans: $(8,\ 4)$
+chk: tuple :: 8, 4
+sol: $3y=12$.
+
+## linalg | Elimination
+L: Make one coefficient cancel
+why: Scaling equations so that a variable has opposite coefficients lets you add it away.
+rule: add multiples of equations
+eg: Solve $3x+2y=12$ and $5x-3y=1$.
+step: Choose a variable to remove :: $y$: use $3\times$ the first and $2\times$ the second.
+step: Scale :: $9x+6y=36$ and $10x-6y=2$.
+step: Add :: $19x=38$, so $x=2$.
+step: Back-substitute :: $6+2y=12$, so $y=3$.
+warn: Multiply every term, including the constant.
+try: Solve $2x+y=7$ and $x+y=4$. Give $(x,y)$.
+ans: $(3,\ 1)$
+chk: tuple :: 3, 1
+sol: Subtract the second from the first to get $x=3$.
+
+## linalg | Matrix representation of systems
+L: Pack a system into Ax = b
+why: The coefficients, unknowns and constants separate neatly, which makes systematic methods possible.
+rule: $A\mathbf x=\mathbf b$; augmented matrix $[A\mid\mathbf b]$
+eg: Write $-x-2y=-12$, $5x=10$ in matrix form.
+step: Line up the variables :: The second equation is $5x+0y=10$.
+step: Coefficient matrix :: $A=\begin{pmatrix}-1&-2\\5&0\end{pmatrix}$.
+step: Constant vector :: $\mathbf b=(-12,\,10)$.
+warn: A missing variable has coefficient $0$.
+try: For $2x-y=3$, $y=4$, what is the coefficient matrix? Type rows separated by ;
+ans: $\begin{pmatrix}2&-1\\0&1\end{pmatrix}$
+chk: mat :: 2 -1; 0 1
+sol: The second equation is $0x+1y=4$.
+
+## linalg | Gaussian elimination
+L: Make a staircase, then back-substitute
+why: Systematically removing variables works for any number of equations.
+rule: allowed moves: swap rows, scale a row, add a multiple of one row to another
+eg: Solve $x+y+z=6$, $2x+3y+z=11$, $x+2y+3z=14$.
+step: Clear x below the first row :: $R_2-2R_1$: $y-z=-1$. $R_3-R_1$: $y+2z=8$.
+step: Clear y below the second :: $R_3-R_2$: $3z=9$.
+step: Solve the last row :: $z=3$.
+step: Back-substitute :: $y=-1+3=2$, then $x=6-2-3=1$.
+warn: Apply each row operation to the constants too.
+try: Solve $x+y=3$, $x+2y=5$. Give $(x,y)$.
+ans: $(1,\ 2)$
+chk: tuple :: 1, 2
+sol: $R_2-R_1$ gives $y=2$, so $x=1$.
+
+## linalg | Row reduction
+L: Perform one row operation
+why: Row operations change the look of a system without changing its solutions.
+rule: $R_i\to R_i+kR_j$
+eg: Apply $R_2\to R_2-3R_1$ to $R_1=(1,2,3)$, $R_2=(3,7,10)$.
+step: Multiply the pivot row :: $3R_1=(3,6,9)$.
+step: Subtract entry by entry :: $(3-3,\ 7-6,\ 10-9)$.
+step: Result :: $(0,1,1)$.
+warn: Only the row you name changes; $R_1$ stays as it was.
+try: Apply $R_2\to R_2-2R_1$ to $R_1=(1,4)$, $R_2=(2,5)$. What is the new $R_2$?
+ans: $(0,\ -3)$
+chk: tuple :: 0, -3
+sol: $(2-2,\ 5-8)$.
+
+## linalg | Reduced row echelon form
+L: Pivots are 1 with zeros above and below
+why: In RREF the solution can be read straight off.
+rule: leading 1 in each row, each pivot column otherwise zero, staircase downwards
+eg: Reduce $\left(\begin{array}{cc|c}1&2&8\\0&1&3\end{array}\right)$.
+step: Look above the second pivot :: There is a $2$.
+step: Remove it :: $R_1-2R_2=(1,0,2)$.
+step: Read the answer :: $x=2$, $y=3$.
+warn: Echelon form only needs zeros below; **reduced** form also needs zeros above.
+try: Reduce $[2\ \ 0\mid 10]$, $[0\ \ 1\mid 4]$. Give the solution $(x,y)$.
+ans: $(5,\ 4)$
+chk: tuple :: 5, 4
+sol: Divide the first row by $2$.
+
+## linalg | Solving systems using inverse matrices
+L: x equals A-inverse b
+why: If $A$ has an inverse, multiplying on the left isolates the unknown vector.
+rule: $A\mathbf x=\mathbf b\Rightarrow\mathbf x=A^{-1}\mathbf b$
+eg: Solve $2x+y=5$, $5x+3y=13$.
+step: Write A and b :: $A=\begin{pmatrix}2&1\\5&3\end{pmatrix}$, $\mathbf b=(5,13)$.
+step: Invert :: $\det=1$, so $A^{-1}=\begin{pmatrix}3&-1\\-5&2\end{pmatrix}$.
+step: Multiply :: $(15-13,\ -25+26)$.
+step: Result :: $x=2$, $y=1$.
+warn: The order is $A^{-1}\mathbf b$, never $\mathbf bA^{-1}$.
+try: If $A^{-1}=\begin{pmatrix}1&1\\0&2\end{pmatrix}$ and $\mathbf b=(3,4)$, find $\mathbf x$.
+ans: $(7,\ 8)$
+chk: tuple :: 7, 8
+sol: $3+4=7$ and $0+8=8$.
+
+## linalg | Determining whether systems have zero, one or infinitely many solutions
+L: Read the last row
+why: Lines can cross once, be parallel, or coincide.
+rule: $\det A\ne0$: one solution. A row $0=c$ ($c\ne0$): none. A row $0=0$ with free variables: infinitely many
+eg: Classify $x+y=2$, $2x+2y=5$.
+step: Determinant :: $1\cdot2-1\cdot2=0$, so not exactly one.
+step: Eliminate :: $R_2-2R_1$ gives $0=1$.
+step: Conclude :: Contradiction: no solution (parallel lines).
+warn: A zero determinant alone does not say whether there are none or infinitely many.
+try: How many solutions has $x-y=1$, $3x-3y=3$? Answer 0, 1 or infinitely many.
+ans: infinitely many
+chk: kw :: infinit
+sol: The second equation is three times the first.
+
+## linalg | Linear independence
+L: No vector is built from the others
+why: Dependent vectors carry redundant directions.
+rule: independent $\iff c_1\mathbf v_1+\dots+c_n\mathbf v_n=\mathbf 0$ only for all $c_i=0$
+eg: Are $(1,2)$ and $(2,4)$ independent?
+step: Look for a multiple :: $(2,4)=2(1,2)$.
+step: Write the relation :: $2\mathbf a-\mathbf b=\mathbf0$ with non-zero coefficients.
+step: Conclude :: Dependent. The determinant is also $0$.
+warn: With three or more vectors, none need be a multiple of another and they can still be dependent.
+try: For which $k$ are $(1,3)$ and $(2,k)$ dependent?
+ans: $6$
+chk: num val=6
+sol: The determinant $k-6=0$.
+
+## linalg | Span
+L: Everything you can build
+why: The span of some vectors is the set of all their linear combinations.
+rule: $\mathbf w\in\mathrm{span}\{\mathbf u,\mathbf v\}\iff\mathbf w=a\mathbf u+b\mathbf v$ has a solution
+eg: Is $(5,1)$ in the span of $(1,1)$ and $(1,-1)$?
+step: Set up the combination :: $a+b=5$, $a-b=1$.
+step: Solve :: $a=3$, $b=2$.
+step: Conclude :: Yes: $3(1,1)+2(1,-1)=(5,1)$.
+warn: One non-zero vector spans only a line, not the plane.
+try: Write $(4,6)=a(2,0)+b(0,3)$. Give $(a,b)$.
+ans: $(2,\ 2)$
+chk: tuple :: 2, 2
+sol: $2a=4$ and $3b=6$.
+
+## linalg | Basis
+L: Just enough vectors
+why: A basis spans the space with no redundancy, so every vector has exactly one set of coordinates.
+rule: basis = independent **and** spanning
+eg: Do $(1,1)$ and $(1,-1)$ form a basis of $\mathbb R^2$?
+step: Count :: Two vectors for a 2-dimensional space.
+step: Test independence :: $\det=-1-1=-2\ne0$.
+step: Conclude :: Yes; two independent vectors in $\mathbb R^2$ also span it.
+warn: Three vectors in $\mathbb R^2$ are always dependent, so never a basis.
+try: How many vectors does every basis of $\mathbb R^3$ contain?
+ans: $3$
+chk: num val=3
+sol: This number is the dimension.
+
+## linalg | Dimension
+L: Count the free directions
+why: Dimension is the number of independent choices needed to name a point.
+rule: dimension = number of vectors in a basis
+eg: What is the dimension of the plane $x+y+z=0$?
+step: Count variables :: $3$.
+step: Count independent constraints :: $1$.
+step: Subtract :: $3-1=2$.
+step: Exhibit a basis :: $(1,-1,0)$ and $(1,0,-1)$.
+warn: Repeated or multiple copies of a constraint count once.
+try: What is the dimension of the set of solutions of $x=0$ and $y=0$ in $\mathbb R^3$?
+ans: $1$
+chk: num val=1
+sol: Only $z$ is free: it is the z-axis.
+
+## linalg | Rank
+L: Count the pivots
+why: Rank is the number of genuinely independent rows (equally, columns).
+rule: rank = number of non-zero rows in echelon form
+eg: Find the rank of $\begin{pmatrix}1&2\\2&4\end{pmatrix}$.
+step: Clear below the first pivot :: $R_2-2R_1=(0,0)$.
+step: Count non-zero rows :: $1$.
+step: Conclude :: Rank $1$.
+warn: Reduce first: a matrix with no zeros can still have low rank.
+try: Find the rank of the $2\times2$ identity matrix.
+ans: $2$
+chk: num val=2
+sol: It already has two pivots.
+
+## linalg | Eigenvalues and eigenvectors
+L: Find the eigenvalues
+why: An eigenvector keeps its direction under $A$; the eigenvalue is the stretch factor.
+rule: $\det(A-\lambda I)=0$
+eg: Find the eigenvalues of $\begin{pmatrix}4&2\\2&4\end{pmatrix}$.
+step: Subtract lambda on the diagonal :: $\begin{pmatrix}4-\lambda&2\\2&4-\lambda\end{pmatrix}$.
+step: Determinant :: $(4-\lambda)^2-4=0$.
+step: Solve :: $4-\lambda=\pm2$, so $\lambda=2,\,6$.
+step: Check :: Sum $=8$ (trace) and product $=12$ (determinant).
+warn: Subtract $\lambda$ only on the diagonal.
+try: Find the eigenvalues of $\begin{pmatrix}3&0\\0&-2\end{pmatrix}$.
+ans: $3,\ -2$
+chk: list :: 3, -2
+sol: For a diagonal matrix they are the diagonal entries.
+
+L: Find an eigenvector
+why: Once $\lambda$ is known, the eigenvector solves a linear system with infinitely many solutions.
+rule: $(A-\lambda I)\mathbf v=\mathbf 0$
+eg: Find an eigenvector of $\begin{pmatrix}4&2\\2&4\end{pmatrix}$ for $\lambda=6$.
+step: Form A − 6I :: $\begin{pmatrix}-2&2\\2&-2\end{pmatrix}$.
+step: Use one row :: $-2x+2y=0$.
+step: Choose a simple solution :: $x=y=1$, so $\mathbf v=(1,1)$.
+step: Check :: $A(1,1)=(6,6)=6(1,1)$.
+warn: Any non-zero multiple of an eigenvector is also one; the zero vector never counts.
+try: For the same matrix and $\lambda=2$, give the eigenvector with first component $1$.
+ans: $(1,\ -1)$
+chk: tuple :: 1, -1
+sol: $2x+2y=0$ gives $y=-x$.

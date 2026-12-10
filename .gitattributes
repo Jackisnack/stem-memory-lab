@@ -1,0 +1,4 @@
+# Keep Unix line endings on every system, including Windows checkouts.
+* text=auto eol=lf
+*.pdf binary
+*.png binary

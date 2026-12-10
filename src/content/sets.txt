@@ -1,0 +1,93 @@
+// Concept sets for the mathematics branch, in suggested learning order.
+// # id | Name | Area | Description
+// subject: Topic name; Topic name     (names exactly as in curriculum.txt)
+// Every mathematics topic belongs to exactly one set.
+
+# whole-numbers | Whole-Number Arithmetic | Number | Fast, reliable calculation with whole numbers, signs and the order of operations.
+mental: Addition and subtraction; Multiplication tables; Division; Multiplication of two-digit numbers; Negative numbers; Order of operations
+algebra: Order of operations
+
+# roots-powers | Roots & Powers | Number | Squares, cubes, exponent rules, simplifying surds and rationalising.
+mental: Squaring small integers; Squares and cubes; Square roots of common perfect squares; Powers of 2 and 10
+algebra: Exponents and exponent rules; Roots and radicals; Rationalization
+
+# fractions | Fractions & Decimals | Number | Simplify, combine and convert fractions and decimals.
+mental: Fraction simplification; Equivalent fractions; Fraction addition and subtraction; Fraction multiplication and division; Converting fractions to decimals; Converting decimals to fractions; Fractions of quantities; Decimal arithmetic
+
+# ratios-percent | Ratios & Percentages | Number | Ratios, proportionality, the rule of three and percentage change.
+mental: Ratios and proportions; Percentage calculations; Percentage increase and decrease; Direct and inverse proportionality; Ratios; Rule of three
+
+# notation-estimation | Notation, Rounding & Estimation | Number | Scientific notation, significant figures, units and sanity checks.
+mental: Scientific notation; Estimation and approximation; Significant figures; Rounding; Powers of ten; Unit conversions; Mental estimation
+algebra: Scientific notation
+
+# expressions | Working with Expressions | Algebra | Brackets, like terms, algebraic fractions and polynomials.
+algebra: Distributive property; Simplification of expressions; Combining like terms; Negative signs and brackets; Fractions containing variables; Basic polynomial manipulation
+
+# identities | Identities & Factoring | Algebra | The special products and how to run them backwards.
+algebra: Square of a sum; Square of a difference; Difference of squares; Cube of a sum and difference; Sum and difference of cubes; Basic factorization identities
+
+# linear-equations | Linear Equations & Inequalities | Algebra | Solving for unknowns, systems, inequalities and absolute values.
+algebra: Linear equations; Systems of equations; Inequalities; Absolute values; Absolute-value equations
+
+# quadratics | Quadratics | Algebra | Factoring, the formula and the parabola.
+algebra: Factoring quadratics; Quadratic equations; Quadratic formula; Quadratic functions
+
+# functions | Functions | Algebra | Notation, domain, range, composition and inverses.
+algebra: Function notation; Domain and range; Linear functions; Polynomial functions; Inverse functions; Composition of functions
+
+# logarithms | Exponentials & Logarithms | Algebra | Exponential growth and the logarithm as its inverse.
+mental: Common logarithms
+algebra: Exponential functions; Logarithmic functions
+
+# trig-ratios | Angles & Trig Ratios | Trigonometry | Radians, the unit circle, exact values and the six ratios.
+trig: Degrees and radians; Sine, cosine and tangent; Reciprocal trigonometric functions; Special triangles; Unit circle; Standard angles and their exact values
+
+# trig-identities | Trig Identities | Trigonometry | Pythagorean, addition, double and half angle, product and sum.
+trig: Pythagorean identity; Fundamental trigonometric identities; Angle addition and subtraction formulas; Double-angle formulas; Half-angle formulas; Sum-to-product and product-to-sum identities
+
+# trig-equations | Trig Graphs & Equations | Trigonometry | Periodicity, inverse functions and solving equations.
+trig: Graphs and periodicity; Inverse trigonometric functions; Trigonometric equations
+
+# triangles | Solving Triangles | Trigonometry | Sine rule, cosine rule and areas.
+trig: Sine and cosine rules; Triangle area formulas
+
+# limits | Limits & Continuity | Calculus | What a limit is and how to evaluate one.
+calculus: Concept of a limit; Limit laws; One-sided limits; Continuity; Indeterminate forms; Limits at infinity; Standard trigonometric limits; Basic L'Hôpital's rule
+trig: Basic trigonometric limits
+
+# derivatives | Derivative Basics | Calculus | The definition and the derivatives you should know by heart.
+calculus: Definition of a derivative; Derivatives of powers; Polynomial derivatives; Trigonometric derivatives; Exponential and logarithmic derivatives; Higher derivatives
+
+# derivative-rules | Product, Quotient & Chain Rules | Calculus | Differentiating combinations of functions.
+calculus: Product rule; Quotient rule; Chain rule; Implicit differentiation
+
+# derivative-applications | Applications of Derivatives | Calculus | Tangents, turning points, shape of graphs and related rates.
+calculus: Tangents and normals; Critical points; Increasing and decreasing functions; Maxima and minima; Concavity and inflection points; Related rates
+
+# integrals | Integration Basics | Calculus | Antiderivatives and the standard integrals.
+calculus: Antiderivatives; Basic integration formulas; Power rule for integration; Trigonometric integrals; Exponential and logarithmic integrals
+
+# integration-techniques | Integration Techniques | Calculus | Substitution and integration by parts.
+calculus: Substitution; Integration by parts
+
+# definite-integrals | Definite Integrals & Area | Calculus | The fundamental theorem, areas and applications.
+calculus: Definite integrals; Fundamental theorem of calculus; Area under curves; Basic applications of integration
+
+# vectors | Vectors | Linear Algebra | Components, addition, scaling, length and direction.
+linalg: Vector notation; Vector components; Vector addition and subtraction; Scalar multiplication; Magnitude; Unit vectors
+
+# vector-products | Dot & Cross Products | Linear Algebra | Angles, projections and perpendicular vectors.
+linalg: Dot product; Angles between vectors; Projections; Cross product
+
+# matrices | Matrices & Determinants | Linear Algebra | Matrix arithmetic, determinants and inverses.
+linalg: Matrix notation; Matrix addition and multiplication; Matrix-vector multiplication; Matrix transpose; Identity matrix; Determinants; Inverse matrices
+
+# linear-systems | Linear Systems | Linear Algebra | Substitution to row reduction, and how many solutions there are.
+linalg: Linear systems; Substitution; Elimination; Matrix representation of systems; Gaussian elimination; Row reduction; Reduced row echelon form; Solving systems using inverse matrices; Determining whether systems have zero, one or infinitely many solutions
+
+# vector-spaces | Independence, Span & Rank | Linear Algebra | The first abstract ideas of linear algebra.
+linalg: Linear independence; Span; Basis; Dimension; Rank
+
+# eigen | Eigenvalues & Eigenvectors | Linear Algebra | Directions a matrix only stretches.
+linalg: Eigenvalues and eigenvectors

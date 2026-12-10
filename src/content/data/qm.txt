@@ -1,0 +1,341 @@
+// Introductory quantum physics.  h = 6.626e-34 J s = 4.136e-15 eV s, c = 3.00e8 m/s, 1 eV = 1.602e-19 J, m_e = 9.11e-31 kg.
+# qm
+
+## Wave-particle duality
+Q: What does wave–particle duality say about light and matter?
+A: Both light and matter show wave-like and particle-like behaviour, depending on the experiment.
+chk: kw :: (wave) ; (particle) ; (both|dual|duality|either|depend)
+x: Light diffracts and interferes (wave) but is also absorbed in discrete quanta (photon). Electrons make particle tracks yet produce diffraction patterns (Davisson–Germer).
+w: Light is purely a wave and matter is purely particles || Only light shows wave behaviour; matter never does || Duality applies only to objects smaller than an atom's nucleus
+m: m1*
+
+Q: Which experiment demonstrates the wave nature of light, and which demonstrates its particle nature?
+A: Young's double slit (wave); the photoelectric effect (particle).
+chk: kw :: (double|young|slit|interfer|diffract) ; (photoelectric|compton)
+x: Interference needs superposition of waves; the photoelectric effect needs energy delivered in packets $hf$.
+w: The photoelectric effect (wave); Young's double slit (particle) || Both show only the wave nature || Both show only the particle nature
+m: c1
+
+Q: In the double-slit experiment with single electrons arriving one at a time, what builds up on the screen?
+A: An interference pattern, after many electrons have arrived.
+chk: kw :: interfer
+x: Each electron lands at a single point (particle-like), but the probability distribution of positions is given by the wave (interference) pattern.
+w: Two bright bands directly behind the slits || A uniform blur with no structure || A single bright spot
+m: c2
+
+## Photoelectric effect
+Q: State Einstein's photoelectric equation.
+A: $K_{\max}=hf-\phi$
+chk: expr :: h*f-phi
+alt: $hf=\phi+K_{\max}$
+f: $K_{\max}=hf-\phi$
+x: A photon of energy $hf$ ejects an electron if $hf\ge\phi$ (the work function). The excess becomes kinetic energy.
+w: $K_{\max}=hf+\phi$ || $K_{\max}=\dfrac{hf}{\phi}$ || $K_{\max}=\phi-hf$
+m: m1*
+
+Q: Why does increasing the intensity of light below the threshold frequency not eject electrons?
+A: Each photon individually has too little energy ($hf<\phi$); electrons cannot pool the energy of several photons.
+chk: kw :: (photon|quant) ; (energy|hf|too low|too little|not enough|below)
+x: Classical wave theory predicts a delay and an intensity-dependent threshold; the observation that the threshold depends on *frequency* confirmed photons.
+w: The electrons are repelled by the light's electric field || The photons are absorbed by the metal's surface atoms before reaching electrons || The light must be coherent for ejection
+m: c2*
+
+Q: Light of frequency $1.0\times10^{15}\ \mathrm{Hz}$ falls on a metal of work function $2.5\ \mathrm{eV}$. Find the maximum kinetic energy of ejected electrons. ($h=4.136\times10^{-15}\ \mathrm{eV\,s}$)
+A: $1.64\ \mathrm{eV}$
+chk: num u=eV tol=1%
+calc: 4.136e-15*1.0e15-2.5
+x: $hf=(4.136\times10^{-15})(1.0\times10^{15})=4.136\,\mathrm{eV}$; $K_{\max}=4.136-2.5=1.64\,\mathrm{eV}$.
+w: $6.6\ \mathrm{eV}$ || $4.1\ \mathrm{eV}$ || $2.5\ \mathrm{eV}$
+m: p2*
+
+Q: What is the stopping potential and how does it relate to $K_{\max}$?
+A: The reverse voltage $V_s$ that just stops the fastest photoelectrons: $eV_s=K_{\max}$.
+chk: kw :: (stop|reverse|retard) ; (k|kinetic|energy|ev)
+x: Plotting $V_s$ against $f$ gives a straight line of slope $h/e$ — a classic way to measure Planck's constant.
+w: The voltage at which the photocurrent is largest || The voltage at which the work function is zero || The threshold wavelength divided by $e$
+m: m1
+
+## Planck's constant
+Q: What is the value of Planck's constant in J s (3 s.f.)?
+A: $6.63\times10^{-34}\ \mathrm{J\,s}$
+chk: num u=J*s val=6.626e-34 tol=0.5%
+x: $h=6.626\times10^{-34}\,\mathrm{J\,s}=4.136\times10^{-15}\,\mathrm{eV\,s}$. The reduced constant is $\hbar=h/2\pi=1.055\times10^{-34}\,\mathrm{J\,s}$.
+w: $6.63\times10^{-23}\ \mathrm{J\,s}$ || $1.05\times10^{-34}\ \mathrm{J\,s}$ || $6.63\times10^{34}\ \mathrm{J\,s}$
+m: m1*
+
+Q: Planck's constant has the same dimensions as which quantity?
+A: Angular momentum (energy × time)
+chk: kw :: angular momentum|action|momentum
+x: $[h]=\mathrm{J\,s}=\mathrm{kg\,m^2\,s^{-1}}$, which is also the dimension of angular momentum $mvr$. It is the quantum of action.
+w: Energy || Linear momentum || Power
+m: c2
+
+Q: What did Planck propose to explain black-body radiation?
+A: That energy is emitted or absorbed in discrete quanta $E=hf$.
+chk: kw :: (quant|discrete|packet|multiple|integer) ; (energy|e|hf)
+x: Classical physics predicted infinite energy at high frequency (the "ultraviolet catastrophe"); quantisation suppresses the high-frequency modes.
+w: That energy is emitted continuously at all frequencies || That radiation has no frequency dependence || That the temperature is quantised
+m: m1
+
+## Photons
+Q: Write the energy of a photon in terms of its frequency and its wavelength.
+A: $E=hf=\dfrac{hc}{\lambda}$
+chk: expr :: h*f
+alt: $hc/\lambda$
+f: $E=hf=\dfrac{hc}{\lambda}$
+x: Shorter wavelength means higher photon energy. A handy value: $hc\approx1240\,\mathrm{eV\,nm}$.
+w: $E=\dfrac hf$ || $E=hf^2$ || $E=\dfrac{h\lambda}{c}$
+m: m1*
+
+Q: Find the energy in eV of a photon of wavelength $620\ \mathrm{nm}$. (Use $hc=1240\ \mathrm{eV\,nm}$.)
+A: $2.0\ \mathrm{eV}$
+chk: num u=eV tol=0.5%
+calc: 1240/620
+x: $E=\dfrac{hc}{\lambda}=\dfrac{1240\ \mathrm{eV\,nm}}{620\ \mathrm{nm}}=2.0\,\mathrm{eV}$.
+w: $0.5\ \mathrm{eV}$ || $20\ \mathrm{eV}$ || $2.0\ \mathrm{J}$
+m: p1*
+
+Q: Write the momentum of a photon.
+A: $p=\dfrac{h}{\lambda}=\dfrac Ec$
+chk: expr :: h/lambda
+alt: $E/c$
+x: A photon has zero rest mass but carries momentum, which is why light can exert radiation pressure.
+w: $p=\dfrac{h\lambda}{c}$ || $p=hf$ || $p=0$ since photons have no mass
+m: m1
+
+Q: A $5.0\ \mathrm{mW}$ laser emits photons of energy $2.0\ \mathrm{eV}$. How many photons per second does it emit?
+A: $1.56\times10^{16}\ \mathrm{s^{-1}}$
+chk: num u=1/s tol=1%
+calc: 5.0e-3/(2.0*1.602e-19)
+x: $N=\dfrac{P}{E}=\dfrac{5.0\times10^{-3}}{(2.0)(1.602\times10^{-19})}=1.56\times10^{16}\ \mathrm{s^{-1}}$.
+w: $1.6\times10^{19}\ \mathrm{s^{-1}}$ || $3.1\times10^{15}\ \mathrm{s^{-1}}$ || $1.6\times10^{13}\ \mathrm{s^{-1}}$
+m: p3
+
+## de Broglie wavelength
+Q: State the de Broglie relation for the wavelength of a particle of momentum $p$.
+A: $\lambda=\dfrac hp$
+chk: expr :: h/p
+alt: $\lambda=\dfrac{h}{mv}$
+f: $\lambda=\dfrac hp=\dfrac{h}{mv}$
+x: It applies to all matter; for macroscopic objects $\lambda$ is too small to notice.
+w: $\lambda=hp$ || $\lambda=\dfrac pm$ || $\lambda=\dfrac{h}{p^2}$
+m: m1*
+
+Q: Find the de Broglie wavelength of an electron moving at $1.0\times10^{6}\ \mathrm{m/s}$. ($m_e=9.11\times10^{-31}\ \mathrm{kg}$, $h=6.626\times10^{-34}$)
+A: $7.3\times10^{-10}\ \mathrm{m}$
+chk: num u=m tol=1%
+calc: 6.626e-34/(9.11e-31*1.0e6)
+x: $\lambda=\dfrac{h}{mv}=\dfrac{6.626\times10^{-34}}{(9.11\times10^{-31})(1.0\times10^6)}=7.3\times10^{-10}\,\mathrm{m}=0.73\,\mathrm{nm}$ — comparable to atomic spacings, which is why electrons diffract from crystals.
+w: $7.3\times10^{-4}\ \mathrm{m}$ || $1.4\times10^{9}\ \mathrm{m}$ || $7.3\times10^{-20}\ \mathrm{m}$
+m: p2*
+
+Q: A $0.50\ \mathrm{kg}$ ball moves at $10\ \mathrm{m/s}$. Why can't we observe its wave behaviour? (Estimate $\lambda$.)
+A: Its wavelength $\approx1.3\times10^{-34}\ \mathrm{m}$ is far smaller than any size we can resolve.
+chk: kw :: (small|tiny|negligible|unobserv|too short)
+x: $\lambda=\dfrac{h}{mv}=\dfrac{6.6\times10^{-34}}{(0.5)(10)}=1.3\times10^{-34}\,\mathrm{m}$. Wave effects need slits or gaps of comparable size.
+w: Because the ball's mass is too small || Because the ball moves too slowly || Because the ball has charge
+m: c2
+
+Q: If the speed of a (non-relativistic) particle doubles, how does its de Broglie wavelength change?
+A: It halves.
+chk: kw :: half|0.5|1/2|decreas|shorter
+x: $\lambda=h/(mv)\propto1/v$.
+w: It doubles || It quadruples || It does not change
+m: c1
+
+## Atomic energy levels
+Q: Why do atoms emit light only at certain discrete wavelengths?
+A: Electrons occupy discrete energy levels; a photon is emitted when an electron drops between levels, with energy equal to the level difference.
+chk: kw :: (discrete|quantis|certain|specific|particular) ; (level|energy) ; (photon|emit|transition|drop|jump)
+x: $hf=E_i-E_f$. Each element has its own set of levels, so its line spectrum is a fingerprint.
+w: Because atoms vibrate only at certain frequencies like a string || Because electrons are always ejected at the same speed || Because the nucleus emits light of fixed wavelength
+m: m1*
+
+Q: An electron drops from $E_3=-1.51\ \mathrm{eV}$ to $E_2=-3.40\ \mathrm{eV}$ in hydrogen. What is the energy of the emitted photon?
+A: $1.89\ \mathrm{eV}$
+chk: num u=eV tol=0.5%
+calc: -1.51-(-3.40)
+x: $E_\gamma=E_3-E_2=-1.51-(-3.40)=1.89\,\mathrm{eV}$ — the red H$\alpha$ line, $\lambda=1240/1.89\approx656\,\mathrm{nm}$.
+w: $4.91\ \mathrm{eV}$ || $-1.89\ \mathrm{eV}$ || $13.6\ \mathrm{eV}$
+m: p2
+
+Q: Distinguish an emission spectrum from an absorption spectrum.
+A: Emission: bright lines on dark background from de-excitation. Absorption: dark lines in a continuous spectrum where photons were absorbed.
+chk: kw :: (emission|emit) ; (absor) ; (bright|dark|line)
+x: The dark lines in sunlight (Fraunhofer lines) occur at the wavelengths the Sun's cooler outer atmosphere absorbs.
+w: Emission spectra are continuous; absorption spectra are always lines || Emission needs cold gas; absorption needs hot gas || They are identical in every case
+m: m1
+
+## Bohr model
+Q: State the energy levels of hydrogen in the Bohr model.
+A: $E_n=-\dfrac{13.6\ \mathrm{eV}}{n^2}$
+chk: expr :: -13.6/n^2
+x: $n=1$ is the ground state ($-13.6\,\mathrm{eV}$); $E\to0$ as $n\to\infty$ (ionisation).
+w: $E_n=-13.6\,n^2\ \mathrm{eV}$ || $E_n=-\dfrac{13.6}{n}\ \mathrm{eV}$ || $E_n=+\dfrac{13.6}{n^2}\ \mathrm{eV}$
+m: m1*
+
+Q: Bohr's quantisation condition fixes the angular momentum of the electron. What is it?
+A: $L=mvr=n\hbar=\dfrac{nh}{2\pi}$
+chk: expr :: n*h/(2*pi)
+alt: $n\hbar$
+x: Bohr postulated allowed orbits where $L=n\hbar$; de Broglie later showed this means a whole number of electron wavelengths fits the orbit, $2\pi r=n\lambda$.
+w: $L=nh$ || $L=\dfrac{h}{n}$ || $L=\dfrac{n^2h}{2\pi}$
+m: m2*
+
+Q: What is the energy needed to ionise hydrogen from its ground state?
+A: $13.6\ \mathrm{eV}$
+chk: num u=eV val=13.6 tol=0.5%
+x: Ionisation energy is $0-(-13.6)=13.6\,\mathrm{eV}$. From the first excited state ($n=2$) it is only $3.4\,\mathrm{eV}$.
+w: $27.2\ \mathrm{eV}$ || $1.51\ \mathrm{eV}$ || $-13.6\ \mathrm{eV}$
+m: p1*
+
+Q: Find the wavelength of the photon emitted when a hydrogen electron falls from $n=3$ to $n=1$. (Use $E_n=-13.6/n^2$ and $hc=1240\ \mathrm{eV\,nm}$.)
+A: $103\ \mathrm{nm}$
+chk: num u=nm tol=1%
+calc: 1240/(13.6*(1-1/9))
+x: $\Delta E=13.6\left(1-\tfrac19\right)=12.09\,\mathrm{eV}$; $\lambda=\dfrac{1240}{12.09}=102.6\,\mathrm{nm}$ (ultraviolet — the Lyman series).
+w: $656\ \mathrm{nm}$ || $122\ \mathrm{nm}$ || $1.03\ \mathrm{nm}$
+m: p3
+
+## Basic quantum numbers
+Q: Name the four quantum numbers of an electron in an atom and what each describes.
+A: $n$ (shell/energy), $\ell$ (orbital angular momentum), $m_\ell$ (orientation), $m_s$ (spin).
+chk: kw :: (principal|energy|shell|n) ; (orbital|angular|l) ; (magnetic|orientation|m) ; (spin|m_s|ms)
+x: Together they label a unique electron state; the Pauli exclusion principle forbids two electrons sharing all four.
+w: $n$ (spin), $\ell$ (shell), $m_\ell$ (energy), $m_s$ (orientation) || $n$, $\ell$, $m$, and $Z$ (atomic number) || $n$, $p$, $q$ and $r$
+m: m1*
+
+Q: What values can $\ell$ take for a given principal quantum number $n$?
+A: $\ell=0,1,2,\dots,n-1$
+chk: expr :: n-1
+alt: 0 to n-1
+x: For $n=3$: $\ell=0$ (s), $1$ (p), $2$ (d).
+w: $\ell=1,2,\dots,n$ || $\ell=0,1,\dots,n$ || $\ell=-n,\dots,+n$
+m: m1
+
+Q: How many different orbitals (values of $m_\ell$) exist for $\ell=2$?
+A: $5$
+chk: num val=5
+x: $m_\ell=-\ell,\dots,+\ell$ gives $2\ell+1=5$ values. With 2 spin states, a d subshell holds 10 electrons.
+w: $3$ || $4$ || $7$
+m: p1
+
+Q: How many electrons can the $n=2$ shell hold in total?
+A: $8$
+chk: num val=8
+x: Capacity is $2n^2=2(4)=8$: $2s$ (2 electrons) + $2p$ (6 electrons).
+w: $2$ || $4$ || $18$
+m: p1
+
+## Heisenberg uncertainty principle
+Q: State Heisenberg's uncertainty principle for position and momentum.
+A: $\Delta x\,\Delta p\ge\dfrac{\hbar}{2}$
+chk: expr :: hbar/2
+alt: $\Delta x\,\Delta p\gtrsim\hbar$
+f: $\Delta x\,\Delta p\ge\hbar/2$
+x: It is a fundamental limit on simultaneously knowing position and momentum, not a limitation of the apparatus.
+w: $\Delta x\,\Delta p\le\hbar/2$ || $\Delta x+\Delta p\ge\hbar$ || $\Delta x\,\Delta p=0$
+m: m1*
+
+Q: State the energy–time uncertainty relation.
+A: $\Delta E\,\Delta t\gtrsim\dfrac\hbar2$
+chk: expr :: hbar/2
+x: A state that lives only a short time $\Delta t$ has an energy spread $\Delta E$. This is the origin of natural linewidth of spectral lines.
+w: $\Delta E\,\Delta t\le\hbar/2$ || $\Delta E+\Delta t\ge\hbar$ || $\Delta E\,\Delta t=h^2$
+m: m2
+
+Q: An electron is confined to a region $\Delta x=1.0\times10^{-10}\ \mathrm{m}$. Estimate the minimum uncertainty in its momentum. ($\hbar=1.055\times10^{-34}\ \mathrm{J\,s}$, use $\Delta x\Delta p=\hbar/2$)
+A: $5.3\times10^{-25}\ \mathrm{kg\,m/s}$
+chk: num u=kg*m/s tol=1%
+calc: 1.055e-34/(2*1.0e-10)
+x: $\Delta p\ge\dfrac{\hbar}{2\Delta x}=\dfrac{1.055\times10^{-34}}{2\times10^{-10}}=5.3\times10^{-25}\,\mathrm{kg\,m\,s^{-1}}$, corresponding to a speed uncertainty of about $6\times10^5\ \mathrm{m/s}$ — huge: electrons can't have classical orbits.
+w: $5.3\times10^{-45}\ \mathrm{kg\,m/s}$ || $1.1\times10^{-24}\ \mathrm{kg\,m/s}$ || $5.3\times10^{-35}\ \mathrm{kg\,m/s}$
+m: p3
+
+## Introductory wave functions and probability
+Q: What does the square of the wave function $|\psi(x)|^2$ represent?
+A: The probability density of finding the particle at $x$.
+chk: kw :: probab
+x: The probability of finding the particle between $a$ and $b$ is $\int_a^b|\psi|^2\,dx$.
+w: The energy of the particle at $x$ || The momentum of the particle at $x$ || The amplitude of the electromagnetic field at $x$
+m: m1*
+
+Q: State the normalisation condition for a one-dimensional wave function.
+A: $\displaystyle\int_{-\infty}^{\infty}|\psi(x)|^2\,dx=1$
+chk: kw :: (total|integral|sum|all) ; (probab|1|one|unity)
+x: The particle must be found *somewhere*, so the total probability is $1$.
+w: $\psi(x)=1$ everywhere || $\int\psi\,dx=0$ || $|\psi|^2=\psi$
+m: m1
+
+Q: A particle in a 1-D box of width $L$ has energy levels $E_n=\dfrac{n^2h^2}{8mL^2}$. If the box width is doubled, what happens to $E_1$?
+A: It falls to $\tfrac14$ of its original value.
+chk: num val=0.25 tol=1%
+alt: 1/4
+x: $E_n\propto1/L^2$, so doubling $L$ divides the energy by $4$. Confinement raises kinetic energy.
+w: It halves || It doubles || It is unchanged
+m: c2*
+
+Q: Name the equation that determines how the wave function evolves with time.
+A: The Schrödinger equation
+chk: kw :: schr|schro
+f: $i\hbar\dfrac{\partial\psi}{\partial t}=\hat H\psi$
+x: The time-independent version $\hat H\psi=E\psi$ determines allowed energy levels.
+w: The Maxwell equations || The Dirac delta equation || Planck's radiation law
+m: m1
+
+## Basic quantum mechanical terminology
+Q: What is meant by "quantisation" of a physical quantity?
+A: It can take only certain discrete values rather than any value in a continuous range.
+chk: kw :: (discrete|certain|specific|particular|distinct) ; (value|amount|level)
+x: Examples: energy levels in atoms, charge in units of $e$, angular momentum in units of $\hbar$.
+w: It can take any value including negative ones || It is converted into a smaller unit || It is measured with a quantum computer
+m: m1
+
+Q: What does the Pauli exclusion principle state?
+A: No two identical fermions (e.g. electrons) can occupy the same quantum state.
+chk: kw :: (no|not|never|cannot) ; (two|same|identical) ; (state|quantum|electron|fermion)
+x: It is why atoms have shell structure, why chemistry has a periodic table, and why white dwarfs resist collapse.
+w: No two electrons can have the same charge || Electrons must always have opposite spin || Electrons cannot be found inside the nucleus
+m: m1*
+
+Q: What is a quantum superposition?
+A: A state that is a linear combination of several basis states; measurement gives one of them with probabilities set by the amplitudes.
+chk: kw :: (combin|sum|mix|both|several|more than one) ; (state)
+x: Schrödinger's cat is the (in)famous illustration. Superpositions are what produce interference of matter waves.
+w: A state in which the particle has exactly zero energy || A state that has decayed completely || A classical mixture in which the system is secretly in one state
+m: m1
+
+Q: What does "collapse of the wave function" refer to?
+A: Upon measurement the system is found in one definite outcome, and the wave function describes that outcome afterwards.
+chk: kw :: (measure|observ) ; (one|single|definite|specific|particular|eigen)
+x: Different interpretations (Copenhagen, many-worlds, ...) explain this differently; the predictions agree.
+w: The wave function spreads out over time || The wave function collapses when the particle is cooled || The wave function becomes a classical wave
+m: c2
+
+Q: What is an "eigenstate" (eigenfunction) of an observable?
+A: A state in which a measurement of that observable always gives one definite value (its eigenvalue).
+chk: kw :: (definite|certain|always|specific|one|single) ; (value|result|outcome|measure)
+x: If $\hat A\psi=a\psi$, then $\psi$ is an eigenstate of $\hat A$ with eigenvalue $a$. Energy eigenstates are the stationary states of an atom.
+w: A state with zero uncertainty in every observable at once || A state that depends on time through a changing energy || Any state of a free particle
+m: m2
+
+Q: What is a "stationary state"?
+A: An energy eigenstate: its probability density $|\psi|^2$ does not change with time.
+chk: kw :: (energy|eigen) ; (probability|density|not change|constant|time)
+x: Time only multiplies a stationary state by a phase $e^{-iEt/\hbar}$, which disappears in $|\psi|^2$. Atoms radiate only when they change between stationary states.
+w: A state of a particle that is at rest || A state in which the particle is localised at a point || A state with zero energy
+m: m2
+
+Q: What is "spin" in quantum mechanics?
+A: An intrinsic angular momentum of a particle with no classical spinning-object picture; electrons have spin $\tfrac12$.
+chk: kw :: (intrinsic|internal|inherent) ; (angular momentum)
+x: Spin-$\frac12$ particles have two projection states ($\pm\tfrac12\hbar$ along any axis). Spin explains the doubling of states per orbital and the Pauli principle's consequences.
+w: The rotation of an electron around the nucleus || The rotation of the Earth that the particle experiences || A classical charge distribution rotating rapidly
+m: m2
+
+Q: What is a "quantum" of a field, such as the photon for the electromagnetic field?
+A: The smallest discrete excitation of the field, carrying energy $hf$ and momentum $h/\lambda$.
+chk: kw :: (smallest|discrete|packet|particle|quantum) ; (field|excit|energy)
+x: Field quantisation turns waves into countable particles in absorption and emission.
+w: A tiny region of space where the field is zero || The strongest possible field || An imaginary particle with no physical effect
+m: m1

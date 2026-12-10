@@ -1,0 +1,515 @@
+// Instructional lessons: Calculus
+
+## calculus | Concept of a limit
+L: Where is the function heading?
+why: A limit describes the value $f(x)$ approaches as $x$ gets close to a point, even if $f$ is undefined there.
+rule: $\lim_{x\to a}f(x)=L$ means $f(x)$ gets as close to $L$ as we like when $x$ is near $a$
+eg: Find $\displaystyle\lim_{x\to2}\dfrac{x^2-4}{x-2}$.
+step: Try substituting :: You get $\frac00$, which tells you nothing yet.
+step: Factor :: $\dfrac{(x-2)(x+2)}{x-2}$.
+step: Cancel, since x is near 2 but not equal :: $x+2$.
+step: Substitute now :: The limit is $4$.
+warn: The limit does not care what happens exactly at $x=a$.
+try: Find $\displaystyle\lim_{x\to5}\dfrac{x^2-25}{x-5}$.
+ans: $10$
+chk: num val=10
+sol: It equals $x+5\to10$.
+
+## calculus | Limit laws
+L: Limits split like arithmetic
+why: Limits of sums, products and quotients are the sums, products and quotients of the limits, so well-behaved functions allow direct substitution.
+rule: $\lim(f\pm g)=\lim f\pm\lim g$, $\lim fg=\lim f\cdot\lim g$
+eg: Find $\displaystyle\lim_{x\to3}\dfrac{x^2+1}{x-1}$.
+step: Check the denominator :: At $x=3$ it is $2$, not zero.
+step: Numerator limit :: $9+1=10$.
+step: Divide :: $10/2=5$.
+warn: The quotient law needs a non-zero limit in the denominator.
+try: Find $\displaystyle\lim_{x\to-1}(3x^2-2x)$.
+ans: $5$
+chk: num val=5
+sol: $3(1)-2(-1)=5$.
+
+## calculus | One-sided limits
+L: Approach from the left or the right
+why: A function can head to different values from the two sides; then the limit does not exist.
+rule: $\lim_{x\to a}f$ exists $\iff \lim_{x\to a^-}f=\lim_{x\to a^+}f$
+eg: Examine $\dfrac{|x|}{x}$ at $0$.
+step: Right side :: For $x>0$, $|x|=x$, so the value is $1$.
+step: Left side :: For $x<0$, $|x|=-x$, so the value is $-1$.
+step: Compare :: $1\ne-1$, so the two-sided limit does not exist.
+warn: $a^-$ means from below $a$, not negative numbers.
+try: For $f(x)=x+3$ if $x<1$ and $x^2$ if $x\ge1$, find $\displaystyle\lim_{x\to1^-}f(x)$.
+ans: $4$
+chk: num val=4
+sol: From the left use $x+3$.
+
+## calculus | Continuity
+L: No jumps, no holes
+why: A function is continuous at $a$ if you can draw through that point without lifting the pen.
+rule: $\lim_{x\to a^-}f=\lim_{x\to a^+}f=f(a)$
+eg: Find $k$ making $f(x)=2x+1$ $(x<2)$ and $x^2+k$ $(x\ge2)$ continuous.
+step: Left limit at 2 :: $2(2)+1=5$.
+step: Right value at 2 :: $4+k$.
+step: Set them equal :: $4+k=5$.
+step: Solve :: $k=1$.
+warn: The limit existing is not enough; it must also equal $f(a)$.
+try: Find $k$ so that $f(x)=kx$ $(x<3)$ and $x+6$ $(x\ge3)$ is continuous.
+ans: $3$
+chk: num val=3
+sol: $3k=9$.
+
+## calculus | Indeterminate forms
+L: 0/0 means "do more algebra"
+why: Forms like $\frac00$ can equal anything, so you must rewrite before substituting.
+rule: factor, use the conjugate, or divide by the highest power
+eg: Evaluate $\displaystyle\lim_{x\to4}\dfrac{\sqrt x-2}{x-4}$.
+step: Substitute :: $\frac00$.
+step: Multiply by the conjugate :: $\dfrac{(\sqrt x-2)(\sqrt x+2)}{(x-4)(\sqrt x+2)}$.
+step: Simplify the top :: $x-4$, which cancels.
+step: Substitute :: $\dfrac{1}{\sqrt4+2}=\dfrac14$.
+warn: A non-zero number over zero is not indeterminate; the quotient blows up.
+try: Evaluate $\displaystyle\lim_{x\to0}\dfrac{x^2+3x}{x}$.
+ans: $3$
+chk: num val=3
+sol: Cancel $x$ to get $x+3$.
+
+## calculus | Limits at infinity
+L: The highest power wins
+why: For huge $x$ the lower powers are negligible.
+rule: divide top and bottom by the highest power of $x$ below
+eg: Find $\displaystyle\lim_{x\to\infty}\dfrac{3x^2+x}{2x^2-5}$.
+step: Divide by x squared :: $\dfrac{3+1/x}{2-5/x^2}$.
+step: Let the small terms vanish :: $1/x\to0$ and $5/x^2\to0$.
+step: Result :: $\dfrac32$.
+warn: If the top has the lower degree the limit is $0$; if higher, there is no finite limit.
+try: Find $\displaystyle\lim_{x\to\infty}\dfrac{5x}{x^2+1}$.
+ans: $0$
+chk: num val=0
+sol: The denominator grows faster.
+
+## calculus | Standard trigonometric limits
+L: Build limits from sin x / x
+why: Rearranging an expression to contain $\frac{\sin u}{u}$ lets you replace that part with $1$.
+rule: $\dfrac{\sin u}{u}\to1$, $\dfrac{1-\cos u}{u^2}\to\dfrac12$
+eg: Find $\displaystyle\lim_{x\to0}\dfrac{\tan x}{x}$.
+step: Rewrite tan :: $\dfrac{\sin x}{x}\cdot\dfrac{1}{\cos x}$.
+step: Take each limit :: $1$ and $1$.
+step: Multiply :: $1$.
+warn: These hold only as $u\to0$.
+try: Find $\displaystyle\lim_{x\to0}\dfrac{1-\cos 2x}{x^2}$.
+ans: $2$
+chk: num val=2
+sol: $4\cdot\dfrac{1-\cos2x}{(2x)^2}\to4\cdot\tfrac12$.
+
+## calculus | Basic L'Hôpital's rule
+L: Differentiate top and bottom separately
+why: For $\frac00$ or $\frac\infty\infty$, the ratio of the derivatives has the same limit.
+rule: $\lim\dfrac fg=\lim\dfrac{f'}{g'}$ (only for $\frac00$ or $\frac\infty\infty$)
+eg: Find $\displaystyle\lim_{x\to0}\dfrac{e^x-1}{x}$.
+step: Check the form :: $\frac00$, so the rule applies.
+step: Differentiate each :: Top: $e^x$. Bottom: $1$.
+step: Substitute :: $e^0=1$.
+warn: This is **not** the quotient rule, and it must not be used if the form is not indeterminate.
+try: Find $\displaystyle\lim_{x\to1}\dfrac{\ln x}{x-1}$.
+ans: $1$
+chk: num val=1
+sol: $\dfrac{1/x}{1}\to1$.
+
+## calculus | Definition of a derivative
+L: Slope of a secant, shrunk to a point
+why: The derivative is the instantaneous rate of change: the slope between two points as they merge.
+rule: $f'(x)=\lim_{h\to0}\dfrac{f(x+h)-f(x)}{h}$
+eg: Differentiate $f(x)=x^2$ from first principles.
+step: Form the difference :: $(x+h)^2-x^2=2xh+h^2$.
+step: Divide by h :: $2x+h$.
+step: Let h go to 0 :: $f'(x)=2x$.
+warn: Cancel the $h$ before taking the limit.
+try: Using the definition, what is the derivative of $f(x)=3x+2$?
+ans: $3$
+chk: num val=3
+sol: $\dfrac{3h}{h}=3$.
+
+## calculus | Derivatives of powers
+L: Bring down the power, subtract one
+why: This single rule covers polynomials, roots and reciprocals once you write them as powers.
+rule: $\dfrac{d}{dx}x^n=nx^{n-1}$
+eg: Differentiate $\sqrt x+\dfrac{1}{x^2}$.
+step: Rewrite as powers :: $x^{1/2}+x^{-2}$.
+step: First term :: $\tfrac12x^{-1/2}$.
+step: Second term :: $-2x^{-3}$.
+step: Tidy :: $\dfrac{1}{2\sqrt x}-\dfrac{2}{x^3}$.
+warn: Subtracting one from a negative exponent makes it more negative.
+try: Differentiate $\dfrac1x$.
+ans: $-\dfrac{1}{x^2}$
+chk: expr :: -1/x^2
+sol: $x^{-1}\to-x^{-2}$.
+
+## calculus | Polynomial derivatives
+L: One term at a time
+why: Derivatives are linear: constants stay in front and sums split.
+rule: $(af+bg)'=af'+bg'$, and constants differentiate to $0$
+eg: Differentiate $4x^3-5x^2+7x-9$.
+step: First term :: $12x^2$.
+step: Second term :: $-10x$.
+step: Third term :: $7$.
+step: Constant :: $0$, so $12x^2-10x+7$.
+warn: The derivative of a constant term is zero, not the constant.
+try: Differentiate $2x^5+3x$.
+ans: $10x^4+3$
+chk: expr :: 10x^4+3
+sol: $5\cdot2x^4+3$.
+
+## calculus | Trigonometric derivatives
+L: The sine–cosine cycle
+why: Differentiating sine and cosine rotates through four functions.
+rule: $\sin\to\cos\to-\sin\to-\cos\to\sin$, and $(\tan x)'=\sec^2x$
+eg: Differentiate $3\sin x-2\cos x$.
+step: Differentiate sine :: $3\cos x$.
+step: Differentiate cosine :: $-2\cdot(-\sin x)=2\sin x$.
+step: Add :: $3\cos x+2\sin x$.
+warn: The derivative of **co**sine carries the minus sign. Angles must be in radians.
+try: Differentiate $\sin x+\tan x$.
+ans: $\cos x+\sec^2x$
+chk: expr :: cos(x)+1/cos(x)^2
+sol: Differentiate term by term.
+
+## calculus | Exponential and logarithmic derivatives
+L: The function that is its own derivative
+why: $e$ is the base for which the slope of $e^x$ equals its height.
+rule: $(e^x)'=e^x$, $(a^x)'=a^x\ln a$, $(\ln x)'=\dfrac1x$
+eg: Differentiate $5e^x+\ln x$.
+step: Exponential term :: $5e^x$.
+step: Logarithm term :: $\dfrac1x$.
+step: Add :: $5e^x+\dfrac1x$.
+warn: $e^x$ is not a power rule case: the variable is in the exponent.
+try: Differentiate $3^x$.
+ans: $3^x\ln3$
+chk: expr :: 3^x*ln(3)
+sol: $(a^x)'=a^x\ln a$.
+
+## calculus | Higher derivatives
+L: Differentiate again
+why: The second derivative measures how the rate of change itself changes (acceleration, curvature).
+rule: $f''=(f')'$
+eg: Find $f''(x)$ for $f(x)=x^4-2x^3$.
+step: First derivative :: $4x^3-6x^2$.
+step: Differentiate that :: $12x^2-12x$.
+step: Notation :: This is $f''(x)=\dfrac{d^2f}{dx^2}$.
+warn: $f''(x)$ is not $(f'(x))^2$.
+try: Find the third derivative of $x^3$.
+ans: $6$
+chk: num val=6
+sol: $3x^2\to6x\to6$.
+
+## calculus | Product rule
+L: Each factor takes its turn
+why: The derivative of a product is not the product of derivatives; both factors can change.
+rule: $(uv)'=u'v+uv'$
+eg: Differentiate $x^2\sin x$.
+step: Name the factors :: $u=x^2$, $v=\sin x$.
+step: Differentiate each :: $u'=2x$, $v'=\cos x$.
+step: Assemble :: $u'v+uv'=2x\sin x+x^2\cos x$.
+warn: Write $u,v,u',v'$ down before assembling.
+try: Differentiate $xe^x$.
+ans: $e^x+xe^x$
+chk: expr :: exp(x)+x*exp(x)
+sol: $u=x$, $v=e^x$.
+
+## calculus | Quotient rule
+L: Low d-high minus high d-low
+why: For a fraction of two functions, order matters because of the minus sign.
+rule: $\left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^2}$
+eg: Differentiate $\dfrac{x^2}{x+1}$.
+step: Name them :: $u=x^2$, $v=x+1$.
+step: Derivatives :: $u'=2x$, $v'=1$.
+step: Assemble :: $\dfrac{2x(x+1)-x^2}{(x+1)^2}$.
+step: Simplify the top :: $\dfrac{x^2+2x}{(x+1)^2}$.
+warn: The numerator starts with the derivative of the **top**.
+try: Differentiate $\dfrac{x}{x-1}$.
+ans: $-\dfrac{1}{(x-1)^2}$
+chk: expr :: -1/(x-1)^2
+sol: $\dfrac{1(x-1)-x(1)}{(x-1)^2}$.
+
+## calculus | Chain rule
+L: Outside derivative times inside derivative
+why: For a function inside a function, the rates of change multiply, like gears.
+rule: $\dfrac{d}{dx}f(g(x))=f'(g(x))\cdot g'(x)$
+eg: Differentiate $(3x^2+1)^5$.
+step: Spot inner and outer :: Inner $u=3x^2+1$, outer $u^5$.
+step: Differentiate the outer, leaving the inside alone :: $5(3x^2+1)^4$.
+step: Differentiate the inner :: $6x$.
+step: Multiply :: $30x(3x^2+1)^4$.
+warn: Forgetting the inner derivative is the most common mistake in calculus.
+try: Differentiate $\sin(x^2)$.
+ans: $2x\cos(x^2)$
+chk: expr :: 2x*cos(x^2)
+sol: Outer gives $\cos(x^2)$, inner gives $2x$.
+
+## calculus | Implicit differentiation
+L: Treat y as a function of x
+why: When $y$ cannot easily be isolated, differentiate both sides anyway and use the chain rule on every $y$.
+rule: $\dfrac{d}{dx}y^n=ny^{n-1}\,y'$
+eg: Find $y'$ for $x^2+y^2=25$.
+step: Differentiate both sides :: $2x+2y\,y'=0$.
+step: Isolate the y' term :: $2y\,y'=-2x$.
+step: Solve :: $y'=-\dfrac xy$.
+warn: A product such as $xy$ needs the product rule: $y+xy'$.
+try: Find $\dfrac{dy}{dx}$ for $y^2=4x$.
+ans: $\dfrac{2}{y}$
+chk: expr :: 2/y
+sol: $2yy'=4$.
+
+## calculus | Tangents and normals
+L: Slope from the derivative, then point–slope
+why: The tangent has the curve's slope at that point; the normal is perpendicular to it.
+rule: $y-y_0=m(x-x_0)$; normal slope $=-\dfrac1m$
+eg: Find the tangent to $y=x^3$ at $x=2$.
+step: Find the point :: $y=8$.
+step: Find the slope :: $y'=3x^2=12$.
+step: Point–slope form :: $y-8=12(x-2)$.
+step: Rearrange :: $y=12x-16$.
+warn: Substitute the $x$-value into the derivative to get a **number** for the slope.
+try: What is the slope of the normal to $y=x^2$ at $x=1$?
+ans: $-\dfrac12$
+chk: num val=-0.5
+alt: -1/2
+sol: Tangent slope $2$, normal slope $-\tfrac12$.
+
+## calculus | Critical points
+L: Where the slope is zero or undefined
+why: Turning points can only happen where the graph is flat or has a sharp corner.
+rule: solve $f'(x)=0$ and note where $f'$ does not exist
+eg: Find the critical points of $f(x)=x^3-12x$.
+step: Differentiate :: $3x^2-12$.
+step: Set to zero :: $x^2=4$.
+step: Solve :: $x=\pm2$.
+warn: A critical point need not be a maximum or minimum ($x^3$ at $0$).
+try: Find the critical point of $f(x)=x^2-8x+3$.
+ans: $x=4$
+chk: num val=4
+alt: 4
+sol: $2x-8=0$.
+
+## calculus | Increasing and decreasing functions
+L: The sign of f' gives the direction
+why: Positive slope means rising, negative means falling.
+rule: $f'>0$ increasing, $f'<0$ decreasing
+eg: Where is $f(x)=x^2-2x$ increasing?
+step: Differentiate :: $2x-2$.
+step: Set the inequality :: $2x-2>0$.
+step: Solve :: $x>1$.
+step: Interpret :: Falling before $1$, rising after.
+warn: Test the sign of $f'$, not of $f$.
+try: On which values of $x$ is $f(x)=6x-x^2$ increasing?
+ans: $x<3$
+chk: expr :: x<3
+sol: $6-2x>0$.
+
+## calculus | Maxima and minima
+L: First or second derivative test
+why: After finding critical points you must decide what kind each is.
+rule: $f''(c)>0$ → minimum; $f''(c)<0$ → maximum
+eg: Classify the critical points of $x^3-3x$.
+step: Find them :: $3x^2-3=0$ gives $x=\pm1$.
+step: Second derivative :: $f''(x)=6x$.
+step: Test x = 1 :: $6>0$, a minimum with value $-2$.
+step: Test x = −1 :: $-6<0$, a maximum with value $2$.
+warn: If $f''(c)=0$ the test says nothing; check the sign change of $f'$ instead.
+try: What is the minimum value of $x^2-6x+10$?
+ans: $1$
+chk: num val=1
+sol: Minimum at $x=3$: $9-18+10=1$.
+
+## calculus | Concavity and inflection points
+L: The second derivative bends the curve
+why: Concave up holds water, concave down spills it; an inflection point is where this switches.
+rule: $f''>0$ concave up; inflection where $f''$ changes sign
+eg: Find the inflection point of $x^3-6x^2$.
+step: Second derivative :: $f''=6x-12$.
+step: Solve f'' = 0 :: $x=2$.
+step: Check the sign changes :: Negative before $2$, positive after.
+step: Point :: $(2,-16)$.
+warn: $f''=0$ alone is not enough: $x^4$ has $f''(0)=0$ but no inflection.
+try: Find the $x$-coordinate of the inflection point of $x^3+3x^2$.
+ans: $x=-1$
+chk: num val=-1
+alt: -1
+sol: $6x+6=0$.
+
+## calculus | Related rates
+L: Link the quantities, then differentiate in time
+why: If two quantities are connected by an equation, so are their rates.
+rule: differentiate with respect to $t$ using the chain rule
+eg: A circle's radius grows at $0.2$ cm/s. How fast is the area growing when $r=5$?
+step: Write the relation :: $A=\pi r^2$.
+step: Differentiate in time :: $\dfrac{dA}{dt}=2\pi r\dfrac{dr}{dt}$.
+step: Substitute after differentiating :: $2\pi(5)(0.2)$.
+step: Result :: $2\pi\approx6.28$ cm²/s.
+warn: Plug in the numbers only **after** differentiating.
+try: A square's side grows at $3$ cm/s. How fast (cm²/s) does its area grow when the side is $4$ cm?
+ans: $24$
+chk: num val=24
+sol: $\dfrac{dA}{dt}=2s\dfrac{ds}{dt}=2\cdot4\cdot3$.
+
+## calculus | Antiderivatives
+L: Differentiation in reverse
+why: An antiderivative is any function whose derivative is the given one. Constants vanish when differentiating, so add $+C$.
+rule: $\int f(x)\,dx=F(x)+C$ where $F'=f$
+eg: Find $F$ with $F'(x)=6x^2$ and $F(0)=3$.
+step: Reverse the power rule :: $F=2x^3+C$.
+step: Use the condition :: $F(0)=C=3$.
+step: Result :: $F(x)=2x^3+3$.
+warn: Always check by differentiating your answer.
+try: Find $\displaystyle\int 4x^3\,dx$.
+ans: $x^4+C$
+chk: expr intc :: x^4
+sol: $(x^4)'=4x^3$.
+
+## calculus | Basic integration formulas
+L: Read the derivative table backwards
+why: Each derivative you know is also an integral you know.
+rule: $\int e^x=e^x$, $\int\cos x=\sin x$, $\int\sin x=-\cos x$, $\int\dfrac1x=\ln|x|$
+eg: Find $\displaystyle\int\left(2e^x-\sin x\right)dx$.
+step: Split the integral :: $2\int e^x\,dx-\int\sin x\,dx$.
+step: First part :: $2e^x$.
+step: Second part :: $-(-\cos x)=\cos x$.
+step: Add the constant :: $2e^x+\cos x+C$.
+warn: Integrating sine gives **minus** cosine, the reverse of the derivative sign.
+try: Find $\displaystyle\int\left(\cos x+\dfrac1x\right)dx$.
+ans: $\sin x+\ln|x|+C$
+chk: expr intc :: sin(x)+ln(abs(x))
+alt: $\sin x+\ln x+C$
+sol: Integrate term by term.
+
+## calculus | Power rule for integration
+L: Add one to the power, divide by it
+why: It is the power rule of differentiation run backwards.
+rule: $\int x^n\,dx=\dfrac{x^{n+1}}{n+1}+C \quad (n\ne-1)$
+eg: Find $\displaystyle\int 3\sqrt x\,dx$.
+step: Write as a power :: $3x^{1/2}$.
+step: Add one :: The new exponent is $\frac32$.
+step: Divide by the new exponent :: $3\cdot\dfrac{x^{3/2}}{3/2}=2x^{3/2}$.
+step: Add C :: $2x^{3/2}+C$.
+warn: $n=-1$ is the exception: it gives $\ln|x|$.
+try: Find $\displaystyle\int x^{-3}\,dx$.
+ans: $-\dfrac{1}{2x^2}+C$
+chk: expr intc :: -1/(2x^2)
+sol: $\dfrac{x^{-2}}{-2}$.
+
+## calculus | Trigonometric integrals
+L: Use identities to reach something integrable
+why: Squares of sine and cosine have no direct rule, but the double-angle identity turns them into plain cosines.
+rule: $\sin^2x=\dfrac{1-\cos2x}{2}$, $\cos^2x=\dfrac{1+\cos2x}{2}$
+eg: Find $\displaystyle\int\sin^2x\,dx$.
+step: Apply the identity :: $\int\dfrac{1-\cos2x}{2}\,dx$.
+step: Split :: $\dfrac12\int1\,dx-\dfrac12\int\cos2x\,dx$.
+step: Integrate, dividing by the inner coefficient :: $\dfrac x2-\dfrac{\sin2x}{4}+C$.
+warn: $\int\cos kx\,dx=\dfrac{\sin kx}{k}$: remember to divide by $k$.
+try: Find $\displaystyle\int\cos 3x\,dx$.
+ans: $\dfrac{\sin 3x}{3}+C$
+chk: expr intc :: sin(3x)/3
+sol: Divide by the inner derivative $3$.
+
+## calculus | Exponential and logarithmic integrals
+L: Linear inside: divide by the coefficient
+why: $e^{kx}$ and $\frac{1}{ax+b}$ integrate like their basic versions, corrected for the inner derivative.
+rule: $\int e^{kx}=\dfrac{e^{kx}}{k}$, $\int\dfrac{dx}{ax+b}=\dfrac{\ln|ax+b|}{a}$
+eg: Find $\displaystyle\int\dfrac{1}{2x+5}\,dx$.
+step: Recognise the form :: One over something linear gives a logarithm.
+step: Write the log :: $\ln|2x+5|$.
+step: Correct for the inner derivative :: Divide by $2$: $\tfrac12\ln|2x+5|+C$.
+warn: This shortcut works only when the inside is **linear**.
+try: Find $\displaystyle\int e^{4x}\,dx$.
+ans: $\dfrac{e^{4x}}{4}+C$
+chk: expr intc :: exp(4x)/4
+sol: Divide by $4$.
+
+## calculus | Substitution
+L: Undo the chain rule
+why: If the integrand contains a function and (a multiple of) its derivative, rename the inner function $u$.
+rule: $u=g(x)$, $du=g'(x)\,dx$
+eg: Find $\displaystyle\int 2x\,(x^2+1)^3\,dx$.
+step: Choose u as the inside :: $u=x^2+1$.
+step: Differentiate it :: $du=2x\,dx$, which is present.
+step: Rewrite completely in u :: $\int u^3\,du$.
+step: Integrate :: $\dfrac{u^4}{4}+C$.
+step: Go back to x :: $\dfrac{(x^2+1)^4}{4}+C$.
+warn: No $x$ may remain once you switch to $u$. For definite integrals change the limits too.
+try: Find $\displaystyle\int\cos x\,\sin^2x\,dx$.
+ans: $\dfrac{\sin^3x}{3}+C$
+chk: expr intc :: sin(x)^3/3
+sol: $u=\sin x$, $du=\cos x\,dx$.
+
+## calculus | Integration by parts
+L: Undo the product rule
+why: It swaps one integral for an easier one by differentiating one factor and integrating the other.
+rule: $\int u\,dv=uv-\int v\,du$
+eg: Find $\displaystyle\int x\,e^x\,dx$.
+step: Choose u to get simpler when differentiated :: $u=x$, $dv=e^x\,dx$.
+step: Find du and v :: $du=dx$, $v=e^x$.
+step: Apply the formula :: $xe^x-\int e^x\,dx$.
+step: Finish :: $xe^x-e^x+C$.
+warn: Pick $u$ in the order: logarithm, inverse trig, polynomial, trig, exponential.
+try: Find $\displaystyle\int x\cos x\,dx$.
+ans: $x\sin x+\cos x+C$
+chk: expr intc :: x*sin(x)+cos(x)
+sol: $u=x$, $v=\sin x$: $x\sin x-\int\sin x\,dx$.
+
+## calculus | Definite integrals
+L: Antiderivative at the top minus the bottom
+why: A definite integral adds up a quantity between two limits and gives a number.
+rule: $\int_a^bf(x)\,dx=F(b)-F(a)$
+eg: Evaluate $\displaystyle\int_1^3 (2x+1)\,dx$.
+step: Find an antiderivative :: $F(x)=x^2+x$.
+step: Top limit :: $F(3)=12$.
+step: Bottom limit :: $F(1)=2$.
+step: Subtract :: $12-2=10$.
+warn: No $+C$ is needed, and put brackets round $F(a)$ when it has several terms.
+try: Evaluate $\displaystyle\int_0^2 3x^2\,dx$.
+ans: $8$
+chk: num val=8
+sol: $[x^3]_0^2=8$.
+
+## calculus | Fundamental theorem of calculus
+L: Integration and differentiation undo each other
+why: The area up to $x$ grows at a rate equal to the height of the curve at $x$.
+rule: $\dfrac{d}{dx}\displaystyle\int_a^{g(x)}f(t)\,dt=f(g(x))\,g'(x)$
+eg: Differentiate $\displaystyle\int_1^{x^2}\sin t\,dt$.
+step: Substitute the upper limit into the integrand :: $\sin(x^2)$.
+step: Apply the chain rule :: Multiply by $(x^2)'=2x$.
+step: Result :: $2x\sin(x^2)$.
+warn: The constant lower limit contributes nothing to the derivative.
+try: Differentiate $\displaystyle\int_0^x \sqrt{1+t^3}\,dt$.
+ans: $\sqrt{1+x^3}$
+chk: expr :: sqrt(1+x^3)
+sol: The derivative is the integrand evaluated at $x$.
+
+## calculus | Area under curves
+L: Integrate, but mind the sign
+why: An integral counts area below the axis as negative.
+rule: area $=\int_a^b|f(x)|\,dx$; between curves $\int_a^b(\text{top}-\text{bottom})\,dx$
+eg: Find the area between $y=4-x^2$ and the x-axis.
+step: Find where it crosses :: $x=\pm2$.
+step: Check the sign between :: Positive.
+step: Integrate :: $\left[4x-\dfrac{x^3}{3}\right]_{-2}^{2}$.
+step: Evaluate :: $\dfrac{16}{3}-\left(-\dfrac{16}{3}\right)=\dfrac{32}{3}$.
+warn: If the curve crosses the axis inside the interval, split the integral there.
+try: Find the area under $y=x$ from $0$ to $6$.
+ans: $18$
+chk: num val=18
+sol: $[x^2/2]_0^6=18$.
+
+## calculus | Basic applications of integration
+L: Average value and accumulated change
+why: Integration totals a rate; dividing by the length of the interval averages it.
+rule: average $=\dfrac1{b-a}\int_a^bf(x)\,dx$
+eg: Find the average value of $x^2$ on $[0,3]$.
+step: Integrate :: $\left[\dfrac{x^3}{3}\right]_0^3=9$.
+step: Interval length :: $3-0=3$.
+step: Divide :: $9/3=3$.
+warn: The average of $f$ is not usually the average of its two end values.
+try: Velocity is $v=2t$ m/s. What distance is covered from $t=0$ to $t=5$ s?
+ans: $25$ m
+chk: num val=25
+alt: 25
+sol: $\int_0^5 2t\,dt=[t^2]_0^5=25$.

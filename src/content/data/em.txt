@@ -1,0 +1,474 @@
+// Electricity and Magnetism.  ke = 8.99e9 N m^2/C^2, qe = 1.602e-19 C, eps0 = 8.854e-12 F/m, mu0 = 4*pi*1e-7 T m/A.
+# em
+
+## Electric charge
+Q: What is the SI unit of electric charge, and what is its symbol?
+A: coulomb (C)
+alt: coulomb
+alt: C
+x: One coulomb is the charge carried by a current of one ampere in one second: $1\,\mathrm{C}=1\,\mathrm{A\,s}$.
+w: ampere (A) || volt (V) || farad (F)
+m: m1
+
+Q: What is the magnitude of the elementary charge $e$ in coulombs (3 s.f.)?
+A: $1.60\times10^{-19}\ \mathrm{C}$
+chk: num u=C val=1.602e-19 tol=1%
+x: Charge is quantised in units of $e\approx1.602\times10^{-19}\,\mathrm{C}$. Every free charge is an integer multiple of $e$ (quarks aside, which are never found free).
+w: $9.11\times10^{-31}\ \mathrm{C}$ || $1.60\times10^{-9}\ \mathrm{C}$ || $6.02\times10^{23}\ \mathrm{C}$
+m: m1*
+
+Q: How many elementary charges make up a charge of $1\ \mathrm{\mu C}$? (Use $e=1.602\times10^{-19}\,\mathrm{C}$.)
+A: $6.24\times10^{12}$
+chk: num
+calc: 1e-6/qe
+x: $N=Q/e=\dfrac{10^{-6}}{1.602\times10^{-19}}\approx6.24\times10^{12}$.
+w: $6.24\times10^{18}$ || $1.60\times10^{13}$ || $6.24\times10^{-13}$
+m: p2
+
+Q: A neutral rod is rubbed and gains $2.0\times10^{10}$ electrons. What is its charge?
+A: $-3.2\times10^{-9}\ \mathrm{C}$
+chk: num u=C
+calc: -2e10*qe
+x: Electrons are negative, so $Q=-Ne=-(2.0\times10^{10})(1.602\times10^{-19})\approx-3.2\times10^{-9}\,\mathrm{C}$.
+w: $+3.2\times10^{-9}\ \mathrm{C}$ || $-3.2\times10^{-29}\ \mathrm{C}$ || $-1.25\times10^{-9}\ \mathrm{C}$
+m: p2
+
+Q: State the law of conservation of charge.
+A: The total electric charge of an isolated system stays constant.
+chk: kw :: conserv|constant|same|unchanged|neither created nor destroyed ; charge
+x: Charge can move from one object to another or be created in $+/-$ pairs (e.g. pair production), but the net charge never changes.
+w: Charge can be created from energy without limit || Positive charge is always conserved but negative charge is not || The total charge doubles when two objects touch
+m: m1
+
+## Coulomb's law
+Q: State Coulomb's law for the magnitude of the force between two point charges.
+A: $F=\dfrac{k\,|q_1q_2|}{r^2}$
+chk: expr :: k*abs(q_1*q_2)/r^2
+f: $F=k\dfrac{|q_1q_2|}{r^2},\ k=\dfrac1{4\pi\varepsilon_0}$
+x: The force is along the line joining the charges and follows an inverse-square law. $k=\frac1{4\pi\varepsilon_0}\approx8.99\times10^9\ \mathrm{N\,m^2\,C^{-2}}$.
+w: $F=\dfrac{k\,|q_1q_2|}{r}$ || $F=\dfrac{k\,|q_1+q_2|}{r^2}$ || $F=k\,|q_1q_2|\,r^2$
+m: m1*
+
+Q: Two charges $+2.0\ \mathrm{\mu C}$ and $+3.0\ \mathrm{\mu C}$ are $0.30\ \mathrm{m}$ apart. What is the magnitude of the force between them? (Use $k=8.99\times10^9$.)
+A: $0.60\ \mathrm{N}$
+chk: num u=N
+calc: ke*2e-6*3e-6/0.30^2
+x: $F=\dfrac{(8.99\times10^9)(2.0\times10^{-6})(3.0\times10^{-6})}{0.30^2}=\dfrac{0.0539}{0.09}\approx0.60\,\mathrm{N}$ (repulsive).
+w: $5.4\ \mathrm{N}$ || $0.18\ \mathrm{N}$ || $1.8\ \mathrm{N}$
+m: p2
+
+Q: The distance between two point charges is tripled. By what factor does the force change?
+A: It becomes $\tfrac19$ of the original.
+chk: num val=0.1111 tol=1%
+alt: 1/9
+x: $F\propto1/r^2$, so $F'=F/3^2=F/9$.
+w: It becomes $\tfrac13$ of the original || It becomes 9 times larger || It becomes 3 times larger
+m: a1
+
+Q: Two small spheres repel with force $F$. Each charge is doubled and the separation is also doubled. What is the new force?
+A: $F$ (unchanged)
+chk: kw :: same|unchanged|f|equal|no change
+x: $F'\propto\dfrac{(2q)(2q)}{(2r)^2}=\dfrac{4q^2}{4r^2}=\dfrac{q^2}{r^2}$, so the force does not change.
+w: $2F$ || $4F$ || $F/2$
+m: c2
+
+## Electric fields and potential
+Q: Define the electric field $\vec E$ at a point.
+A: The force per unit positive test charge: $\vec E=\vec F/q$.
+chk: kw :: force ; (per|on|each|divided|\/) ; charge
+f: $\vec E=\vec F/q$
+x: The unit is $\mathrm{N\,C^{-1}}=\mathrm{V\,m^{-1}}$. The direction is that of the force on a *positive* test charge.
+w: The energy per unit charge || The charge per unit area || The potential per unit time
+m: m1*
+
+Q: What is the magnitude of the electric field at distance $r$ from a point charge $Q$?
+A: $E=\dfrac{kQ}{r^2}$
+chk: expr :: k*Q/r^2
+x: Combine $E=F/q$ with Coulomb's law: $E=\dfrac{1}{q}\dfrac{kQq}{r^2}=\dfrac{kQ}{r^2}$.
+w: $E=\dfrac{kQ}{r}$ || $E=\dfrac{kQ}{r^3}$ || $E=kQr^2$
+m: m1*
+
+Q: Find the field strength $1.0\ \mathrm{m}$ from a point charge of $5.0\ \mathrm{nC}$. (Use $k=8.99\times10^9$.)
+A: $45\ \mathrm{N/C}$
+chk: num u=N/C
+calc: ke*5e-9/1^2
+x: $E=\dfrac{kQ}{r^2}=\dfrac{(8.99\times10^9)(5.0\times10^{-9})}{1^2}\approx45\,\mathrm{N\,C^{-1}}$.
+w: $450\ \mathrm{N/C}$ || $4.5\ \mathrm{N/C}$ || $9.0\ \mathrm{N/C}$
+m: p2
+
+Q: Between two large parallel plates with potential difference $V$ and separation $d$, what is the magnitude of the (uniform) field?
+A: $E=\dfrac{V}{d}$
+chk: expr :: V/d
+x: In a uniform field $V=Ed$, so $E=V/d$ (units $\mathrm{V/m}$).
+w: $E=Vd$ || $E=\dfrac{d}{V}$ || $E=\dfrac{V}{d^2}$
+m: m1
+
+Q: What is the electric potential at distance $r$ from a point charge $Q$ (with $V=0$ at infinity)?
+A: $V=\dfrac{kQ}{r}$
+chk: expr :: k*Q/r
+x: Potential is the work per unit charge to bring a test charge from infinity. It is a scalar, so potentials from several charges simply add.
+w: $V=\dfrac{kQ}{r^2}$ || $V=kQr$ || $V=\dfrac{k}{Qr}$
+m: m1*
+
+## Electric potential energy
+Q: Write the electric potential energy of two point charges $q_1$ and $q_2$ separated by $r$.
+A: $U=\dfrac{k\,q_1q_2}{r}$
+chk: expr :: k*q_1*q_2/r
+x: The sign of $q_1q_2$ is kept: $U<0$ for opposite charges (bound), $U>0$ for like charges.
+w: $U=\dfrac{k\,q_1q_2}{r^2}$ || $U=k\,q_1q_2\,r$ || $U=\dfrac{k\,|q_1q_2|}{r}$
+m: m1
+
+Q: How much work is needed to move a charge $q=2.0\ \mathrm{\mu C}$ through a potential difference of $12\ \mathrm{V}$?
+A: $24\ \mathrm{\mu J}$
+chk: num u=J val=2.4e-5
+calc: 2e-6*12
+x: $W=q\,\Delta V=(2.0\times10^{-6})(12)=2.4\times10^{-5}\,\mathrm{J}=24\,\mathrm{\mu J}$.
+w: $6.0\ \mathrm{\mu J}$ || $0.17\ \mathrm{\mu J}$ || $24\ \mathrm{J}$
+m: p1
+
+Q: One electronvolt (eV) is equal to how many joules?
+A: $1.602\times10^{-19}\ \mathrm{J}$
+chk: num u=J val=1.602e-19 tol=1%
+x: It is the energy gained by an electron (or any charge $e$) crossing a potential difference of one volt: $W=eV$.
+w: $1\,\mathrm{eV}=9.11\times10^{-31}\ \mathrm{J}$ || $1\,\mathrm{eV}=6.63\times10^{-34}\ \mathrm{J}$ || $1\,\mathrm{eV}=1.602\times10^{-19}\ \mathrm{W}$
+m: m1*
+
+Q: An electron is accelerated from rest through $500\ \mathrm{V}$. What is its kinetic energy in eV?
+A: $500\ \mathrm{eV}$
+chk: num u=eV val=500
+x: $K=eV=e(500\,\mathrm{V})=500\,\mathrm{eV}$ — no need to convert to joules when the answer is wanted in eV.
+w: $250\ \mathrm{eV}$ || $1000\ \mathrm{eV}$ || $8.0\times10^{-17}\ \mathrm{eV}$
+m: c1
+
+## Capacitance
+Q: Define capacitance.
+A: $C=\dfrac{Q}{V}$, the charge stored per unit potential difference.
+chk: kw :: charge ; (per|divided|\/|ratio|over) ; (potential|voltage|volt)
+f: $C=Q/V$
+x: The unit is the farad: $1\,\mathrm{F}=1\,\mathrm{C\,V^{-1}}$.
+w: $C=QV$ || $C=V/Q$ || $C=Q/V^2$
+m: m1*
+
+Q: What is the capacitance of a parallel-plate capacitor with plate area $A$ and separation $d$ (vacuum)?
+A: $C=\dfrac{\varepsilon_0A}{d}$
+chk: expr :: eps_0*A/d
+x: Larger plates store more charge; a smaller gap gives a larger field per volt, so $C\propto A/d$.
+w: $C=\dfrac{\varepsilon_0d}{A}$ || $C=\varepsilon_0Ad$ || $C=\dfrac{A}{\varepsilon_0d}$
+m: m1
+
+Q: A $4.7\ \mathrm{\mu F}$ capacitor is charged to $9.0\ \mathrm{V}$. How much energy does it store?
+A: $1.9\times10^{-4}\ \mathrm{J}$
+chk: num u=J
+calc: 0.5*4.7e-6*9^2
+x: $U=\tfrac12CV^2=\tfrac12(4.7\times10^{-6})(81)\approx1.9\times10^{-4}\,\mathrm{J}$.
+w: $4.2\times10^{-5}\ \mathrm{J}$ || $3.8\times10^{-4}\ \mathrm{J}$ || $1.9\times10^{-1}\ \mathrm{J}$
+m: p2
+
+Q: Two capacitors $C_1=2\ \mathrm{\mu F}$ and $C_2=6\ \mathrm{\mu F}$ are in series. What is the equivalent capacitance?
+A: $1.5\ \mathrm{\mu F}$
+chk: num u=uF
+calc: 1/(1/2+1/6)
+x: In series $\dfrac1{C}=\dfrac1{C_1}+\dfrac1{C_2}=\dfrac12+\dfrac16=\dfrac23$, so $C=1.5\,\mathrm{\mu F}$. (In parallel, capacitances add.)
+w: $8\ \mathrm{\mu F}$ || $3\ \mathrm{\mu F}$ || $12\ \mathrm{\mu F}$
+m: p2*
+
+## Current, voltage and resistance
+Q: Define electric current.
+A: The rate of flow of charge: $I=\dfrac{dQ}{dt}$.
+chk: kw :: (rate|per second|per unit time|dq|\/) ; charge
+f: $I=\dfrac{\Delta Q}{\Delta t}$
+x: One ampere is one coulomb per second.
+w: The energy transferred per unit charge || The force per unit charge || The charge per unit area
+m: m1
+
+Q: How much charge passes a point in $2.0$ minutes when the current is $0.50\ \mathrm{A}$?
+A: $60\ \mathrm{C}$
+chk: num u=C
+calc: 0.5*120
+x: $Q=It=(0.50)(120\,\mathrm{s})=60\,\mathrm{C}$. Convert minutes to seconds first.
+w: $1.0\ \mathrm{C}$ || $0.0042\ \mathrm{C}$ || $240\ \mathrm{C}$
+m: p1
+
+Q: What does a potential difference of $1\ \mathrm{V}$ mean in terms of energy?
+A: One joule of energy is transferred per coulomb of charge.
+chk: kw :: (1|one) ; (joule|j) ; (per|each|\/) ; (coulomb|c)
+alt: $1\,\mathrm{V}=1\,\mathrm{J/C}$
+x: $V=W/Q$, so $1\,\mathrm{V}=1\,\mathrm{J\,C^{-1}}$.
+w: One coulomb flows per second || One watt of power is delivered per ampere || One ohm of resistance per metre
+m: m1
+
+Q: Write the resistance of a uniform wire of resistivity $\rho$, length $L$ and cross-sectional area $A$.
+A: $R=\dfrac{\rho L}{A}$
+chk: expr :: rho*L/A
+x: Longer wire means more collisions ($\propto L$); a thicker wire gives more parallel paths ($\propto1/A$).
+w: $R=\dfrac{\rho A}{L}$ || $R=\dfrac{LA}{\rho}$ || $R=\rho LA$
+m: m1*
+
+## Ohm's law
+Q: State Ohm's law.
+A: $V=IR$ — for an ohmic conductor at constant temperature, current is proportional to voltage.
+chk: expr :: I*R
+x: Ohm's law holds only for ohmic conductors; filament lamps and diodes are non-ohmic (their $V$–$I$ graphs are curved).
+w: $V=I/R$ || $V=R/I$ || $V=IR^2$
+m: m1*
+
+Q: A $12\ \mathrm{V}$ battery drives a current through a $47\ \mathrm{\Omega}$ resistor. What is the current?
+A: $0.255\ \mathrm{A}$
+chk: num u=A
+calc: 12/47
+x: $I=V/R=12/47\approx0.255\,\mathrm{A}$.
+w: $564\ \mathrm{A}$ || $3.9\ \mathrm{A}$ || $0.026\ \mathrm{A}$
+m: p1
+
+Q: The current through a resistor doubles when the voltage across it is tripled. Is the resistor ohmic?
+A: No — $V/I$ is not constant.
+chk: kw :: no|not
+x: For an ohmic resistor $I\propto V$, so tripling $V$ would triple $I$. Here $R=V/I$ changed by a factor $3/2$, so the device is non-ohmic.
+w: Yes — current always increases with voltage || Yes — resistance doubled || Yes — power is conserved
+m: c2
+
+## Series and parallel circuits
+Q: What is the equivalent resistance of $R_1=10\ \mathrm{\Omega}$ and $R_2=15\ \mathrm{\Omega}$ in parallel?
+A: $6\ \mathrm{\Omega}$
+chk: num u=ohm
+calc: 10*15/(10+15)
+x: $R=\dfrac{R_1R_2}{R_1+R_2}=\dfrac{150}{25}=6\,\mathrm{\Omega}$. The parallel value is always smaller than the smallest branch.
+w: $25\ \mathrm{\Omega}$ || $12.5\ \mathrm{\Omega}$ || $0.17\ \mathrm{\Omega}$
+m: p1*
+
+Q: What is the equivalent resistance of three resistors $R_1,R_2,R_3$ in series?
+A: $R_1+R_2+R_3$
+chk: expr :: R_1+R_2+R_3
+x: The same current flows through each, and the voltages add, so the resistances add.
+w: $\dfrac1{R_1}+\dfrac1{R_2}+\dfrac1{R_3}$ || $\dfrac{R_1R_2R_3}{R_1+R_2+R_3}$ || $\dfrac{1}{R_1+R_2+R_3}$
+m: m1
+
+Q: In a parallel circuit, what is the same for every branch?
+A: The voltage (potential difference)
+chk: kw :: voltage|potential difference|pd|volt
+x: Each branch is connected across the same two nodes, so each has the same $V$. Currents split: $I=I_1+I_2+\cdots$.
+w: The current || The resistance || The power
+m: c1
+
+Q: A $6\ \mathrm{\Omega}$ and a $3\ \mathrm{\Omega}$ resistor are in series across $9\ \mathrm{V}$. What is the voltage across the $3\ \mathrm{\Omega}$ resistor?
+A: $3\ \mathrm{V}$
+chk: num u=V
+calc: 9*3/(6+3)
+x: Potential-divider rule: $V_2=V\dfrac{R_2}{R_1+R_2}=9\cdot\dfrac39=3\,\mathrm{V}$. (Current is $1\,\mathrm{A}$ everywhere.)
+w: $6\ \mathrm{V}$ || $4.5\ \mathrm{V}$ || $1\ \mathrm{V}$
+m: p2
+
+## Kirchhoff's laws
+Q: State Kirchhoff's current law.
+A: The sum of currents into a junction equals the sum of currents out.
+chk: kw :: (sum|total|algebraic) ; (current) ; (junction|node) ; (equal|zero|0)
+x: It expresses conservation of charge: charge cannot accumulate at a node in steady state.
+w: The sum of voltages in a circuit is zero at every junction || The current is the same everywhere in a circuit || Current decreases as it passes through each resistor
+m: m1*
+
+Q: State Kirchhoff's voltage law.
+A: Around any closed loop the sum of emfs equals the sum of potential drops (net change in potential is zero).
+chk: kw :: (loop) ; (sum|total|algebraic) ; (emf|voltage|potential|pd) ; (zero|0|equal)
+x: It expresses conservation of energy for a unit charge going once around a loop.
+w: The sum of currents around a loop is zero || The voltage across a loop equals its resistance || The sum of voltage drops in a parallel circuit is the sum of the currents
+m: m1*
+
+Q: Currents of $3\ \mathrm{A}$ and $2\ \mathrm{A}$ flow into a junction and $1\ \mathrm{A}$ flows out along one wire. What is the current in the other outgoing wire?
+A: $4\ \mathrm{A}$
+chk: num u=A
+calc: 3+2-1
+x: Kirchhoff's current law: $3+2=1+I\Rightarrow I=4\,\mathrm{A}$.
+w: $0\ \mathrm{A}$ || $6\ \mathrm{A}$ || $2\ \mathrm{A}$
+m: p1
+
+## Electrical power
+Q: Give three equivalent expressions for electrical power dissipated in a resistor $R$.
+A: $P=IV=I^2R=\dfrac{V^2}{R}$
+chk: expr :: I*V
+alt: $I^2R$
+alt: $V^2/R$
+x: Start from $P=IV$ and substitute $V=IR$ or $I=V/R$. Use $I^2R$ when current is fixed (series), $V^2/R$ when voltage is fixed (parallel).
+w: $P=V/I$ || $P=IR^2$ || $P=V^2R$
+m: m1*
+
+Q: A $60\ \mathrm{W}$ bulb runs from a $230\ \mathrm{V}$ supply. What is the current?
+A: $0.26\ \mathrm{A}$
+chk: num u=A
+calc: 60/230
+x: $I=P/V=60/230\approx0.26\,\mathrm{A}$.
+w: $13800\ \mathrm{A}$ || $3.8\ \mathrm{A}$ || $0.026\ \mathrm{A}$
+m: p1
+
+Q: How much energy does a $2.0\ \mathrm{kW}$ kettle use in $3.0$ minutes? Give the answer in kJ.
+A: $360\ \mathrm{kJ}$
+chk: num u=kJ
+calc: 2.0*180
+x: $E=Pt=(2000\ \mathrm{W})(180\ \mathrm{s})=3.6\times10^5\,\mathrm{J}=360\,\mathrm{kJ}$.
+w: $6.0\ \mathrm{kJ}$ || $36\ \mathrm{kJ}$ || $1080\ \mathrm{kJ}$
+m: p2
+
+Q: The voltage across a resistor is doubled. By what factor does the power change?
+A: $4$
+alt: 4 times
+chk: num val=4
+x: $P=V^2/R$, so doubling $V$ with $R$ fixed gives $4P$.
+w: It doubles || It halves || It increases by a factor of 8
+m: c1
+
+## Magnetic fields
+Q: What is the SI unit of magnetic field strength (flux density)?
+A: tesla (T)
+chk: kw :: tesla|t
+x: $1\,\mathrm{T}=1\,\mathrm{N\,A^{-1}\,m^{-1}}=1\,\mathrm{Wb\,m^{-2}}$. Earth's field is about $5\times10^{-5}\,\mathrm{T}$.
+w: weber (Wb) || henry (H) || gauss (equal to 1 T)
+m: m1
+
+Q: What is the magnitude of the magnetic field at distance $r$ from a long straight wire carrying current $I$?
+A: $B=\dfrac{\mu_0I}{2\pi r}$
+chk: expr :: mu_0*I/(2*pi*r)
+x: The field lines are circles around the wire; the direction follows the right-hand rule (thumb along $I$, fingers curl along $\vec B$).
+w: $B=\dfrac{\mu_0I}{2\pi r^2}$ || $B=\dfrac{\mu_0I}{4\pi r}$ || $B=\dfrac{\mu_0 I r}{2\pi}$
+m: m1*
+
+Q: Find the field $5.0\ \mathrm{cm}$ from a long wire carrying $10\ \mathrm{A}$. (Use $\mu_0=4\pi\times10^{-7}$.)
+A: $4.0\times10^{-5}\ \mathrm{T}$
+chk: num u=T
+calc: mu0*10/(2*pi*0.05)
+x: $B=\dfrac{\mu_0I}{2\pi r}=\dfrac{(4\pi\times10^{-7})(10)}{2\pi(0.05)}=4.0\times10^{-5}\,\mathrm{T}$, comparable to Earth's field.
+w: $2.5\times10^{-4}\ \mathrm{T}$ || $4.0\times10^{-3}\ \mathrm{T}$ || $1.3\times10^{-5}\ \mathrm{T}$
+m: p2
+
+Q: What is the field inside a long solenoid with $n$ turns per metre carrying current $I$?
+A: $B=\mu_0nI$
+chk: expr :: mu_0*n*I
+x: The field inside an ideal solenoid is uniform and parallel to the axis; outside it is approximately zero. Note that $n=N/L$, not the total number of turns.
+w: $B=\dfrac{\mu_0I}{n}$ || $B=\dfrac{\mu_0nI}{2}$ || $B=\mu_0NI^2$
+m: m1
+
+## Magnetic forces
+Q: Write the magnitude of the magnetic force on a charge $q$ moving at speed $v$ at angle $\theta$ to a field $B$.
+A: $F=qvB\sin\theta$
+chk: expr :: q*v*B*sin(theta)
+x: The force is perpendicular to both $\vec v$ and $\vec B$ ($\vec F=q\vec v\times\vec B$), so it does no work and only changes the direction of $\vec v$.
+w: $F=qvB\cos\theta$ || $F=qvB$ at every angle || $F=qB\sin\theta/v$
+m: m1*
+
+Q: A charged particle of mass $m$ and charge $q$ moves in a circle of radius $r$ in a uniform field $B$ (velocity $\perp B$). Find $r$.
+A: $r=\dfrac{mv}{qB}$
+chk: expr :: m*v/(q*B)
+x: The magnetic force supplies the centripetal force: $qvB=\dfrac{mv^2}{r}\Rightarrow r=\dfrac{mv}{qB}$.
+w: $r=\dfrac{qB}{mv}$ || $r=\dfrac{mv^2}{qB}$ || $r=\dfrac{qv}{mB}$
+m: c2*
+
+Q: What is the force on a straight wire of length $L$ carrying current $I$ perpendicular to a field $B$?
+A: $F=BIL$
+chk: expr :: B*I*L
+x: Sum $qvB$ over all the charge carriers in the wire: $F=BIL\sin\theta$. Direction by Fleming's left-hand rule.
+w: $F=B I/L$ || $F=BIL^2$ || $F=\dfrac{BL}{I}$
+m: m1
+
+Q: A proton ($q=1.602\times10^{-19}\,\mathrm{C}$) moves at $2.0\times10^{6}\ \mathrm{m/s}$ perpendicular to a $0.10\ \mathrm{T}$ field. What is the magnetic force?
+A: $3.2\times10^{-14}\ \mathrm{N}$
+chk: num u=N
+calc: qe*2e6*0.10
+x: $F=qvB=(1.602\times10^{-19})(2.0\times10^6)(0.10)=3.2\times10^{-14}\,\mathrm{N}$.
+w: $3.2\times10^{-12}\ \mathrm{N}$ || $1.6\times10^{-14}\ \mathrm{N}$ || $0\ \mathrm{N}$
+m: p2
+
+## Electromagnetic induction
+Q: When is an emf induced in a conductor?
+A: When the magnetic flux linked with it changes (or it cuts field lines).
+chk: kw :: (flux|field line) ; (chang|cut|vary)
+x: Induction needs *change*: moving the magnet, moving the coil, or varying the current in a nearby coil. A steady flux induces nothing.
+w: Whenever a magnetic field is present || Only when the conductor carries a current || When the conductor is stationary in a uniform field
+m: m1*
+
+Q: Define magnetic flux through a flat coil of area $A$ in a uniform field $B$ whose normal makes angle $\theta$ with $\vec B$.
+A: $\Phi=BA\cos\theta$
+chk: expr :: B*A*cos(theta)
+x: Flux counts the field lines passing through the surface. It is maximum when the surface is perpendicular to $\vec B$ ($\theta=0$) and zero when parallel.
+w: $\Phi=BA\sin\theta$ || $\Phi=B/A$ || $\Phi=BA\tan\theta$
+m: m1
+
+Q: Name two ways to increase the emf induced in a coil rotating in a magnetic field (a generator).
+A: Rotate faster, use a stronger field, more turns, or a larger coil area.
+chk: kw :: (fast|speed|frequency|rpm|strong|more turns|larger|bigger|number of turns|area)
+x: $\mathcal E_{\max}=NBA\omega$, so increase $N$, $B$, $A$ or $\omega$.
+w: Use a thicker wire only || Reverse the direction of rotation || Use a weaker field with fewer turns
+m: c2
+
+## Faraday's law
+Q: State Faraday's law of induction for a coil of $N$ turns.
+A: $\mathcal E=-N\dfrac{d\Phi}{dt}$
+chk: expr :: -N*d(Phi)/d(t)
+alt: $\mathcal E=-N\,\Delta\Phi/\Delta t$
+x: The induced emf equals the rate of change of flux linkage $N\Phi$. The minus sign is Lenz's law.
+w: $\mathcal E=N\Phi t$ || $\mathcal E=\dfrac{N\Phi}{dt}$ || $\mathcal E=-\dfrac{1}{N}\dfrac{d\Phi}{dt}$
+m: m1*
+
+Q: The flux through a 200-turn coil changes uniformly from $0.050\ \mathrm{Wb}$ to $0.010\ \mathrm{Wb}$ in $0.20\ \mathrm{s}$. What is the magnitude of the induced emf?
+A: $40\ \mathrm{V}$
+chk: num u=V
+calc: 200*(0.050-0.010)/0.20
+x: $|\mathcal E|=N\dfrac{|\Delta\Phi|}{\Delta t}=200\cdot\dfrac{0.040}{0.20}=40\,\mathrm{V}$.
+w: $0.20\ \mathrm{V}$ || $8.0\ \mathrm{V}$ || $1.0\ \mathrm{V}$
+m: p2
+
+Q: A straight conductor of length $L$ moves at speed $v$ perpendicular to a field $B$. What is the induced emf?
+A: $\mathcal E=BLv$
+chk: expr :: B*L*v
+x: In time $dt$ the conductor sweeps area $L\,v\,dt$, so $d\Phi/dt=BLv$.
+w: $\mathcal E=\dfrac{BL}{v}$ || $\mathcal E=BLv^2$ || $\mathcal E=\dfrac{Bv}{L}$
+m: m1
+
+## Lenz's law
+Q: State Lenz's law.
+A: The induced current flows in the direction that opposes the change in flux that produced it.
+chk: kw :: (induced) ; (oppos) ; (chang|flux|cause)
+x: Lenz's law is conservation of energy: if the induced current *aided* the change, energy would be created from nothing.
+w: The induced current always reinforces the original flux || The induced current always flows clockwise || The induced emf is always zero in a closed loop
+m: m1*
+
+Q: The north pole of a bar magnet is pushed towards a closed coil. What polarity does the near face of the coil take?
+A: North (it repels the approaching magnet)
+chk: kw :: north|n
+x: The coil opposes the increase in flux, so its near face becomes a north pole and repels the magnet.
+w: South || Neither — the coil is not magnetised || It alternates between north and south
+m: c2
+
+Q: Why does a magnet dropped through a copper tube fall slowly?
+A: Eddy currents are induced in the tube and by Lenz's law their field opposes the magnet's motion.
+chk: kw :: (eddy|induced|current) ; (oppos|resist|brake|slow)
+x: Moving flux induces currents in the tube; those currents produce a field that exerts an upward force on the magnet. The kinetic energy lost heats the copper.
+w: Copper is magnetic and attracts the magnet || Air resistance inside the tube is large || Copper repels all magnets
+m: c2
+
+## Electromagnetic waves
+Q: What is the speed of electromagnetic waves in a vacuum?
+A: $3.00\times10^{8}\ \mathrm{m/s}$
+chk: num u=m/s val=2.998e8 tol=1%
+x: $c=\dfrac{1}{\sqrt{\mu_0\varepsilon_0}}\approx2.998\times10^{8}\,\mathrm{m\,s^{-1}}$, the same for all wavelengths.
+w: $3.00\times10^{6}\ \mathrm{m/s}$ || $3.40\times10^{2}\ \mathrm{m/s}$ || $3.00\times10^{10}\ \mathrm{m/s}$
+m: m1*
+
+Q: What is the relationship between $c$, frequency $f$ and wavelength $\lambda$ for an EM wave?
+A: $c=f\lambda$
+chk: expr :: f*lambda
+x: This is $v=f\lambda$ with $v=c$ in vacuum.
+w: $c=f/\lambda$ || $c=\lambda/f$ || $c=f\lambda^2$
+m: m1
+
+Q: How are the electric field, magnetic field and direction of travel oriented in an EM wave?
+A: $\vec E$ and $\vec B$ are perpendicular to each other and to the direction of propagation (transverse, in phase).
+chk: kw :: perpendicular|transverse|right angle|orthogonal|90
+x: EM waves are transverse. $\vec E\times\vec B$ points along the direction of travel, and $E=cB$ at every point.
+w: $\vec E$ and $\vec B$ are parallel to the direction of travel || $\vec E$ is along the direction of travel and $\vec B$ is perpendicular || $\vec E$ and $\vec B$ are parallel to each other
+m: c1
+
+Q: A radio station broadcasts at $100\ \mathrm{MHz}$. What is the wavelength of its waves? (Use $c=3.00\times10^8\ \mathrm{m/s}$.)
+A: $3.0\ \mathrm{m}$
+chk: num u=m
+calc: 3e8/100e6
+x: $\lambda=\dfrac cf=\dfrac{3.00\times10^8}{1.00\times10^8}=3.0\,\mathrm{m}$.
+w: $0.33\ \mathrm{m}$ || $30\ \mathrm{m}$ || $3.0\times10^{-3}\ \mathrm{m}$
+m: p1

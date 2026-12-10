@@ -1,0 +1,277 @@
+// STEM Memory Lab - built-in curriculum.  # id | Name | Group      ## section      - topic
+# mech | Classical Mechanics | Physics | Kinematics, dynamics, energy, rotation, gravitation and oscillations.
+- SI units and dimensional analysis
+- Scalars and vectors
+- Position, displacement, velocity and acceleration
+- Linear motion
+- Uniformly accelerated motion
+- Projectile motion
+- Circular motion
+- Newton's laws
+- Free-body diagrams
+- Friction and inclined planes
+- Work, energy and power
+- Conservation of energy
+- Momentum and impulse
+- Collisions
+- Centre of mass
+- Rotational motion
+- Torque
+- Angular momentum
+- Gravitation and orbital motion
+- Simple harmonic motion
+
+# em | Electricity and Magnetism | Physics | Electrostatics, circuits, magnetism, induction and EM waves.
+- Electric charge
+- Coulomb's law
+- Electric fields and potential
+- Electric potential energy
+- Capacitance
+- Current, voltage and resistance
+- Ohm's law
+- Series and parallel circuits
+- Kirchhoff's laws
+- Electrical power
+- Magnetic fields
+- Magnetic forces
+- Electromagnetic induction
+- Faraday's law
+- Lenz's law
+- Electromagnetic waves
+
+# waves | Waves and Optics | Physics | Wave behaviour, sound, light, lenses and diffraction.
+- Wave properties
+- Frequency, wavelength and period
+- Wave speed
+- Superposition
+- Interference
+- Standing waves
+- Sound
+- Reflection and refraction
+- Snell's law
+- Lenses and mirrors
+- Diffraction
+- Electromagnetic spectrum
+
+# thermo | Thermodynamics | Physics | Heat, gases, the laws of thermodynamics and entropy.
+- Temperature and heat
+- Thermal expansion
+- Specific heat capacity
+- Latent heat
+- Ideal gases
+- Gas laws
+- First law of thermodynamics
+- Internal energy
+- Work and heat transfer
+- Entropy
+- Second law of thermodynamics
+
+# rel | Relativity | Physics | Special relativity at an introductory level.
+- Classical versus relativistic mechanics
+- Einstein's postulates
+- Speed of light
+- Time dilation
+- Length contraction
+- Relativistic energy and momentum
+- Mass-energy equivalence
+- Lorentz transformations at an introductory level
+
+# qm | Introductory Quantum Physics | Physics | Photons, matter waves, atomic structure and the first ideas of quantum mechanics.
+- Wave-particle duality
+- Photoelectric effect
+- Planck's constant
+- Photons
+- de Broglie wavelength
+- Atomic energy levels
+- Bohr model
+- Basic quantum numbers
+- Heisenberg uncertainty principle
+- Introductory wave functions and probability
+- Basic quantum mechanical terminology
+
+# nuclear | Modern and Nuclear Physics | Physics | Atomic and nuclear structure, radioactivity and the Standard Model.
+- Atomic structure
+- Radioactivity
+- Half-life
+- Nuclear reactions
+- Mass defect
+- Binding energy
+- Fission and fusion
+- Standard Model overview
+- Fundamental particles and interactions
+
+# mental | Fast Mental Mathematics | Mathematics | Speed and accuracy in everyday calculation.
+## Arithmetic
+- Addition and subtraction
+- Multiplication tables
+- Division
+- Multiplication of two-digit numbers
+- Squaring small integers
+- Squares and cubes
+- Square roots of common perfect squares
+- Powers of 2 and 10
+- Order of operations
+- Negative numbers
+- Scientific notation
+## Fractions
+- Fraction simplification
+- Equivalent fractions
+- Fraction addition and subtraction
+- Fraction multiplication and division
+- Converting fractions to decimals
+- Converting decimals to fractions
+- Fractions of quantities
+- Ratios and proportions
+## Percentages and Ratios
+- Percentage calculations
+- Percentage increase and decrease
+- Direct and inverse proportionality
+- Ratios
+- Rule of three
+- Estimation and approximation
+## Useful Numerical Skills
+- Decimal arithmetic
+- Significant figures
+- Rounding
+- Powers of ten
+- Common logarithms
+- Unit conversions
+- Mental estimation
+
+# algebra | Pre-Algebra and Algebra Essentials | Mathematics | Identities, manipulation, equations and functions.
+## Algebraic Identities
+- Square of a sum
+- Square of a difference
+- Difference of squares
+- Cube of a sum and difference
+- Sum and difference of cubes
+- Basic factorization identities
+## Algebra Fundamentals
+- Order of operations
+- Distributive property
+- Simplification of expressions
+- Combining like terms
+- Negative signs and brackets
+- Fractions containing variables
+- Exponents and exponent rules
+- Roots and radicals
+- Rationalization
+- Absolute values
+- Scientific notation
+## Equations
+- Linear equations
+- Quadratic equations
+- Factoring quadratics
+- Quadratic formula
+- Systems of equations
+- Inequalities
+- Absolute-value equations
+- Basic polynomial manipulation
+## Functions
+- Function notation
+- Domain and range
+- Linear functions
+- Quadratic functions
+- Polynomial functions
+- Exponential functions
+- Logarithmic functions
+- Inverse functions
+- Composition of functions
+
+# trig | Trigonometry | Mathematics | Angles, identities, equations and triangle rules.
+- Degrees and radians
+- Unit circle
+- Sine, cosine and tangent
+- Reciprocal trigonometric functions
+- Standard angles and their exact values
+- Special triangles
+- Pythagorean identity
+- Fundamental trigonometric identities
+- Angle addition and subtraction formulas
+- Double-angle formulas
+- Half-angle formulas
+- Sum-to-product and product-to-sum identities
+- Inverse trigonometric functions
+- Trigonometric equations
+- Graphs and periodicity
+- Sine and cosine rules
+- Triangle area formulas
+- Basic trigonometric limits
+
+# calculus | Calculus | Mathematics | Single-variable limits, differentiation and integration.
+## Limits
+- Concept of a limit
+- Limit laws
+- One-sided limits
+- Continuity
+- Standard trigonometric limits
+- Limits at infinity
+- Indeterminate forms
+- Basic L'Hôpital's rule
+## Differential Calculus
+- Definition of a derivative
+- Derivatives of powers
+- Polynomial derivatives
+- Trigonometric derivatives
+- Exponential and logarithmic derivatives
+- Product rule
+- Quotient rule
+- Chain rule
+- Implicit differentiation
+- Higher derivatives
+- Tangents and normals
+- Critical points
+- Increasing and decreasing functions
+- Maxima and minima
+- Concavity and inflection points
+- Related rates
+## Integral Calculus
+- Antiderivatives
+- Basic integration formulas
+- Power rule for integration
+- Trigonometric integrals
+- Exponential and logarithmic integrals
+- Substitution
+- Integration by parts
+- Definite integrals
+- Fundamental theorem of calculus
+- Area under curves
+- Basic applications of integration
+
+# linalg | Linear Algebra | Mathematics | Vectors, matrices, linear systems and the first abstract ideas.
+## Vectors
+- Vector notation
+- Vector components
+- Vector addition and subtraction
+- Scalar multiplication
+- Magnitude
+- Unit vectors
+- Dot product
+- Cross product
+- Angles between vectors
+- Projections
+## Matrices
+- Matrix notation
+- Matrix addition and multiplication
+- Matrix transpose
+- Identity matrix
+- Determinants
+- Inverse matrices
+- Matrix-vector multiplication
+## Systems of Equations
+- Linear systems
+- Substitution
+- Elimination
+- Gaussian elimination
+- Row reduction
+- Reduced row echelon form
+- Matrix representation of systems
+- Solving systems using inverse matrices
+- Determining whether systems have zero, one or infinitely many solutions
+## Further Essentials
+- Linear independence
+- Span
+- Basis
+- Dimension
+- Rank
+- Eigenvalues and eigenvectors

@@ -1,0 +1,235 @@
+// Special relativity.  c = 3.00e8 m/s.  gamma = 1/sqrt(1 - v^2/c^2).
+# rel
+
+## Classical versus relativistic mechanics
+Q: In Galilean (classical) relativity, a train moves at $30\ \mathrm{m/s}$ and a passenger walks forward at $2\ \mathrm{m/s}$ relative to the train. What is the passenger's speed relative to the ground?
+A: $32\ \mathrm{m/s}$
+chk: num u=m/s
+calc: 30+2
+x: Galilean velocities simply add: $u=u'+v$. Special relativity replaces this with $u=\dfrac{u'+v}{1+u'v/c^2}$, which is indistinguishable at everyday speeds.
+w: $28\ \mathrm{m/s}$ || $60\ \mathrm{m/s}$ || $30\ \mathrm{m/s}$
+m: p1
+
+Q: At what speeds do relativistic corrections become noticeable?
+A: When $v$ is a sizeable fraction of $c$ (roughly $v\gtrsim0.1c$).
+chk: kw :: (fraction|significant|comparable|close|near|large|high|substantial) ; (c|speed of light|light)
+x: $\gamma=1.005$ at $0.1c$, $1.15$ at $0.5c$, $7.1$ at $0.99c$. At everyday speeds $\gamma-1\approx\tfrac12v^2/c^2\sim10^{-15}$.
+w: At any speed above the speed of sound || Only above the speed of light || Only for objects with zero rest mass
+m: c1
+
+Q: What is an inertial frame of reference?
+A: A frame in which Newton's first law holds: it moves with constant velocity (no acceleration).
+chk: kw :: (constant|uniform|no acceler|not acceler|unacceler|non-acceler) ; (velocity|speed|moving|motion)
+x: Special relativity treats only inertial frames. Accelerating frames need general relativity (or careful treatment).
+w: Any frame that is at rest relative to the Earth || A frame that rotates at constant rate || A frame in which light travels slower
+m: m1
+
+## Einstein's postulates
+Q: State Einstein's two postulates of special relativity.
+A: (1) The laws of physics are the same in all inertial frames. (2) The speed of light in vacuum is the same for all inertial observers.
+chk: kw :: (law|physics) ; (same|identical|invariant|all|every) ; (speed of light|light|c)
+x: Both are required. The second one contradicts Galilean velocity addition and forces time and length to be relative.
+w: (1) Light needs a medium called the ether. (2) Time is absolute for all observers. || (1) Nothing can travel faster than sound. (2) Mass is conserved in all frames. || (1) Only one frame is truly at rest. (2) The speed of light depends on the source's speed
+m: m1*
+
+Q: A spaceship moving at $0.8c$ emits a light pulse forward. How fast does the pulse travel in the ship's frame, and in the Earth's frame?
+A: $c$ in both frames.
+chk: kw :: (c|speed of light|3|same|both|equal)
+x: The speed of light is invariant. Neither frame sees $1.8c$; the relativistic velocity-addition formula gives exactly $c$.
+w: $c$ in the ship's frame and $1.8c$ in Earth's frame || $0.2c$ in Earth's frame || $c$ in Earth's frame and $0.2c$ in the ship's frame
+m: c2*
+
+Q: What is the experimental result of the Michelson–Morley experiment?
+A: It found no evidence of an "ether wind": the speed of light is the same in all directions.
+chk: kw :: (no|null|not) ; (ether|aether|wind|differ|difference|shift|fringe)
+x: The null result undermined the idea of a medium for light and motivated Einstein's second postulate.
+w: It found that light travels $10\%$ faster along the direction of Earth's motion || It measured the ether wind as $30\ \mathrm{km/s}$ || It showed light is a longitudinal wave
+m: m1
+
+## Speed of light
+Q: What is the speed of light in vacuum to three significant figures?
+A: $3.00\times10^{8}\ \mathrm{m/s}$
+chk: num u=m/s val=2.998e8 tol=0.5%
+x: Exactly $299\,792\,458\,\mathrm{m/s}$ by definition of the metre. About $0.3$ m per nanosecond.
+w: $3.00\times10^{6}\ \mathrm{m/s}$ || $3.00\times10^{9}\ \mathrm{m/s}$ || $3.00\times10^{5}\ \mathrm{m/s}$
+m: m1*
+
+Q: How long does light take to travel $1.5\times10^{11}\ \mathrm{m}$ (Earth to Sun)? (Use $c=3.00\times10^8$.)
+A: $500\ \mathrm{s}$
+chk: num u=s tol=1%
+calc: 1.5e11/3e8
+x: $t=d/c=\dfrac{1.5\times10^{11}}{3.00\times10^8}=500\,\mathrm{s}\approx8.3$ minutes.
+w: $5.0\ \mathrm{s}$ || $50\ \mathrm{s}$ || $5000\ \mathrm{s}$
+m: p1
+
+Q: What is one light-year, and what kind of quantity is it?
+A: The distance light travels in one year ($9.46\times10^{15}\ \mathrm{m}$) — a unit of length.
+chk: kw :: (distance|length) ; (light) ; (year)
+x: $1\,\mathrm{ly}=(3.00\times10^8)(3.156\times10^7)\approx9.46\times10^{15}\,\mathrm{m}$. It is a unit of distance, not of time.
+w: The time light takes to travel one metre || The age of the universe || The speed of light measured over one year
+m: m1
+
+Q: Can any massive object be accelerated to the speed of light?
+A: No — it would require infinite energy.
+chk: kw :: (no|not|cannot|can't|never)
+x: As $v\to c$, $\gamma\to\infty$ and so does the kinetic energy $(\gamma-1)mc^2$. Only massless particles (photons) travel at $c$.
+w: Yes, with a powerful enough engine || Yes, but only in a vacuum || Yes, if it is a charged particle
+m: c1*
+
+## Time dilation
+Q: State the time-dilation formula, defining proper time $\Delta t_0$.
+A: $\Delta t=\gamma\,\Delta t_0=\dfrac{\Delta t_0}{\sqrt{1-v^2/c^2}}$
+chk: expr :: t_0/sqrt(1-v^2/c^2)
+x: Proper time $\Delta t_0$ is the time between two events measured in the frame where they occur at the same place. Moving clocks run slow: $\Delta t>\Delta t_0$.
+w: $\Delta t=\Delta t_0\sqrt{1-v^2/c^2}$ || $\Delta t=\dfrac{\Delta t_0}{\gamma}$ || $\Delta t=\Delta t_0(1+v/c)$
+m: m1*
+
+Q: Find $\gamma$ for a speed of $0.6c$.
+A: $1.25$
+chk: num val=1.25 tol=0.5%
+alt: 5/4
+calc: 1/sqrt(1-0.6^2)
+x: $\gamma=\dfrac{1}{\sqrt{1-0.36}}=\dfrac1{0.8}=1.25$. The $0.6$–$0.8$–$1$ triple gives easy numbers.
+w: $0.8$ || $1.67$ || $1.36$
+m: p2*
+
+Q: A muon at rest lives $2.2\ \mathrm{\mu s}$. If it moves at $0.98c$ ($\gamma=5.03$), how long does it live in the lab frame?
+A: $11\ \mathrm{\mu s}$
+chk: num u=us tol=1%
+calc: 2.2*5.03
+x: $\Delta t=\gamma\Delta t_0=(5.03)(2.2)=11.1\,\mathrm{\mu s}$. This extended lifetime is why cosmic-ray muons reach the ground.
+w: $0.44\ \mathrm{\mu s}$ || $2.2\ \mathrm{\mu s}$ || $5.0\ \mathrm{\mu s}$
+m: p2
+
+Q: A spaceship flies by at $0.8c$. Its pilot measures $10\ \mathrm{s}$ between two events at the same point in the ship. How long between them do Earth observers measure?
+A: $16.7\ \mathrm{s}$
+chk: num u=s tol=0.5%
+calc: 10/sqrt(1-0.8^2)
+x: The pilot measures proper time: $\Delta t_0=10\,\mathrm{s}$. $\gamma=1/0.6=1.667$, so $\Delta t=16.7\,\mathrm{s}$.
+w: $6.0\ \mathrm{s}$ || $10\ \mathrm{s}$ || $12.5\ \mathrm{s}$
+m: p2*
+
+## Length contraction
+Q: State the length-contraction formula, defining proper length $L_0$.
+A: $L=\dfrac{L_0}{\gamma}=L_0\sqrt{1-v^2/c^2}$
+chk: expr :: L_0*sqrt(1-v^2/c^2)
+x: Proper length $L_0$ is measured in the object's rest frame. Lengths *along the direction of motion* are shortened; perpendicular lengths are unchanged.
+w: $L=\gamma L_0$ || $L=L_0(1-v/c)$ || $L=L_0/\sqrt{1-v^2/c^2}$
+m: m1*
+
+Q: A rod has proper length $2.0\ \mathrm{m}$ and moves lengthwise at $0.6c$. What length does a stationary observer measure?
+A: $1.6\ \mathrm{m}$
+chk: num u=m tol=0.5%
+calc: 2.0*sqrt(1-0.6^2)
+x: $L=L_0\sqrt{1-0.36}=2.0\times0.8=1.6\,\mathrm{m}$.
+w: $2.5\ \mathrm{m}$ || $1.2\ \mathrm{m}$ || $2.0\ \mathrm{m}$
+m: p2
+
+Q: A muon travelling at $0.98c$ sees the Earth's atmosphere ($10\ \mathrm{km}$ thick in the Earth frame) contracted to what thickness? ($\gamma=5.03$)
+A: $2.0\ \mathrm{km}$
+chk: num u=km tol=1%
+calc: 10/5.03
+x: $L=L_0/\gamma=10/5.03\approx2.0\,\mathrm{km}$. Same phenomenon as time dilation, seen from the muon's frame.
+w: $50\ \mathrm{km}$ || $10\ \mathrm{km}$ || $0.5\ \mathrm{km}$
+m: p2
+
+Q: A ship travels at $0.8c$. Is its width (perpendicular to the motion) contracted?
+A: No — only lengths parallel to the motion contract.
+chk: kw :: (no|not|unchang|same)
+x: Transverse dimensions are unaffected; the Lorentz transformation only mixes $x$ and $t$.
+w: Yes, by the same factor $1/\gamma$ || Yes, it gets longer by $\gamma$ || Yes, but only for $v>0.9c$
+m: c2
+
+## Relativistic energy and momentum
+Q: Write the relativistic momentum of a particle of rest mass $m$ and speed $v$.
+A: $p=\gamma mv$
+chk: expr :: m*v/sqrt(1-v^2/c^2)
+alt: $\gamma mv$
+x: As $v\to c$, $p\to\infty$, so acceleration to $c$ is impossible. For $v\ll c$, $\gamma\approx1$ and $p\approx mv$.
+w: $p=mv/\gamma$ || $p=mv$ || $p=\tfrac12mv^2$
+m: m1*
+
+Q: What is the total relativistic energy $E$ of a particle with rest mass $m$ and Lorentz factor $\gamma$?
+A: $E=\gamma mc^2$
+chk: expr :: m*c^2/sqrt(1-v^2/c^2)
+alt: $\gamma mc^2$
+x: At rest $E_0=mc^2$; the kinetic energy is $K=(\gamma-1)mc^2$.
+w: $E=\tfrac12\gamma mv^2$ || $E=mc^2/\gamma$ || $E=\gamma mv^2$
+m: m1*
+
+Q: State the energy–momentum relation.
+A: $E^2=(pc)^2+(mc^2)^2$
+chk: expr :: E^2-(p*c)^2-(m*c^2)^2 = 0
+x: For a photon ($m=0$): $E=pc$. For a particle at rest ($p=0$): $E=mc^2$.
+w: $E=pc+mc^2$ || $E^2=p^2c+m^2c^2$ || $E^2=(pc)^2-(mc^2)^2$
+m: m2*
+
+Q: Find the kinetic energy of an electron ($mc^2=0.511\ \mathrm{MeV}$) moving at $0.6c$.
+A: $0.128\ \mathrm{MeV}$
+chk: num u=MeV tol=1%
+calc: (1/sqrt(1-0.36)-1)*0.511
+x: $K=(\gamma-1)mc^2=(1.25-1)(0.511)=0.128\,\mathrm{MeV}$. The classical $\tfrac12mv^2=0.092\,\mathrm{MeV}$ is noticeably too small.
+w: $0.092\ \mathrm{MeV}$ || $0.639\ \mathrm{MeV}$ || $0.511\ \mathrm{MeV}$
+m: p3
+
+## Mass-energy equivalence
+Q: State Einstein's mass–energy relation.
+A: $E=mc^2$
+chk: expr :: m*c^2
+x: A body of rest mass $m$ has rest energy $mc^2$. Mass can be converted to other forms of energy and vice versa.
+w: $E=mc$ || $E=\tfrac12mc^2$ || $E=m^2c$
+m: m1*
+
+Q: How much energy is equivalent to $1.0\ \mathrm{g}$ of mass? (Use $c=3.00\times10^8\ \mathrm{m/s}$.)
+A: $9.0\times10^{13}\ \mathrm{J}$
+chk: num u=J tol=1%
+calc: 1e-3*(3e8)^2
+x: $E=mc^2=(1.0\times10^{-3}\ \mathrm{kg})(3.00\times10^8)^2=9.0\times10^{13}\,\mathrm{J}$ — about 21 kilotons of TNT.
+w: $9.0\times10^{16}\ \mathrm{J}$ || $9.0\times10^{10}\ \mathrm{J}$ || $3.0\times10^{5}\ \mathrm{J}$
+m: p2
+
+Q: Express the rest energy of a proton ($m_p=1.673\times10^{-27}\ \mathrm{kg}$) in MeV.
+A: $938\ \mathrm{MeV}$
+chk: num u=MeV tol=0.5%
+calc: 1.673e-27*(2.998e8)^2/1.602e-19/1e6
+x: $E=m_pc^2=1.504\times10^{-10}\,\mathrm{J}=938\,\mathrm{MeV}$. Particle masses are often quoted as $mc^2$ in MeV (or $\mathrm{MeV}/c^2$).
+w: $0.511\ \mathrm{MeV}$ || $938\ \mathrm{GeV}$ || $1.67\ \mathrm{MeV}$
+m: p2*
+
+Q: Does the rest mass of a gas increase when it is heated?
+A: Yes, very slightly: added energy $\Delta E$ adds mass $\Delta m=\Delta E/c^2$.
+chk: kw :: (yes|slight|increas|tiny)
+x: The effect is far too small to notice in everyday life ($\sim10^{-17}\,\mathrm{kg}$ per kilojoule), but it is real. Binding energy in nuclei is a measurable mass difference.
+w: No — rest mass is never affected by energy changes || It decreases because particles move faster || Only if the gas is ionised
+m: c3
+
+## Lorentz transformations at an introductory level
+Q: Write the Lorentz transformation for $x'$ and $t'$ for a frame moving at speed $v$ along $+x$.
+A: $x'=\gamma(x-vt),\quad t'=\gamma\left(t-\dfrac{vx}{c^2}\right)$
+chk: expr :: gamma*(x-v*t)
+x: The second equation shows relativity of simultaneity: events at different $x$ that are simultaneous in one frame are not in another. For $v\ll c$ it reduces to $x'=x-vt$, $t'=t$.
+w: $x'=\gamma(x+vt)$ and $t'=\gamma(t+vx/c^2)$ || $x'=x-vt$ and $t'=\gamma t$ || $x'=x/\gamma-vt$ and $t'=t-vx/c^2$
+m: m2*
+
+Q: State the relativistic velocity-addition formula for a particle moving at speed $w$ in a frame that itself moves at $v$ relative to the lab (same direction).
+A: $u=\dfrac{w+v}{1+wv/c^2}$
+chk: expr :: (w+v)/(1+w*v/c^2)
+x: The denominator ensures the result never exceeds $c$. Here $u$ is the speed measured in the lab.
+w: $u=u'+v$ || $u=\dfrac{u'+v}{1-u'v/c^2}$ || $u=\dfrac{u'v}{u'+v}$
+m: m2
+
+Q: A rocket moving at $0.5c$ fires a missile forward at $0.5c$ relative to the rocket. What is the missile's speed relative to Earth, as a fraction of $c$?
+A: $0.8c$
+chk: num val=0.8 tol=0.5%
+alt: 4/5
+calc: (0.5+0.5)/(1+0.5*0.5)
+x: $u=\dfrac{0.5c+0.5c}{1+0.25}=\dfrac{1.0c}{1.25}=0.8c$, not $1.0c$.
+w: $1.0c$ || $0.5c$ || $0.9c$
+m: p2*
+
+Q: What is "relativity of simultaneity"?
+A: Events simultaneous in one inertial frame are generally not simultaneous in another moving relative to it.
+chk: kw :: (simultaneous|same time) ; (not|differ|relative|depend|another|frame)
+x: There is no universal "now": simultaneity depends on the observer's motion. It follows from the invariance of $c$ and underlies the "paradoxes" of relativity (ladder, twins).
+w: All observers agree on which events are simultaneous || Simultaneous events always have the same position || It only applies to events moving faster than light
+m: c2

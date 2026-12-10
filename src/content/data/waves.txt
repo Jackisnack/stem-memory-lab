@@ -1,0 +1,362 @@
+// Waves and Optics.  Speed of sound in air 343 m/s and c = 3.00e8 m/s unless a question says otherwise.
+# waves
+
+## Wave properties
+Q: What is the difference between a transverse and a longitudinal wave?
+A: In a transverse wave the oscillation is perpendicular to the direction of travel; in a longitudinal wave it is parallel to it.
+chk: kw :: (perpendicular|right angle|at 90) ; (parallel|along)
+x: Light and waves on a string are transverse. Sound in a fluid is longitudinal (compressions and rarefactions). Only transverse waves can be polarised.
+w: Transverse waves need a medium but longitudinal waves do not || Transverse waves carry energy but longitudinal waves do not || In a longitudinal wave the oscillation is perpendicular to the travel
+m: m1*
+
+Q: Does a travelling wave transfer matter or energy from one place to another?
+A: Energy (not matter)
+chk: kw :: energy
+x: The particles of the medium oscillate about fixed positions. Only the disturbance, and with it energy and momentum, travels.
+w: Matter (not energy) || Both matter and energy || Neither matter nor energy
+m: c1
+
+Q: Define the amplitude of a wave.
+A: The maximum displacement from the equilibrium position.
+chk: kw :: (maximum|max|greatest|peak) ; (displacement|distance|height)
+x: Energy transported is proportional to amplitude squared: $E\propto A^2$ (and intensity $I\propto A^2$).
+w: The distance between two successive crests || The number of oscillations per second || The speed at which the wave travels
+m: m1
+
+Q: The amplitude of a wave is doubled. By what factor does its intensity change?
+A: $4$
+alt: 4 times
+chk: num val=4
+x: $I\propto A^2$, so doubling the amplitude quadruples the intensity.
+w: $2$ || $8$ || $\tfrac12$
+m: c1
+
+## Frequency, wavelength and period
+Q: How are period $T$ and frequency $f$ related?
+A: $T=\dfrac1f$
+chk: expr :: 1/f
+alt: $f=1/T$
+x: Period is the time for one cycle; frequency is cycles per second (Hz).
+w: $T=f$ || $T=f^2$ || $T=2\pi f$
+m: m1
+
+Q: A wave has frequency $50\ \mathrm{Hz}$. What is its period?
+A: $0.020\ \mathrm{s}$
+chk: num u=s
+calc: 1/50
+x: $T=1/f=1/50=0.020\,\mathrm{s}=20\,\mathrm{ms}$.
+w: $50\ \mathrm{s}$ || $0.20\ \mathrm{s}$ || $0.0020\ \mathrm{s}$
+m: p1
+
+Q: Define wavelength.
+A: The distance between two successive points in phase (e.g. crest to crest).
+chk: kw :: (distance|length) ; (successive|adjacent|consecutive|two|between|crest|trough|same phase|in phase|one complete|one full)
+x: Wavelength $\lambda$ is the spatial period of the wave; it is the distance travelled in one period.
+w: The time for one complete oscillation || The maximum displacement of the medium || The distance a wave travels in one second
+m: m1
+
+Q: What is the angular frequency $\omega$ in terms of frequency $f$?
+A: $\omega=2\pi f$
+chk: expr :: 2*pi*f
+x: One cycle is $2\pi$ radians, so $\omega$ (rad/s) $=2\pi f$.
+w: $\omega=\pi f$ || $\omega=\dfrac{f}{2\pi}$ || $\omega=f^2$
+m: m1
+
+## Wave speed
+Q: Write the wave equation relating speed, frequency and wavelength.
+A: $v=f\lambda$
+chk: expr :: f*lambda
+x: In one period $T$ the wave advances one wavelength, so $v=\lambda/T=f\lambda$.
+w: $v=f/\lambda$ || $v=\lambda/f$ || $v=f\lambda^2$
+m: m1*
+
+Q: A wave of frequency $440\ \mathrm{Hz}$ travels at $343\ \mathrm{m/s}$. What is its wavelength?
+A: $0.78\ \mathrm{m}$
+chk: num u=m
+calc: 343/440
+x: $\lambda=v/f=343/440\approx0.78\,\mathrm{m}$.
+w: $1.3\ \mathrm{m}$ || $150\ \mathrm{m}$ || $7.8\ \mathrm{m}$
+m: p1
+
+Q: A wave passes from air into water, where it travels faster. Which quantity stays the same: frequency, wavelength or speed?
+A: Frequency
+chk: kw :: frequency|f
+x: The source sets the frequency. Since $v=f\lambda$, a change in $v$ is accompanied by a change in $\lambda$.
+w: Wavelength || Speed || All three change
+m: c2*
+
+Q: What does the speed of a wave on a stretched string depend on?
+A: The tension and the mass per unit length: $v=\sqrt{T/\mu}$.
+chk: kw :: tension ; (mass per|linear density|per unit length|mu)
+f: $v=\sqrt{T/\mu}$
+x: A tighter string or a lighter one carries waves faster. Frequency and amplitude do not affect $v$.
+w: Only the frequency of the source || The amplitude and the frequency || The length of the string only
+m: c2
+
+## Superposition
+Q: State the principle of superposition.
+A: When two or more waves meet, the resultant displacement is the sum of the individual displacements.
+chk: kw :: (sum|add|total|algebraic) ; displacement
+x: Waves pass through each other unchanged; they only add while they overlap.
+w: Waves always cancel when they meet || The wave with larger amplitude absorbs the other || The resultant amplitude is the product of the amplitudes
+m: m1*
+
+Q: Two pulses of displacements $+3\ \mathrm{cm}$ and $-1\ \mathrm{cm}$ overlap at a point. What is the resultant displacement?
+A: $2\ \mathrm{cm}$
+chk: num u=cm
+calc: 3-1
+x: Add displacements with their signs: $3+(-1)=2\,\mathrm{cm}$.
+w: $4\ \mathrm{cm}$ || $3\ \mathrm{cm}$ || $-2\ \mathrm{cm}$
+m: p1
+
+Q: What is the term for the pattern produced when two waves of the same frequency overlap, with alternating maxima and minima?
+A: Interference
+chk: kw :: interfer
+x: Constructive interference gives maxima; destructive gives minima. A stable pattern needs *coherent* sources: constant phase difference.
+w: Diffraction || Refraction || Polarisation
+m: m1
+
+## Interference
+Q: What is the path-difference condition for constructive interference of two coherent sources of wavelength $\lambda$?
+A: $\Delta=n\lambda$ for $n=0,1,2,\dots$ (a whole number of wavelengths)
+chk: kw :: (whole|integer|n|multiple) ; (wavelength|lambda)
+x: The waves arrive in phase, so crests meet crests. For destructive interference $\Delta=(n+\tfrac12)\lambda$.
+w: $\Delta=(n+\tfrac12)\lambda$ || $\Delta=n\lambda/2$ for odd $n$ only || $\Delta=\lambda^2$
+m: m1*
+
+Q: Two sources emit coherent waves of wavelength $2.0\ \mathrm{m}$. A point is $7.0\ \mathrm{m}$ from one source and $4.0\ \mathrm{m}$ from the other. Is the interference constructive or destructive?
+A: Destructive
+chk: kw :: destructive
+x: $\Delta=3.0\,\mathrm{m}=1.5\lambda$ — a half-integer number of wavelengths, so the waves arrive in antiphase.
+w: Constructive || Neither: the sources are not coherent || There is no interference at that point
+m: p2
+
+Q: What does "coherent" mean for two sources?
+A: They have the same frequency and a constant phase difference.
+chk: kw :: (same|equal|constant) ; (frequency|wavelength) ; (phase)
+x: Without a constant phase relationship the pattern shifts randomly and averages out to uniform intensity.
+w: They have the same amplitude only || They are in phase and have different frequencies || They emit one wave at a time
+m: m1
+
+Q: In Young's double-slit experiment with slit separation $d$, screen distance $L$ and wavelength $\lambda$, what is the fringe spacing $y$ (small angles)?
+A: $y=\dfrac{\lambda L}{d}$
+chk: expr :: lambda*L/d
+x: Bright fringes occur at $d\sin\theta=n\lambda$; for small $\theta$, $y\approx L\theta=\lambda L/d$.
+w: $y=\dfrac{\lambda d}{L}$ || $y=\dfrac{dL}{\lambda}$ || $y=\lambda Ld$
+m: m2*
+
+## Standing waves
+Q: How is a standing wave formed?
+A: Two identical waves travelling in opposite directions superpose (e.g. an incident and a reflected wave).
+chk: kw :: (opposite|reflect|counter)
+x: Energy is not transferred along the medium. Points of zero amplitude are nodes; points of maximum amplitude are antinodes.
+w: A single wave reflecting off a perfectly absorbing barrier || Two waves of different frequencies travelling the same way || A wave travelling through a medium of changing density
+m: m1*
+
+Q: What is the distance between adjacent nodes in a standing wave of wavelength $\lambda$?
+A: $\lambda/2$
+chk: expr :: lambda/2
+x: Nodes (and antinodes) are spaced half a wavelength apart.
+w: $\lambda$ || $\lambda/4$ || $2\lambda$
+m: m1
+
+Q: A string of length $L$ fixed at both ends supports standing waves. What are the possible wavelengths?
+A: $\lambda_n=\dfrac{2L}{n}$, $n=1,2,3,\dots$
+chk: expr :: 2*L/n
+x: Both ends are nodes, so an integer number of half-wavelengths fit: $L=n\lambda/2$.
+w: $\lambda_n=\dfrac{4L}{n}$ for odd $n$ || $\lambda_n=nL$ || $\lambda_n=\dfrac{L}{2n}$
+m: c2*
+
+Q: A guitar string of length $0.65\ \mathrm{m}$ vibrates in its fundamental mode with speed $260\ \mathrm{m/s}$. What is the fundamental frequency?
+A: $200\ \mathrm{Hz}$
+chk: num u=Hz
+calc: 260/(2*0.65)
+x: $\lambda_1=2L=1.30\,\mathrm{m}$, so $f_1=v/\lambda_1=260/1.30=200\,\mathrm{Hz}$.
+w: $400\ \mathrm{Hz}$ || $100\ \mathrm{Hz}$ || $169\ \mathrm{Hz}$
+m: p2
+
+## Sound
+Q: Is sound a transverse or longitudinal wave?
+A: Longitudinal
+chk: kw :: longitudinal
+x: Sound is a pressure wave: air molecules oscillate along the direction of travel, forming compressions and rarefactions.
+w: Transverse || Both || Electromagnetic
+m: m1
+
+Q: What is the approximate speed of sound in air at $20\,^\circ\mathrm{C}$?
+A: $343\ \mathrm{m/s}$
+chk: num u=m/s val=343 tol=2%
+x: It rises with temperature ($\approx0.6\ \mathrm{m/s}$ per kelvin). It is faster in liquids and fastest in solids.
+w: $3.0\times10^{8}\ \mathrm{m/s}$ || $34\ \mathrm{m/s}$ || $1500\ \mathrm{m/s}$
+m: m1
+
+Q: You see lightning and hear the thunder $3.0\ \mathrm{s}$ later. Roughly how far away is the strike? (Use $343\ \mathrm{m/s}$; ignore the travel time of light.)
+A: $1.03\times10^{3}\ \mathrm{m}$
+chk: num u=m tol=1%
+calc: 343*3.0
+x: $d=vt=(343)(3.0)\approx1030\,\mathrm{m}\approx1\,\mathrm{km}$.
+w: $114\ \mathrm{m}$ || $9.0\times10^{8}\ \mathrm{m}$ || $343\ \mathrm{m}$
+m: p1
+
+Q: The pitch of a note is determined by which wave property?
+A: Frequency
+chk: kw :: frequency
+x: Loudness depends on amplitude; pitch on frequency; timbre on the mix of harmonics.
+w: Amplitude || Speed || Wavelength in a vacuum
+m: m1
+
+Q: A source of frequency $f_s$ moves toward a stationary observer at speed $v_s$ (sound speed $v$). What is the observed frequency?
+A: $f=f_s\dfrac{v}{v-v_s}$
+chk: expr :: f_s*v/(v-v_s)
+x: The wavefronts are compressed, so the observer hears a higher pitch (Doppler effect). If the source moves away use $v+v_s$.
+w: $f=f_s\dfrac{v}{v+v_s}$ || $f=f_s\dfrac{v-v_s}{v}$ || $f=f_s\,\dfrac{v_s}{v}$
+m: m2
+
+## Reflection and refraction
+Q: State the law of reflection.
+A: The angle of incidence equals the angle of reflection (both measured from the normal).
+chk: kw :: (angle) ; (incidence|incident) ; (equal|same) ; (reflect)
+x: The incident ray, reflected ray and normal lie in one plane.
+w: The angle of incidence is twice the angle of reflection || The angle of reflection is measured from the surface || The angle of reflection is always $90^\circ$
+m: m1
+
+Q: When light passes from air into glass, does it bend towards or away from the normal?
+A: Towards the normal
+chk: kw :: toward
+x: Light slows in the denser medium ($n$ larger), so the ray bends towards the normal.
+w: Away from the normal || It does not bend || It reflects completely
+m: m1
+
+Q: What is the refractive index of a medium?
+A: $n=c/v$ — the ratio of the speed of light in vacuum to that in the medium.
+chk: kw :: (speed|velocity|c) ; (vacuum|c) ; (ratio|divided|\/|over|per)
+f: $n=\dfrac cv$
+x: $n\ge1$ always. Water $\approx1.33$, glass $\approx1.5$, diamond $\approx2.42$.
+w: The ratio of the speed in the medium to the speed in vacuum || The angle of incidence in degrees || The wavelength in the medium divided by the period
+m: m1*
+
+Q: What is the speed of light in glass of refractive index $1.50$? (Use $c=3.00\times10^8\ \mathrm{m/s}$.)
+A: $2.00\times10^{8}\ \mathrm{m/s}$
+chk: num u=m/s
+calc: 3e8/1.5
+x: $v=c/n=3.00\times10^8/1.50=2.00\times10^8\,\mathrm{m\,s^{-1}}$.
+w: $4.5\times10^{8}\ \mathrm{m/s}$ || $1.5\times10^{8}\ \mathrm{m/s}$ || $3.00\times10^{8}\ \mathrm{m/s}$
+m: p1
+
+## Snell's law
+Q: State Snell's law for light passing between media of refractive indices $n_1$ and $n_2$.
+A: $n_1\sin\theta_1=n_2\sin\theta_2$
+chk: expr :: n_1*sin(theta_1)-n_2*sin(theta_2) = 0
+alt: $\dfrac{\sin\theta_1}{\sin\theta_2}=\dfrac{n_2}{n_1}$
+x: Angles are measured from the normal. Going into a higher index, $\theta$ decreases.
+w: $n_1\cos\theta_1=n_2\cos\theta_2$ || $\dfrac{\sin\theta_1}{n_1}=\dfrac{\sin\theta_2}{n_2}$ || $n_1\theta_1=n_2\theta_2$
+m: m1*
+
+Q: Light in air hits water ($n=1.33$) at $40^\circ$ to the normal. Find the angle of refraction.
+A: $28.9^\circ$
+chk: num u=deg
+calc: asin(sin(40*deg)/1.33)/deg
+x: $\sin\theta_2=\dfrac{\sin40^\circ}{1.33}=0.4833\Rightarrow\theta_2\approx28.9^\circ$.
+w: $53.0^\circ$ || $30.0^\circ$ || $40.0^\circ$
+m: p2
+
+Q: What is the critical angle for total internal reflection at a glass–air boundary, with glass index $n$?
+A: $\sin\theta_c=\dfrac1n$
+chk: expr :: sin(theta_c)-1/n = 0
+alt: $\theta_c=\arcsin(1/n)$
+x: Setting $\theta_2=90^\circ$ in Snell's law: $n\sin\theta_c=1\cdot\sin90^\circ$. Total internal reflection needs light going from higher to lower index at angle $>\theta_c$.
+w: $\sin\theta_c=n$ || $\tan\theta_c=\dfrac1n$ || $\cos\theta_c=\dfrac1n$
+m: m2*
+
+## Lenses and mirrors
+Q: State the thin lens equation.
+A: $\dfrac1f=\dfrac1u+\dfrac1v$
+chk: expr :: 1/f-1/u-1/v = 0
+alt: $\dfrac1f=\dfrac1{d_o}+\dfrac1{d_i}$
+x: Real-is-positive convention: $u$ = object distance, $v$ = image distance, $f$ > 0 for a converging lens.
+w: $f=u+v$ || $\dfrac1f=\dfrac1u-\dfrac1v$ || $f=uv$
+m: m1*
+
+Q: An object is $30\ \mathrm{cm}$ from a converging lens of focal length $10\ \mathrm{cm}$. Where is the image?
+A: $15\ \mathrm{cm}$
+chk: num u=cm
+calc: 1/(1/10-1/30)
+x: $\dfrac1v=\dfrac1f-\dfrac1u=\dfrac1{10}-\dfrac1{30}=\dfrac1{15}\Rightarrow v=15\,\mathrm{cm}$, on the opposite side of the lens (a real, inverted image).
+w: $7.5\ \mathrm{cm}$ || $40\ \mathrm{cm}$ || $20\ \mathrm{cm}$
+m: p2
+
+Q: Define the magnification of a lens in terms of $u$ and $v$.
+A: $m=\dfrac vu$ (magnitude)
+chk: expr :: v/u
+alt: $m=\dfrac{h_i}{h_o}$
+x: Magnification is image height over object height, equal to $|v/u|$ for thin lenses.
+w: $m=uv$ || $m=\dfrac uv+1$ || $m=f/u$ only for mirrors
+m: m1
+
+Q: A concave mirror has radius of curvature $R$. What is its focal length?
+A: $f=\dfrac R2$
+chk: expr :: R/2
+x: Paraxial rays parallel to the axis converge at half the radius of curvature.
+w: $f=R$ || $f=2R$ || $f=\dfrac{R}{4}$
+m: m1
+
+## Diffraction
+Q: What is diffraction?
+A: The spreading of waves as they pass through a gap or around an obstacle.
+chk: kw :: (spread|bend)
+x: It is most pronounced when the gap is comparable to the wavelength.
+w: The change in direction of a wave on entering a new medium || The reflection of a wave from a surface || The cancelling of two waves
+m: m1
+
+Q: For a single slit of width $a$, at what angles do the dark fringes occur?
+A: $a\sin\theta=n\lambda$, $n=1,2,3,\dots$
+chk: expr :: a*sin(theta)-n*lambda = 0
+x: Pairs of points across the slit cancel in the first minimum when the path difference between the edges is $\lambda$.
+w: $a\sin\theta=(n+\tfrac12)\lambda$ || $a\cos\theta=n\lambda$ || $a=n\lambda\sin\theta$
+m: m2
+
+Q: For a diffraction grating with line spacing $d$, which equation gives the angles of the bright orders?
+A: $d\sin\theta=n\lambda$
+chk: expr :: d*sin(theta)-n*lambda = 0
+x: The same condition as for a double slit, but the maxima are much sharper because many slits contribute.
+w: $d\cos\theta=n\lambda$ || $d=n\lambda\sin\theta$ || $\sin\theta=nd\lambda$
+m: m1*
+
+Q: A grating has $500$ lines per mm. Light of wavelength $600\ \mathrm{nm}$ is incident normally. At what angle is the first-order maximum?
+A: $17.5^\circ$
+chk: num u=deg
+calc: asin(600e-9*500e3)/deg
+x: $d=\dfrac{1}{500\ \mathrm{mm^{-1}}}=2.0\times10^{-6}\,\mathrm{m}$; $\sin\theta=\dfrac{600\times10^{-9}}{2.0\times10^{-6}}=0.30\Rightarrow\theta\approx17.5^\circ$.
+w: $30.0^\circ$ || $8.6^\circ$ || $53.1^\circ$
+m: p3
+
+## Electromagnetic spectrum
+Q: List the main regions of the electromagnetic spectrum in order of increasing frequency.
+A: radio, microwave, infrared, visible, ultraviolet, X-ray, gamma ray
+chk: list ord :: radio, microwave, infrared, visible, ultraviolet, X-ray, gamma
+alt: radio, microwaves, infrared, visible light, ultraviolet, x-rays, gamma rays
+x: Increasing frequency means increasing photon energy ($E=hf$) and decreasing wavelength. All travel at $c$ in vacuum.
+w: radio, infrared, microwave, visible, ultraviolet, X-ray, gamma ray || gamma ray, X-ray, ultraviolet, visible, infrared, microwave, radio || radio, microwave, visible, infrared, ultraviolet, gamma ray, X-ray
+m: m1*
+
+Q: What is the approximate wavelength range of visible light?
+A: $400\ \mathrm{nm}$ to $700\ \mathrm{nm}$
+chk: kw :: 400 ; 700
+x: Violet is near 400 nm, red near 700 nm. Our eyes respond to this narrow band because it is where the Sun emits most strongly and the atmosphere is transparent.
+w: $4\ \mathrm{nm}$ to $7\ \mathrm{nm}$ || $4\ \mathrm{\mu m}$ to $7\ \mathrm{\mu m}$ || $40\ \mathrm{nm}$ to $70\ \mathrm{nm}$
+m: m1
+
+Q: Which has the higher frequency: red light or blue light?
+A: Blue light
+chk: kw :: blue
+x: Blue light has a shorter wavelength ($\sim450\,\mathrm{nm}$) than red ($\sim650\,\mathrm{nm}$), and since $c=f\lambda$ its frequency is higher.
+w: Red light || They have the same frequency || It depends on the medium only
+m: c1
+
+Q: Calculate the frequency of green light of wavelength $540\ \mathrm{nm}$. (Use $c=3.00\times10^8\ \mathrm{m/s}$.)
+A: $5.6\times10^{14}\ \mathrm{Hz}$
+chk: num u=Hz
+calc: 3e8/540e-9
+x: $f=\dfrac c\lambda=\dfrac{3.00\times10^8}{540\times10^{-9}}=5.6\times10^{14}\,\mathrm{Hz}$.
+w: $1.8\times10^{-15}\ \mathrm{Hz}$ || $5.6\times10^{11}\ \mathrm{Hz}$ || $1.6\times10^{17}\ \mathrm{Hz}$
+m: p1

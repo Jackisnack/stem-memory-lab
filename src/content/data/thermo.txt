@@ -1,0 +1,325 @@
+// Thermodynamics.  R = 8.314 J/(mol K), kB = 1.381e-23 J/K, NA = 6.022e23 /mol.
+# thermo
+
+## Temperature and heat
+Q: Convert $25\,^\circ\mathrm{C}$ to kelvin.
+A: $298\ \mathrm{K}$
+chk: num u=K val=298.15 tol=0.2%
+x: $T(\mathrm{K})=T(^\circ\mathrm{C})+273.15$, so $25+273.15=298.15\,\mathrm{K}$.
+w: $248\ \mathrm{K}$ || $-248\ \mathrm{K}$ || $77\ \mathrm{K}$
+m: p1*
+
+Q: What is the difference between temperature and heat?
+A: Temperature measures the average kinetic energy of particles; heat is energy transferred because of a temperature difference.
+chk: kw :: (temperature) ; (average|mean|kinetic|particle|hot|cold) ; (heat) ; (transfer|flow|energy)
+x: A bucket of warm water holds more thermal energy than a hot spark, even though the spark has the higher temperature. Heat is a *process*, not a property stored in a body.
+w: They are the same quantity measured in different units || Heat is the average kinetic energy; temperature is the energy transferred || Temperature is the total energy stored; heat is its rate of change in time only
+m: c1*
+
+Q: What is absolute zero in degrees Celsius?
+A: $-273.15\,^\circ\mathrm{C}$
+chk: num u=degC val=-273.15 tol=0.1%
+alt: -273
+x: Absolute zero ($0\,\mathrm{K}$) is the lower limit of temperature: the particles have the minimum possible energy allowed by quantum mechanics.
+w: $0\,^\circ\mathrm{C}$ || $-100\,^\circ\mathrm{C}$ || $-373.15\,^\circ\mathrm{C}$
+m: m1
+
+Q: Heat flows spontaneously from object A at $80\,^\circ\mathrm{C}$ to object B at $30\,^\circ\mathrm{C}$. What happens when they reach thermal equilibrium?
+A: They reach the same temperature and there is no net heat flow.
+chk: kw :: (same|equal|common) ; (temperature)
+x: This is the zeroth law of thermodynamics: bodies in thermal equilibrium with a third body are in equilibrium with each other, which is what makes temperature well-defined.
+w: A stays at $80\,^\circ\mathrm{C}$ and B stays at $30\,^\circ\mathrm{C}$ || B ends up hotter than A || Both reach $0\,^\circ\mathrm{C}$
+m: c1
+
+## Thermal expansion
+Q: Write the formula for linear thermal expansion.
+A: $\Delta L=\alpha L_0\Delta T$
+chk: expr :: alpha*L_0*Delta_T
+x: $\alpha$ is the coefficient of linear expansion (units $\mathrm{K^{-1}}$). Area expands by about $2\alpha$ and volume by $3\alpha$ per kelvin.
+w: $\Delta L=\dfrac{\alpha\,\Delta T}{L_0}$ || $\Delta L=\alpha L_0^2\Delta T$ || $\Delta L=L_0\Delta T/\alpha$
+m: m1*
+
+Q: A steel rail $20\ \mathrm{m}$ long ($\alpha=1.2\times10^{-5}\ \mathrm{K^{-1}}$) warms by $30\ \mathrm{K}$. By how much does it expand?
+A: $7.2\ \mathrm{mm}$
+chk: num u=mm
+calc: 1.2e-5*20*30*1000
+x: $\Delta L=\alpha L_0\Delta T=(1.2\times10^{-5})(20)(30)=7.2\times10^{-3}\,\mathrm{m}=7.2\,\mathrm{mm}$.
+w: $0.72\ \mathrm{mm}$ || $72\ \mathrm{mm}$ || $7.2\ \mathrm{m}$
+m: p2
+
+Q: Why do railway tracks and bridges include expansion gaps?
+A: To allow the material to expand in hot weather without buckling.
+chk: kw :: (expan) ; (buckl|damage|stress|crack|bend|warp)
+x: If expansion is blocked, enormous compressive stresses arise ($\sigma=E\alpha\Delta T$) and the structure can buckle.
+w: To reduce the weight of the structure || To allow the metal to contract in summer only || To make the rails conduct electricity
+m: c1
+
+Q: Water is unusual: between $0\,^\circ\mathrm{C}$ and $4\,^\circ\mathrm{C}$, what happens to its volume as it warms?
+A: It decreases (water is densest at $4\,^\circ\mathrm{C}$).
+chk: kw :: (decreas|contract|shrink|smaller)
+x: Hydrogen-bond structure makes ice less dense than water, and liquid water contracts until $4\,^\circ\mathrm{C}$. This is why lakes freeze from the top down.
+w: It increases steadily || It stays constant || It first doubles
+m: c2
+
+## Specific heat capacity
+Q: Write the formula for the heat needed to change the temperature of a mass $m$ with specific heat capacity $c$.
+A: $Q=mc\,\Delta T$
+chk: expr :: m*c*Delta_T
+x: The unit of $c$ is $\mathrm{J\,kg^{-1}\,K^{-1}}$. Water has an unusually high $c\approx4180\,\mathrm{J\,kg^{-1}K^{-1}}$.
+w: $Q=\dfrac{mc}{\Delta T}$ || $Q=m\,\Delta T/c$ || $Q=mc^2\Delta T$
+m: m1*
+
+Q: How much heat is needed to warm $2.0\ \mathrm{kg}$ of water by $15\ \mathrm{K}$? ($c=4180\ \mathrm{J\,kg^{-1}K^{-1}}$)
+A: $1.25\times10^{5}\ \mathrm{J}$
+chk: num u=J tol=1%
+calc: 2.0*4180*15
+x: $Q=mc\Delta T=(2.0)(4180)(15)=1.254\times10^5\,\mathrm{J}\approx125\,\mathrm{kJ}$.
+w: $8.4\times10^{3}\ \mathrm{J}$ || $1.25\times10^{8}\ \mathrm{J}$ || $6.3\times10^{4}\ \mathrm{J}$
+m: p2
+
+Q: A $0.50\ \mathrm{kg}$ block of metal at $100\,^\circ\mathrm{C}$ is dropped into $1.0\ \mathrm{kg}$ of water at $20\,^\circ\mathrm{C}$ ($c_w=4180$). The final temperature is $24\,^\circ\mathrm{C}$. Find the specific heat capacity of the metal.
+A: $4.4\times10^{2}\ \mathrm{J\,kg^{-1}K^{-1}}$
+chk: num u=J/(kg*K) tol=1%
+calc: 1.0*4180*4/(0.50*76)
+x: Heat lost by metal = heat gained by water: $0.50\,c\,(100-24)=1.0(4180)(24-20)$, so $c=\dfrac{16720}{38}=440\,\mathrm{J\,kg^{-1}K^{-1}}$.
+w: $4.4\times10^{3}\ \mathrm{J\,kg^{-1}K^{-1}}$ || $44\ \mathrm{J\,kg^{-1}K^{-1}}$ || $220\ \mathrm{J\,kg^{-1}K^{-1}}$
+m: p3
+
+Q: Two objects of equal mass receive the same heat. Object A warms twice as much as B. How do their specific heat capacities compare?
+A: $c_A=\tfrac12c_B$
+chk: expr :: 1/2
+alt: half
+x: $Q=mc\Delta T$ with $Q$ and $m$ equal gives $c\propto1/\Delta T$. Warming twice as much means half the heat capacity per kilogram.
+w: $c_A=2c_B$ || $c_A=c_B$ || $c_A=4c_B$
+m: c2
+
+## Latent heat
+Q: What is latent heat?
+A: Heat absorbed or released during a change of phase at constant temperature.
+chk: kw :: (heat|energy) ; (phase|state|melt|boil|freez|vapor|change) ; (constant|no change|same|without|latent|temperature)
+x: The energy goes into overcoming intermolecular forces, not into raising kinetic energy, so the temperature stays fixed until the phase change is complete.
+w: The heat that raises the temperature without any phase change || The heat lost to the surroundings in an insulated system || The heat produced by friction
+m: m1*
+
+Q: Write the formula for the heat needed to melt a mass $m$ of solid with latent heat of fusion $L_f$.
+A: $Q=mL_f$
+chk: expr :: m*L_f
+x: Same idea for vaporisation: $Q=mL_v$. No $\Delta T$ appears, because temperature is constant during the change.
+w: $Q=mL_f\Delta T$ || $Q=\dfrac{m}{L_f}$ || $Q=\dfrac{L_f}{m}$
+m: m1
+
+Q: How much heat is needed to melt $0.25\ \mathrm{kg}$ of ice at $0\,^\circ\mathrm{C}$? ($L_f=3.34\times10^5\ \mathrm{J/kg}$)
+A: $8.4\times10^{4}\ \mathrm{J}$
+chk: num u=J tol=1%
+calc: 0.25*3.34e5
+x: $Q=mL_f=(0.25)(3.34\times10^5)=8.35\times10^4\,\mathrm{J}\approx84\,\mathrm{kJ}$.
+w: $1.3\times10^{6}\ \mathrm{J}$ || $8.4\times10^{2}\ \mathrm{J}$ || $3.3\times10^{5}\ \mathrm{J}$
+m: p2
+
+Q: Why does steam at $100\,^\circ\mathrm{C}$ cause a worse burn than boiling water at $100\,^\circ\mathrm{C}$?
+A: Steam releases extra latent heat of vaporisation as it condenses on the skin.
+chk: kw :: (latent|condens) ; (heat|energy|release)
+x: $L_v\approx2.26\times10^6\,\mathrm{J/kg}$ — about five times the heat released in cooling the same mass of water from $100\,^\circ\mathrm{C}$ to $20\,^\circ\mathrm{C}$.
+w: Steam is at a higher temperature than boiling water || Steam has a larger specific heat capacity than water || Steam is under much higher pressure at $100\,^\circ\mathrm{C}$
+m: c2
+
+## Ideal gases
+Q: State the ideal gas law in terms of moles $n$.
+A: $PV=nRT$
+chk: expr :: P*V-n*R*T = 0
+x: $R=8.314\,\mathrm{J\,mol^{-1}K^{-1}}$. Temperature must be in kelvin and pressure in pascals for SI results.
+w: $PV=nT/R$ || $P=nRTV$ || $PT=nRV$
+m: m1*
+
+Q: State the ideal gas law in terms of the number of molecules $N$.
+A: $PV=Nk_BT$
+chk: expr :: P*V-N*k_B*T = 0
+x: $k_B=R/N_A=1.381\times10^{-23}\,\mathrm{J/K}$ is the Boltzmann constant.
+w: $PV=Nk_B/T$ || $PV=Nk_BT^2$ || $P=Nk_BTV$
+m: m1
+
+Q: What is the volume of $1.00\ \mathrm{mol}$ of an ideal gas at $273.15\ \mathrm{K}$ and $1.013\times10^5\ \mathrm{Pa}$?
+A: $22.4\ \mathrm{L}$
+chk: num u=L tol=1%
+calc: 8.314*273.15/1.013e5*1000
+x: $V=\dfrac{nRT}{P}=\dfrac{(1)(8.314)(273.15)}{1.013\times10^5}=0.0224\,\mathrm{m^3}=22.4\,\mathrm{L}$.
+w: $2.24\ \mathrm{L}$ || $24.5\ \mathrm{L}$ || $224\ \mathrm{L}$
+m: p2*
+
+Q: List the assumptions of the kinetic theory of an ideal gas.
+A: Point-like particles, random motion, elastic collisions, no intermolecular forces except in collisions.
+chk: kw :: (elastic) ; (random) ; (no|negligible|ignore)
+x: Real gases approach ideal behaviour at low pressure and high temperature, when the molecules are far apart and fast.
+w: Particles attract each other strongly and stick together on collision || Collisions lose kinetic energy to the walls || All particles move at exactly the same speed
+m: m1
+
+## Gas laws
+Q: State Boyle's law.
+A: At constant temperature, $P V$ is constant ($P\propto1/V$).
+chk: kw :: (constant|same|fixed) ; (temperature) ; (pressure|p) ; (volume|v)
+f: $P_1V_1=P_2V_2$
+x: Compressing a gas isothermally raises its pressure in inverse proportion to its volume.
+w: At constant volume, $P/T$ is constant || At constant pressure, $V/T$ is constant || $PV^2$ is constant at fixed temperature
+m: m1*
+
+Q: A gas at $2.0\times10^5\ \mathrm{Pa}$ occupies $3.0\ \mathrm{L}$. It is compressed isothermally to $1.5\ \mathrm{L}$. What is the new pressure?
+A: $4.0\times10^{5}\ \mathrm{Pa}$
+chk: num u=Pa tol=0.5%
+calc: 2.0e5*3.0/1.5
+x: $P_2=P_1V_1/V_2=(2.0\times10^5)(3.0)/1.5=4.0\times10^5\,\mathrm{Pa}$.
+w: $1.0\times10^{5}\ \mathrm{Pa}$ || $6.0\times10^{5}\ \mathrm{Pa}$ || $2.0\times10^{5}\ \mathrm{Pa}$
+m: p1
+
+Q: State Charles's law.
+A: At constant pressure, $V/T$ is constant (with $T$ in kelvin).
+chk: kw :: (constant|fixed|same) ; (pressure) ; (volume|v) ; (temperature|t|kelvin)
+f: $\dfrac{V_1}{T_1}=\dfrac{V_2}{T_2}$
+x: Gas volume is proportional to absolute temperature. Always convert to kelvin before using it.
+w: At constant volume, $P/T$ is constant || At constant temperature, $PV$ is constant || $V\propto T$ with $T$ in Celsius
+m: m1
+
+Q: A gas is at $300\ \mathrm{K}$ and constant volume. Its pressure is $1.00\times10^5\ \mathrm{Pa}$. It is heated to $450\ \mathrm{K}$. What is its pressure now?
+A: $1.50\times10^{5}\ \mathrm{Pa}$
+chk: num u=Pa tol=0.5%
+calc: 1.0e5*450/300
+x: Gay-Lussac: $P/T$ constant, so $P_2=P_1T_2/T_1=1.00\times10^5\cdot\dfrac{450}{300}=1.50\times10^5\,\mathrm{Pa}$.
+w: $6.7\times10^{4}\ \mathrm{Pa}$ || $2.25\times10^{5}\ \mathrm{Pa}$ || $1.00\times10^{5}\ \mathrm{Pa}$
+m: p1
+
+## First law of thermodynamics
+Q: State the first law of thermodynamics.
+A: $\Delta U=Q-W$: the change in internal energy equals heat added to the system minus work done by the system.
+chk: expr :: Q-W
+alt: $\Delta U=Q-W$
+f: $\Delta U=Q-W$
+x: It is conservation of energy including heat. Sign convention: $Q>0$ heat in; $W>0$ work done *by* the gas. (Some books write $\Delta U=Q+W_{\text{on}}$.)
+w: $\Delta U=Q+W$ (with $W$ done by the system) || $\Delta U=W-Q$ || $\Delta U=QW$
+m: m1*
+
+Q: A gas absorbs $500\ \mathrm{J}$ of heat and does $200\ \mathrm{J}$ of work on its surroundings. What is $\Delta U$?
+A: $300\ \mathrm{J}$
+chk: num u=J
+calc: 500-200
+x: $\Delta U=Q-W=500-200=300\,\mathrm{J}$.
+w: $700\ \mathrm{J}$ || $-300\ \mathrm{J}$ || $100\ \mathrm{J}$
+m: p1
+
+Q: A gas is compressed adiabatically ($Q=0$) and $150\ \mathrm{J}$ of work is done *on* it. What is $\Delta U$?
+A: $+150\ \mathrm{J}$
+chk: num u=J val=150
+alt: 150
+x: $W$ (by the gas) $=-150\,\mathrm{J}$ so $\Delta U=0-(-150)=+150\,\mathrm{J}$. The gas warms up.
+w: $-150\ \mathrm{J}$ || $0\ \mathrm{J}$ || $+300\ \mathrm{J}$
+m: c2
+
+## Internal energy
+Q: What is the internal energy of a system?
+A: The total kinetic and potential energy of its particles (microscopic energy).
+chk: kw :: (kinetic) ; (potential|intermolecular|energy of the particles|interaction|molecular)
+x: It is a state function: it depends only on the current state, not on how it was reached.
+w: The kinetic energy of the whole system as it moves through space || The heat the system contains || The energy needed to start a reaction
+m: m1
+
+Q: What is the internal energy of $n$ moles of a monatomic ideal gas at temperature $T$?
+A: $U=\tfrac32nRT$
+chk: expr :: 3/2*n*R*T
+alt: $U=\tfrac32Nk_BT$
+f: $U=\tfrac32nRT$
+x: Each of the three translational degrees of freedom has $\tfrac12k_BT$ per atom. Ideal-gas internal energy depends on temperature only.
+w: $U=\tfrac12nRT$ || $U=\tfrac52nRT$ || $U=3nRT$
+m: m2*
+
+Q: Find the internal energy of $2.0\ \mathrm{mol}$ of monatomic ideal gas at $300\ \mathrm{K}$. ($R=8.314$)
+A: $7.5\times10^{3}\ \mathrm{J}$
+chk: num u=J tol=1%
+calc: 1.5*2.0*8.314*300
+x: $U=\tfrac32nRT=1.5(2.0)(8.314)(300)=7.48\times10^3\,\mathrm{J}$.
+w: $5.0\times10^{3}\ \mathrm{J}$ || $1.5\times10^{4}\ \mathrm{J}$ || $2.5\times10^{3}\ \mathrm{J}$
+m: p2
+
+## Work and heat transfer
+Q: How much work does a gas do when expanding at constant pressure $P$ from $V_1$ to $V_2$?
+A: $W=P(V_2-V_1)=P\Delta V$
+chk: expr :: P*(V_2-V_1)
+alt: $P\Delta V$
+x: On a $P$–$V$ diagram, the work done by the gas equals the area under the curve.
+w: $W=\dfrac{P}{\Delta V}$ || $W=P(V_1-V_2)$ || $W=P^2\Delta V$
+m: m1*
+
+Q: A gas expands from $2.0\ \mathrm{L}$ to $5.0\ \mathrm{L}$ at a constant $1.0\times10^5\ \mathrm{Pa}$. How much work does it do?
+A: $300\ \mathrm{J}$
+chk: num u=J
+calc: 1.0e5*(5.0-2.0)*1e-3
+x: $\Delta V=3.0\,\mathrm{L}=3.0\times10^{-3}\,\mathrm{m^3}$, so $W=P\Delta V=300\,\mathrm{J}$. Convert litres to cubic metres!
+w: $3.0\times10^{5}\ \mathrm{J}$ || $700\ \mathrm{J}$ || $0.30\ \mathrm{J}$
+m: p2
+
+Q: Name the three mechanisms of heat transfer.
+A: Conduction, convection and radiation
+chk: kw :: conduction ; convection ; radiation
+x: Conduction needs contact (particle collisions); convection needs a moving fluid; radiation needs no medium (infrared EM waves).
+w: Conduction, evaporation and refraction || Convection, diffusion and reflection || Radiation, absorption and expansion
+m: m1*
+
+Q: What is the rate of heat conduction through a slab of area $A$, thickness $d$, conductivity $k$ and temperature difference $\Delta T$?
+A: $\dfrac{Q}{t}=\dfrac{kA\,\Delta T}{d}$
+chk: expr :: k*A*Delta_T/d
+x: Thicker slabs conduct less ($1/d$); larger areas and temperature differences conduct more.
+w: $\dfrac{Q}{t}=\dfrac{kd\,\Delta T}{A}$ || $\dfrac{Q}{t}=\dfrac{kA\,d}{\Delta T}$ || $\dfrac{Q}{t}=kAd\,\Delta T$
+m: m1
+
+## Entropy
+Q: What is entropy, qualitatively?
+A: A measure of disorder (the number of microstates available to the system).
+chk: kw :: (disorder|microstate|random|dispers|spread)
+x: $S=k_B\ln\Omega$ (Boltzmann), where $\Omega$ is the number of microstates consistent with the macrostate.
+w: A measure of the total energy of a system || The temperature divided by the pressure || A measure of how much work a system can ever do
+m: m1*
+
+Q: Give the Clausius definition of an entropy change for heat $Q$ transferred reversibly at temperature $T$.
+A: $\Delta S=\dfrac QT$
+chk: expr :: Q/T
+f: $\Delta S=\dfrac{Q_{\text{rev}}}{T}$
+x: Units: $\mathrm{J\,K^{-1}}$. Heat flowing into a cold object raises entropy more than the same heat flowing out of a hot one lowers it — so net entropy increases.
+w: $\Delta S=QT$ || $\Delta S=\dfrac{T}{Q}$ || $\Delta S=Q\,T^2$
+m: m1*
+
+Q: Calculate the entropy change when $3340\ \mathrm{J}$ of heat melts ice reversibly at $273\ \mathrm{K}$.
+A: $12.2\ \mathrm{J/K}$
+chk: num u=J/K tol=1%
+calc: 3340/273
+x: $\Delta S=\dfrac QT=\dfrac{3340}{273}\approx12.2\,\mathrm{J\,K^{-1}}$. It is positive because the liquid has more microstates than the solid.
+w: $9.1\times10^{5}\ \mathrm{J/K}$ || $0.082\ \mathrm{J/K}$ || $1.22\ \mathrm{J/K}$
+m: p2
+
+## Second law of thermodynamics
+Q: State the second law of thermodynamics in terms of entropy.
+A: The total entropy of an isolated system never decreases.
+chk: kw :: (entropy) ; (never decreas|increase|non-decreas|not decreas|can't decreas|cannot decreas|greater|same|zero)
+x: $\Delta S_{\text{universe}}\ge0$. This gives time its direction: spontaneous processes increase total entropy.
+w: The total energy of an isolated system is constant || Entropy always decreases in an isolated system || Heat can flow from cold to hot without work in an isolated system
+m: m1*
+
+Q: State the Kelvin–Planck statement of the second law.
+A: No cyclic engine can convert heat entirely into work with no other effect (no 100% efficient engine).
+chk: kw :: (heat) ; (all|entire|complete|100|perfect) ; (work)
+x: Some heat must always be rejected to a cold reservoir. This is why engines need a cold sink.
+w: Every heat engine has efficiency exactly 50% || Heat always flows from cold to hot spontaneously || Work can never be converted into heat
+m: m2
+
+Q: What is the maximum (Carnot) efficiency of an engine operating between $T_h=600\ \mathrm{K}$ and $T_c=300\ \mathrm{K}$?
+A: $0.50$ (50%)
+chk: num val=0.5 tol=0.5%
+alt: 50%
+calc: 1-300/600
+x: $\eta_{\max}=1-\dfrac{T_c}{T_h}=1-\dfrac{300}{600}=0.50$. Temperatures must be in kelvin.
+w: $0.75$ || $2.0$ || $0.25$
+m: p2*
+
+Q: A fridge removes $200\ \mathrm{J}$ of heat from the cold interior and rejects $260\ \mathrm{J}$ to the room. How much work does it use?
+A: $60\ \mathrm{J}$
+chk: num u=J
+calc: 260-200
+x: Energy conservation: $Q_h=Q_c+W$, so $W=260-200=60\,\mathrm{J}$. The coefficient of performance is $Q_c/W=3.3$.
+w: $460\ \mathrm{J}$ || $200\ \mathrm{J}$ || $0\ \mathrm{J}$ since the fridge only moves heat
+m: p2
