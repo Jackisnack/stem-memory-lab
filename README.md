@@ -30,6 +30,14 @@ npm run preview      # http://127.0.0.1:4173
 - **Learned** page: a set moves there once all its lessons are done, or once you pass its exam.
 - **Reevaluate / Test out**: a 20-question exam across the set, no hints or feedback until you hand it in, pass mark 80%. Wrong answers are rated *Again* so they come back soon; "My answer was right" undoes that for a typed answer.
 
+### Section exams and marking with Claude
+
+Every named section of a mathematics subject (18 in total, e.g. *Algebra → Equations*) has its own exam: 20 questions across the section's topics, 80% pass mark. Start one from the section heading on the subject page or from the **Section exams** list on the Learned page.
+
+- Typed questions have an optional **working** box. An unfinished exam is kept in the browser, so you can leave and **resume**.
+- On hand-in choose **Mark it here** (the app's own checker) or **Mark with Claude**: the app writes a marking message with your answers, working and the reference answers; paste it into a chat on claude.ai (or the Claude app), then paste Claude's JSON reply back. Claude can give half marks and a one-line comment per mistake; multiple-choice questions are always marked by the app. No API key or extra cost, only your Claude subscription.
+- The reply must carry the exam's code and cover every question, otherwise the app says what is wrong and nothing is recorded. Half marks count 0.5 and are rescheduled like mistakes; **My answer was right** still overrules a mark.
+
 Sets live in `src/content/sets.txt`, lessons in `src/content/lessons/*.txt` (format documented at the top of `src/content/lessons-format.ts`). `npm run verify` checks that every maths topic has a set and a lesson, that all maths renders, and that each lesson's own answer passes the checker. Lessons are not editable inside the app.
 
 ## Features

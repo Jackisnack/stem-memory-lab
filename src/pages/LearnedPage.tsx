@@ -3,7 +3,7 @@ import { Btn, Chip, PageHeader, Panel, Progress, Stat } from '../components/ui'
 import { learning } from '../content/lessons'
 import { useCatalog } from '../hooks/useCatalog'
 import { useSetProgress } from '../hooks/useSetProgress'
-import { STATUS_LABEL, percent, type SetProgress, type SetStatus } from '../lib/learning'
+import { STATUS_LABEL, examStanding, percent, sectionExams, type SetProgress, type SetStatus } from '../lib/learning'
 import type { ConceptSet } from '../lib/types'
 
 export const STATUS_TONE: Record<SetStatus, 'neutral' | 'accent' | 'good' | 'warn'> = { new: 'neutral', learning: 'accent', learned: 'good', verified: 'good', review: 'warn' }
@@ -35,6 +35,12 @@ function SetCard({ set, p }: { set: ConceptSet; p: SetProgress }) {
   )
 }
 
+/** Pass/fail chip for one exam's history. */
+export function ExamChip({ standing }: { standing: ReturnType<typeof examStanding> }) {
+  if (!standing.last) return <Chip>Not taken</Chip>
+  return standing.status === 'passed' ? <Chip tone="good">Passed {percent(standing.last)}%</Chip> : <Chip tone="warn">Not passed · {percent(standing.last)}%</Chip>
+}
+
 export default function LearnedPage() {
   const cat = useCatalog()
   const progress = useSetProgress(cat)
@@ -47,6 +53,8 @@ export default function LearnedPage() {
   const lessonsDone = learning.lessons.filter((l) => cat.lessonsDone.has(l.id)).length
   const verified = learned.filter((s) => progress.get(s.id)!.status === 'verified').length
   const areas = [...new Set(rest.map((s) => s.area))]
+  const sections = sectionExams(cat.subjects, cat.topics)
+  const sectionsPassed = sections.filter((e) => examStanding(e.id, cat.exams).status === 'passed').length
 
   const grid = (list: ConceptSet[]) => <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{list.map((s) => <SetCard key={s.id} set={s} p={progress.get(s.id)!} />)}</div>
   const heading = 'mb-2 text-xs font-semibold uppercase tracking-wider text-muted'
@@ -74,6 +82,26 @@ export default function LearnedPage() {
           {grid(active)}
         </section>
       )}
+
+      <section className="mt-6" aria-label="Section exams">
+        <h2 className={heading}>Section exams ({sectionsPassed}/{sections.length} passed)</h2>
+        <p className="mb-2 text-xs text-muted">One exam for each section of a mathematics subject, with working and optional marking by Claude.</p>
+        <Panel className="divide-y divide-line overflow-hidden">
+          {sections.map((e) => {
+            const st = examStanding(e.id, cat.exams)
+            return (
+              <div key={e.id} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-2.5 text-sm">
+                <div className="min-w-0 flex-1 basis-48">
+                  <div className="font-medium">{e.name}</div>
+                  <div className="text-xs text-muted">{e.area} · {e.topicIds.length} topics</div>
+                </div>
+                <ExamChip standing={st} />
+                <Link to={`/exam/${e.id}`}><Btn size="sm" variant={st.status === 'passed' ? 'ghost' : 'soft'}>{st.status === 'none' ? 'Take exam' : 'Retake'}</Btn></Link>
+              </div>
+            )
+          })}
+        </Panel>
+      </section>
 
       {areas.map((area) => (
         <section className="mt-6" key={area}>

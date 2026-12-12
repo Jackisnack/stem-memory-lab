@@ -2,8 +2,8 @@
 import type { LabDB } from './db'
 import { recordReview } from './review'
 import { isMastered, isStudied } from './stats'
-import type { Card, CardState, ConceptSet, ExamResult, Lesson, LessonProgress } from './types'
-import { Rng, dayKey } from './util'
+import type { Card, CardState, ConceptSet, ExamResult, Lesson, LessonProgress, Subject, Topic } from './types'
+import { Rng, dayKey, slugify } from './util'
 
 export const PASS_MARK = 0.8
 export const EXAM_SIZE = 20
@@ -75,7 +75,7 @@ export async function completeLesson(db: LabDB, lesson: Lesson, tryCorrect: bool
  * Pick exam questions: spread evenly over the set's topics, harder and different question styles
  * first within a topic, so one exam covers the whole concept rather than one corner of it.
  */
-export function buildExam(set: ConceptSet, cards: Card[], size = EXAM_SIZE, rng = new Rng(Math.floor(Math.random() * 1e9))): Card[] {
+export function buildExam(set: { topicIds: string[] }, cards: Card[], size = EXAM_SIZE, rng = new Rng(Math.floor(Math.random() * 1e9))): Card[] {
   const pools = set.topicIds
     .map((t) => {
       const mine = rng.shuffle(cards.filter((c) => !c.deleted && c.topicId === t))
@@ -95,9 +95,58 @@ export function buildExam(set: ConceptSet, cards: Card[], size = EXAM_SIZE, rng 
 export interface ExamAnswer {
   card: Card
   correct: boolean
+  /** half marks: still rescheduled like a wrong answer */
+  partial?: boolean
+  note?: string
   mode: 'typed' | 'choice'
   ms: number
 }
+
+/** Everything an exam page needs to know about what it is examining: a concept set or a section of a subject. */
+export interface ExamSpec {
+  id: string
+  kind: 'set' | 'section'
+  name: string
+  /** subject name, for sections */
+  area: string
+  topicIds: string[]
+  backTo: string
+}
+
+export const sectionExamId = (subjectId: string, section: string) => `sec.${subjectId}.${slugify(section)}`
+
+/** One exam per named section of every mathematics subject. */
+export function sectionExams(subjects: Subject[], topics: Topic[]): ExamSpec[] {
+  const out = new Map<string, ExamSpec>()
+  for (const s of subjects) {
+    if (s.group !== 'Mathematics') continue
+    for (const t of topics) {
+      if (t.subjectId !== s.id || !t.section) continue
+      const id = sectionExamId(s.id, t.section)
+      const spec = out.get(id) ?? { id, kind: 'section' as const, name: t.section, area: s.name, topicIds: [], backTo: `/subject/${s.id}` }
+      spec.topicIds.push(t.id)
+      out.set(id, spec)
+    }
+  }
+  return [...out.values()]
+}
+
+export interface ExamStanding {
+  attempts: number
+  last?: ExamResult
+  best: number | null
+  status: 'none' | 'passed' | 'failed'
+}
+
+/** Pass/fail standing of one exam from its history (the latest attempt decides). */
+export function examStanding(examId: string, exams: ExamResult[]): ExamStanding {
+  const history = exams.filter((e) => e.setId === examId).sort((a, b) => a.ts - b.ts)
+  const last = history[history.length - 1]
+  return { attempts: history.length, last, best: history.length ? Math.max(...history.map(percent)) : null, status: !last ? 'none' : passed(last) ? 'passed' : 'failed' }
+}
+
+/** 14.5 → "14.5", 14 → "14" */
+export const fmtScore = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1))
 
 export interface ExamSubmission {
   result: ExamResult & { id: number }
@@ -105,30 +154,45 @@ export interface ExamSubmission {
   before: Map<string, { state: CardState | undefined; logId: number }>
 }
 
-function tally(setId: string, answers: ExamAnswer[], now: Date): ExamResult {
+const credit = (a: ExamAnswer) => (a.correct ? 1 : a.partial ? 0.5 : 0)
+
+export interface ExamMeta {
+  marker?: 'app' | 'claude'
+  summary?: string
+}
+
+function tally(setId: string, answers: ExamAnswer[], now: Date, meta: ExamMeta): ExamResult {
   const topics = new Map<string, { topicId: string; score: number; total: number }>()
   for (const a of answers) {
     const t = topics.get(a.card.topicId) ?? { topicId: a.card.topicId, score: 0, total: 0 }
     t.total++
-    if (a.correct) t.score++
+    t.score += credit(a)
     topics.set(a.card.topicId, t)
   }
-  return {
+  const notes: Record<string, string> = {}
+  for (const a of answers) if (a.note && !a.correct) notes[a.card.id] = a.note
+  const partial = answers.filter((a) => a.partial && !a.correct).map((a) => a.card.id)
+  const result: ExamResult = {
     setId,
     ts: now.getTime(),
     day: dayKey(now),
-    score: answers.filter((a) => a.correct).length,
+    score: answers.reduce((s, a) => s + credit(a), 0),
     total: answers.length,
     topics: [...topics.values()],
     missed: answers.filter((a) => !a.correct).map((a) => a.card.id),
   }
+  if (meta.marker) result.marker = meta.marker
+  if (partial.length) result.partial = partial
+  if (Object.keys(notes).length) result.notes = notes
+  if (meta.summary) result.summary = meta.summary
+  return result
 }
 
 /**
  * Store an exam. Wrong answers are rated "Again" so those cards come back soon; right answers are
  * logged for statistics without moving the schedule.
  */
-export async function submitExam(db: LabDB, setId: string, answers: ExamAnswer[], retention = 0.9, now = new Date()): Promise<ExamSubmission> {
+export async function submitExam(db: LabDB, setId: string, answers: ExamAnswer[], retention = 0.9, now = new Date(), meta: ExamMeta = {}): Promise<ExamSubmission> {
   const before: ExamSubmission['before'] = new Map()
   for (const a of answers) {
     const state = await db.states.get(a.card.id)
@@ -138,7 +202,7 @@ export async function submitExam(db: LabDB, setId: string, answers: ExamAnswer[]
       before.set(a.card.id, { state, logId: log!.id! })
     }
   }
-  const result = tally(setId, answers, now)
+  const result = tally(setId, answers, now, meta)
   const id = await db.exams.add({ ...result })
   return { result: { ...result, id }, before }
 }
@@ -149,8 +213,14 @@ export async function overrideAnswer(db: LabDB, sub: ExamSubmission, cardId: str
   if (!prev) return sub
   const missed = sub.result.missed.filter((id) => id !== cardId)
   const card = await db.cards.get(cardId)
-  const topics = sub.result.topics.map((t) => (t.topicId === card?.topicId ? { ...t, score: t.score + 1 } : t))
-  const result = { ...sub.result, score: sub.result.score + 1, topics, missed }
+  const gain = sub.result.partial?.includes(cardId) ? 0.5 : 1
+  const topics = sub.result.topics.map((t) => (t.topicId === card?.topicId ? { ...t, score: t.score + gain } : t))
+  const result: ExamResult & { id: number } = { ...sub.result, score: sub.result.score + gain, topics, missed }
+  if (result.partial) result.partial = result.partial.filter((id) => id !== cardId)
+  if (result.notes) {
+    result.notes = { ...result.notes }
+    delete result.notes[cardId]
+  }
   await db.transaction('rw', db.states, db.logs, db.exams, async () => {
     if (prev.state) await db.states.put(prev.state)
     else await db.states.delete(cardId)

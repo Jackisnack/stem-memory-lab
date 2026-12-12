@@ -7,6 +7,8 @@ import { learning } from '../content/lessons'
 import { lessonUrl } from '../hooks/useSetProgress'
 import { useToast } from '../hooks/useToast'
 import { db } from '../lib/db'
+import { examStanding, sectionExamId } from '../lib/learning'
+import { ExamChip } from './LearnedPage'
 import { resetSubjectProgress, resetTopicProgress } from '../lib/review'
 import { sessionUrl } from '../lib/session'
 import { groupStats } from '../lib/stats'
@@ -82,7 +84,17 @@ export default function SubjectPage() {
       <div className="mt-6 space-y-6">
         {sections.map((sec) => (
           <section key={sec.name || 'all'}>
-            {sec.name && <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">{sec.name}</h2>}
+            {sec.name && (
+              <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">{sec.name}</h2>
+                {subject.group === 'Mathematics' && (
+                  <>
+                    <ExamChip standing={examStanding(sectionExamId(id, sec.name), cat.exams)} />
+                    <Link to={`/exam/${sectionExamId(id, sec.name)}`} className="text-xs font-medium text-accent hover:underline">Section exam →</Link>
+                  </>
+                )}
+              </div>
+            )}
             <Panel className="divide-y divide-line overflow-hidden">
               {sec.topics.map((t) => {
                 const tc = cat.cardsByTopic.get(t.id) ?? []

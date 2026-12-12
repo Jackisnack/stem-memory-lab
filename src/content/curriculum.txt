@@ -179,18 +179,21 @@
 - Composition of functions
 
 # trig | Trigonometry | Mathematics | Angles, identities, equations and triangle rules.
+## Angles and Ratios
 - Degrees and radians
 - Unit circle
 - Sine, cosine and tangent
 - Reciprocal trigonometric functions
 - Standard angles and their exact values
 - Special triangles
+## Identities and Formulas
 - Pythagorean identity
 - Fundamental trigonometric identities
 - Angle addition and subtraction formulas
 - Double-angle formulas
 - Half-angle formulas
 - Sum-to-product and product-to-sum identities
+## Equations, Graphs and Triangles
 - Inverse trigonometric functions
 - Trigonometric equations
 - Graphs and periodicity

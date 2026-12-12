@@ -176,4 +176,11 @@ export interface ExamResult {
   total: number
   topics: Array<{ topicId: string; score: number; total: number }>
   missed: string[]
+  /** how the answers were marked; absent on older exams, which the app marked itself */
+  marker?: 'app' | 'claude'
+  /** cards that earned half marks (they are also in `missed`) */
+  partial?: string[]
+  /** Claude's one-line comment per card */
+  notes?: Record<string, string>
+  summary?: string
 }
