@@ -32,7 +32,7 @@ export default function SetPage() {
         subtitle={set.description}
         actions={
           <>
-            {next && <Link to={lessonUrl(next.id)}><Btn variant="primary">{p.lessonsDone ? 'Next lesson' : 'Start lessons'}</Btn></Link>}
+            {next && <Link to={lessonUrl(next.id, `/learned/${set.id}`)}><Btn variant="primary">{p.lessonsDone ? 'Next lesson' : 'Start lessons'}</Btn></Link>}
             <Link to={study(set.topicIds)}><Btn variant={next ? 'secondary' : 'primary'}>Practise cards</Btn></Link>
             <Link to={`/exam/${set.id}`}><Btn variant="soft">{p.learned ? 'Reevaluate' : 'Test out'}</Btn></Link>
           </>
@@ -64,11 +64,13 @@ export default function SetPage() {
               <ul className="divide-y divide-line">
                 {mine.map((l) => {
                   const done = cat.lessonsDone.has(l.id)
+                  const again = cat.lessonsRevisit.has(l.id)
                   return (
                     <li key={l.id}>
-                      <Link to={lessonUrl(l.id)} className="flex items-center gap-3 px-4 py-2.5 hover:bg-surface2">
-                        <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border ${done ? 'border-good bg-goodsoft text-good' : 'border-line'}`} aria-label={done ? 'Completed' : 'Not completed'}>{done && <Icon.Check />}</span>
+                      <Link to={lessonUrl(l.id, `/learned/${set.id}`)} className="flex items-center gap-3 px-4 py-2.5 hover:bg-surface2">
+                        <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border text-[11px] ${done ? 'border-good bg-goodsoft text-good' : again ? 'border-warn bg-warnsoft text-warn' : 'border-line'}`} aria-label={done ? 'Completed' : again ? 'Needs another go' : 'Not completed'}>{done ? <Icon.Check /> : again ? '↻' : ''}</span>
                         <Rich as="span" text={l.title} className="min-w-0 flex-1 text-sm" />
+                        {again && <span className="text-[11px] text-warn">needs another go</span>}
                         <Icon.Chevron className="text-muted" />
                       </Link>
                     </li>

@@ -44,29 +44,34 @@ function inlineMarkdown(s: string): string {
   return t
 }
 
-/** Convert text containing $inline$ and $$display$$ LaTeX plus light markdown to safe HTML. */
-export function richToHtml(src: string, output: 'htmlAndMathml' | 'html' = 'htmlAndMathml'): string {
-  const text = src.replace(/\\\$/g, '\u0000')
+/** One paragraph: text with $inline$ and $$display$$ maths. Punctuation right after inline maths stays with it. */
+function paragraph(text: string, output: 'htmlAndMathml' | 'html'): string {
   const parts: string[] = []
   const re = /\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g
   let last = 0
   let m: RegExpExecArray | null
   const pushText = (chunk: string) => {
-    if (!chunk) return
-    const paras = chunk.split(/\n{2,}/)
-    paras.forEach((p, i) => {
-      const html = inlineMarkdown(p).replace(/\n/g, '<br/>').replace(/\u0000/g, '$')
-      parts.push(paras.length > 1 ? `<p>${html}</p>` : html)
-      void i
-    })
+    if (chunk) parts.push(inlineMarkdown(chunk).replace(/\n/g, '<br/>').replace(/\u0000/g, '$'))
   }
   while ((m = re.exec(text))) {
     pushText(text.slice(last, m.index))
     if (m[1] !== undefined) parts.push(renderMath(m[1].trim(), true, output))
-    else parts.push(renderMath(m[2].trim(), false, output))
+    else {
+      const tail = /^[.,;:!?)\]]+/.exec(text.slice(re.lastIndex))?.[0] ?? ''
+      const math = renderMath(m[2].trim(), false, output)
+      // keep a following comma or full stop on the same line as the formula
+      parts.push(tail ? `<span class="mw">${math}${escapeHtml(tail)}</span>` : math)
+      re.lastIndex += tail.length
+    }
     last = re.lastIndex
   }
   pushText(text.slice(last))
   return parts.join('')
 }
 
+/** Convert text containing $inline$ and $$display$$ LaTeX plus light markdown to safe HTML. */
+export function richToHtml(src: string, output: 'htmlAndMathml' | 'html' = 'htmlAndMathml'): string {
+  const paras = src.replace(/\\\$/g, '\u0000').split(/\n{2,}/)
+  const html = paras.map((p) => paragraph(p, output))
+  return html.length > 1 ? html.map((h) => `<p>${h}</p>`).join('') : html[0] ?? ''
+}

@@ -1,0 +1,470 @@
+// Functions: full lessons (idea, rule, two worked examples, three practice questions, recap)
+
+## algebra | Function notation
+L: A function is a machine
+why: A function is a rule that turns every input into exactly one output, and $f(x)$ is how we write "the output when the input is $x$".
+idea: Think of a **function machine**. You drop a number in, the machine applies its rule, and one number comes out. The function $f(x)=2x+1$ is the machine "double it, then add 1". So $f(3)$ means "put 3 in": $2(3)+1=7$.
+  .
+  The letter inside the brackets is only a placeholder. Whatever you put in the brackets replaces **every** $x$ in the rule. Put in a bigger expression, such as $a+1$, and each $x$ becomes $(a+1)$. Brackets keep the arithmetic safe.
+  .
+  The one rule a function must obey is that each input gives **exactly one** output. A machine that sometimes returned two different answers for the same input would not be a function.
+fig: machine f1=2x+1 in=3 :: The machine $f(x)=2x+1$ turns the input $3$ into the output $7$, so $f(3)=7$.
+fig: table fn=2x+1 xs=-1,0,1,2,3 name=f(x) hl=3 :: The same machine as a table of values.
+fig: mapping dom=1,2,3 map=1>4,1>5,2>6,3>6 :: Not a function: the input $1$ is sent to two different outputs. (Two inputs sharing an output, like $2$ and $3$ here, is allowed.)
+rule: $f(\square)$: wherever $x$ appears in the rule, put whatever is inside the brackets.
+eg: If $f(x)=x^2-3x$, find $f(4)$ and $f(-2)$.
+step: Put in 4 :: $f(4)=4^2-3(4)=16-12=4$.
+step: Put in $-2$, using brackets :: $f(-2)=(-2)^2-3(-2)$.
+step: Take care with the signs :: $(-2)^2=4$ and $-3(-2)=+6$, so $f(-2)=4+6=10$.
+eg: If $f(x)=x^2-3x$, find $f(x+1)$ and simplify.
+step: Replace every $x$ by $(x+1)$ :: $f(x+1)=(x+1)^2-3(x+1)$.
+step: Expand both parts :: $(x+1)^2=x^2+2x+1$ and $-3(x+1)=-3x-3$.
+step: Collect like terms :: $x^2+2x+1-3x-3=x^2-x-2$.
+step: Check with a number :: At $x=2$: $f(3)=9-9=0$, and $2^2-2-2=0$ ✓.
+warn: $f(x+1)$ is **not** $f(x)+1$. The $+1$ goes inside the machine, before the rule is applied.
+warn: $f(2x)$ is not $2f(x)$ in general. For $f(x)=x^2$, $f(2x)=4x^2$ but $2f(x)=2x^2$.
+try: If $f(x)=2x^2-1$, find $f(-3)$.
+ans: $17$
+chk: num val=17
+sol: $2(-3)^2-1=2(9)-1=17$.
+try: If $g(x)=\dfrac{12}{x+2}$, find $g(4)$.
+ans: $2$
+chk: num val=2
+sol: $g(4)=\dfrac{12}{4+2}=\dfrac{12}{6}=2$.
+try: If $f(x)=3x-5$, find and simplify $f(a+2)$.
+ans: $3a+1$
+chk: expr :: 3a+1
+sol: $3(a+2)-5=3a+6-5=3a+1$.
+sum: A function gives exactly one output for each input.
+sum: $f(x)$ is the output; put the input in brackets wherever $x$ appears.
+sum: Use brackets when substituting negatives or expressions, then expand and simplify.
+eq: (x+1)^2-3*(x+1) == x^2-x-2
+
+## algebra | Domain and range
+L: What can go in, what can come out
+why: The domain is every input a function accepts; the range is every output it actually produces.
+idea: Not every number can go into every function. Three things break a formula for real numbers:
+  • dividing by zero, as in $\dfrac{1}{x-2}$ at $x=2$;
+  • the square root (or any even root) of a negative number, as in $\sqrt{x-2}$ when $x<2$;
+  • the logarithm of zero or of a negative number.
+  .
+  The **domain** is everything left once you remove those problems. The **range** is the set of outputs the function really reaches, which you find by thinking about how small or how large the output can get.
+  .
+  On a graph, the domain is how far the curve stretches left to right, and the range is how far it stretches up and down.
+fig: graph fn=sqrt(x-2)+1 xr=-1..10 yr=-1..6 pts=(2,1) :: $f(x)=\sqrt{x-2}+1$ starts at $x=2$ (domain $x\ge2$) and never goes below $y=1$ (range $y\ge1$).
+fig: graph fn=1/(x-2) xr=-2..6 yr=-6..6 vline=2 :: $\dfrac{1}{x-2}$ has a gap at $x=2$. The dashed line is the value the domain must skip.
+rule: Denominator $\ne0$. Inside an even root $\ge0$. Inside a logarithm $>0$. The range is read from the smallest and largest outputs.
+eg: Find the domain and range of $f(x)=\sqrt{x-2}+1$.
+step: Find the restriction :: A square root needs a non-negative number inside, so $x-2\ge0$.
+step: State the domain :: $x\ge2$.
+step: Find the smallest output :: The root is never negative: $\sqrt{x-2}\ge0$. Adding 1, $f(x)\ge1$.
+step: State the range :: $y\ge1$, and every value above 1 is reached as $x$ grows.
+eg: Find the domain of $g(x)=\dfrac{\sqrt{x+3}}{x-1}$.
+step: Check the square root :: We need $x+3\ge0$, so $x\ge-3$.
+step: Check the denominator :: We need $x-1\ne0$, so $x\ne1$.
+step: Combine both restrictions :: $x\ge-3$ **and** $x\ne1$.
+fig: numline r=-5..5 set=[-3,1);(1,inf) :: In interval notation: $[-3,1)\cup(1,\infty)$. The open circles at 1 show the missing point.
+warn: The domain is about the inputs $x$; the range is about the outputs $y$. Do not mix them up.
+warn: Keep **all** restrictions. A fraction with a square root on top has two to check.
+try: Which value of $x$ is excluded from the domain of $\dfrac{1}{2x-8}$?
+ans: $4$
+chk: num val=4
+sol: $2x-8=0$ when $x=4$, and we cannot divide by zero.
+try: What is the smallest value of $x$ allowed in $\sqrt{3x+6}$?
+ans: $-2$
+chk: num val=-2
+sol: We need $3x+6\ge0$, so $x\ge-2$.
+try: What is the smallest output of $f(x)=x^2+5$?
+ans: $5$
+chk: num val=5
+sol: $x^2\ge0$ for every $x$, so $f(x)\ge5$, with equality at $x=0$.
+sum: Domain = allowed inputs; range = outputs that actually occur.
+sum: Look for division by zero, even roots of negatives and logarithms of non-positives.
+sum: To find the range, ask how small and how large the output can become.
+
+## algebra | Linear functions
+L: Gradient and intercept
+why: A straight line is described by just two numbers: how steep it is, and where it crosses the y-axis.
+idea: A **linear function** changes at a steady rate: every time $x$ goes up by 1, $y$ goes up (or down) by the same amount. That steady amount is the **gradient** $m$, also called the slope. Picture a taxi fare: a fixed charge to get in, plus the same price for every extra kilometre.
+  .
+  The other number is the **y-intercept** $c$: the value of $y$ when $x=0$, which is where the line crosses the vertical axis. In the taxi picture it is the fixed starting charge.
+  .
+  Drag the sliders. Changing $m$ tilts the line (bigger $m$ is steeper, negative $m$ slopes downhill). Changing $c$ lifts the whole line up or down without changing how steep it is.
+fig: line m=2 c=1 live=1 xr=-5..5 yr=-6..8 :: The red triangle shows the gradient as **rise ÷ run**. The green dot is the y-intercept.
+rule: $y=mx+c$, where the gradient is $m=\dfrac{\text{rise}}{\text{run}}=\dfrac{y_2-y_1}{x_2-x_1}$ and $c$ is the value of $y$ at $x=0$.
+eg: Find the equation of the line through $(1,2)$ and $(4,11)$.
+fig: line through=(1,2),(4,11) xr=-1..6 yr=-2..14 :: The two points and the rise and run between them.
+step: Find the gradient :: Rise over run: $m=\dfrac{11-2}{4-1}=\dfrac{9}{3}=3$.
+step: Use one point to find $c$ :: Put $(1,2)$ into $y=3x+c$: $2=3(1)+c$, so $c=-1$.
+step: Write the line :: $y=3x-1$.
+step: Check with the other point :: At $x=4$: $3(4)-1=11$ ✓.
+eg: Find the gradient and y-intercept of $2y-6x=8$, then say where it crosses the x-axis.
+step: Get $y$ on its own :: Add $6x$ to both sides: $2y=6x+8$. Divide everything by 2: $y=3x+4$.
+step: Read off the numbers :: Compare with $y=mx+c$: gradient $m=3$ and y-intercept $c=4$.
+step: Find the x-intercept :: The line crosses the x-axis where $y=0$: $0=3x+4$, so $x=-\dfrac43$.
+fig: line m=3 c=4 xr=-4..3 yr=-8..12 :: The line $y=3x+4$. The x-intercept is at $-\frac43\approx-1.33$.
+warn: Subtract the coordinates in the same order on top and bottom: $\dfrac{y_2-y_1}{x_2-x_1}$, never $\dfrac{y_2-y_1}{x_1-x_2}$.
+warn: You must divide **every** term by the coefficient of $y$. From $2y=6x+8$ the gradient is $3$, not $6$.
+try: Find the line with gradient $-2$ through $(3,1)$.
+ans: $y=-2x+7$
+chk: expr :: y=-2x+7
+sol: Start with $y=-2x+c$. Substituting $(3,1)$: $1=-6+c$, so $c=7$.
+try: What is the gradient of the line through $(2,5)$ and $(6,13)$?
+ans: $2$
+chk: num val=2
+sol: $m=\dfrac{13-5}{6-2}=\dfrac84=2$.
+try: Write $3y+6x=12$ in the form $y=mx+c$.
+ans: $y=-2x+4$
+chk: expr :: y=-2x+4
+sol: $3y=-6x+12$, then divide by 3: $y=-2x+4$.
+sum: A linear function has a constant rate of change, the gradient $m=\dfrac{\text{rise}}{\text{run}}$.
+sum: In $y=mx+c$, $c$ is where the line crosses the y-axis.
+sum: With two points: find $m$, then substitute one point to find $c$.
+sum: Rearrange to $y=\dots$ first to read off the gradient and intercept.
+eq: 2*(3x+4) == 6x+8
+
+L: Parallel and perpendicular lines
+why: The gradients of two lines tell you at once whether they run side by side or cross at a right angle.
+idea: Two lines are **parallel** when they tilt by exactly the same amount, so they have the same gradient and never meet. $y=2x+1$ and $y=2x-3$ are parallel: one is just the other slid down 4 units.
+  .
+  Two lines are **perpendicular** when they cross at a right angle. Then their gradients are *negative reciprocals*: flip the fraction and change the sign. A line with gradient $2$ meets a line with gradient $-\dfrac12$ at $90^\circ$.
+  .
+  A quick test: multiply the two gradients. Parallel lines give equal gradients; perpendicular lines give a product of $-1$, since $2\times\left(-\dfrac12\right)=-1$.
+fig: graph fn=2x+1 fn2=2x-3 xr=-5..5 equal=1 lab="y = 2x + 1" lab2="y = 2x − 3" :: Parallel: same gradient, never meet.
+fig: graph fn=2x fn2=-x/2 xr=-5..5 equal=1 lab="gradient 2" lab2="gradient −½" :: Perpendicular: the gradients multiply to $-1$, and the lines meet at a right angle (both axes use the same scale here).
+rule: Parallel: $m_1=m_2$. Perpendicular: $m_1m_2=-1$, so $m_2=-\dfrac{1}{m_1}$.
+eg: Find the line through $(2,3)$ parallel to $y=4x-1$.
+step: Copy the gradient :: Parallel lines share a gradient, so $m=4$.
+step: Find $c$ from the point :: $3=4(2)+c$, so $c=-5$.
+step: Write the line :: $y=4x-5$.
+eg: Find the line through $(4,1)$ perpendicular to $y=2x+3$.
+step: Find the perpendicular gradient :: Flip and change sign: $m=-\dfrac12$.
+step: Find $c$ from the point :: $1=-\dfrac12(4)+c$, so $1=-2+c$ and $c=3$.
+step: Write the line :: $y=-\dfrac12x+3$.
+fig: graph fn=2x+3 fn2=-x/2+3 xr=-6..6 equal=1 pts=(4,1) :: The two lines meet at $(0,3)$ at a right angle, and the new line passes through $(4,1)$.
+warn: The perpendicular gradient needs **both** changes: flip *and* change sign. The perpendicular to gradient $2$ is $-\dfrac12$, not $\dfrac12$ and not $-2$.
+warn: Rearrange to $y=mx+c$ before you read a gradient. In $3y=6x+5$ the gradient is $2$, not $6$.
+try: What is the gradient of any line parallel to $3y=6x+5$?
+ans: $2$
+chk: num val=2
+sol: Divide by 3: $y=2x+\dfrac53$, so the gradient is $2$.
+try: What is the gradient of any line perpendicular to $y=-\dfrac34x+1$?
+ans: $\dfrac43$
+chk: expr :: 4/3
+sol: Flip $-\dfrac34$ to $-\dfrac43$ and change the sign: $\dfrac43$.
+try: Find the line through $(0,5)$ perpendicular to $y=\dfrac{x}{5}+2$.
+ans: $y=-5x+5$
+chk: expr :: y=-5x+5
+sol: The gradient is $\dfrac15$, so the perpendicular gradient is $-5$. It passes through $(0,5)$, so $c=5$.
+sum: Parallel lines have equal gradients.
+sum: Perpendicular gradients are negative reciprocals: $m_1m_2=-1$.
+sum: Rearrange to $y=mx+c$ before reading a gradient, then use a point to find $c$.
+eq: (-1/2)*2 == -1
+
+## algebra | Quadratic functions
+L: What a parabola looks like
+why: Every quadratic function draws a U-shaped curve, and its three numbers control its direction, width and position.
+idea: A **quadratic function** has the form $f(x)=ax^2+bx+c$ with $a\ne0$. Its graph is a **parabola**: a smooth U (or upside-down U) with one turning point, the **vertex**, and a mirror line straight through it, the **axis of symmetry**.
+  .
+  Each number has a job:
+  • $a$ sets the direction and width. $a>0$ opens upwards (a valley), $a<0$ opens downwards (a hill), and a bigger $|a|$ makes the curve narrower.
+  • $c$ is where the curve crosses the y-axis, because $f(0)=c$.
+  • $b$ shifts the vertex sideways: the axis of symmetry is the line $x=-\dfrac{b}{2a}$.
+  .
+  The **roots** are where the curve meets the x-axis, the solutions of $ax^2+bx+c=0$. There can be two, one or none, and the **discriminant** $b^2-4ac$ tells you which. Drag the sliders and watch all of this happen.
+fig: quad a=1 b=-2 c=-3 live=1 xr=-5..6 yr=-8..10 :: Orange dots are the roots, the red dot is the vertex and the green dot is the y-intercept.
+rule: Axis of symmetry $x=-\dfrac{b}{2a}$. Roots: two if $b^2-4ac>0$, one if $=0$, none if $<0$.
+eg: Find the vertex, y-intercept and roots of $f(x)=x^2-2x-3$.
+step: Find the axis of symmetry :: $x=-\dfrac{b}{2a}=-\dfrac{-2}{2(1)}=1$.
+step: Find the vertex height :: $f(1)=1-2-3=-4$, so the vertex is $(1,-4)$.
+step: Read the y-intercept :: $f(0)=c=-3$, so the curve crosses the y-axis at $(0,-3)$.
+step: Find the roots :: $x^2-2x-3=(x-3)(x+1)=0$, so $x=3$ or $x=-1$.
+fig: quad a=1 b=-2 c=-3 xr=-3..5 yr=-6..6 readout=0 :: All four results on one picture.
+eg: Without drawing it, say whether $g(x)=-2x^2+4x-5$ opens up or down and how many roots it has.
+step: Direction :: $a=-2<0$, so the parabola opens **downwards**: a hill.
+step: Discriminant :: $b^2-4ac=16-4(-2)(-5)=16-40=-24$.
+step: Number of roots :: The discriminant is negative, so there are **no real roots**.
+step: Does that make sense? :: The vertex is at $x=1$, where $g(1)=-2+4-5=-3$. A hill whose top is below the x-axis never reaches it.
+fig: quad a=-2 b=4 c=-5 xr=-3..5 yr=-10..2 readout=0 :: The whole curve stays below the x-axis.
+warn: The axis of symmetry is $x=-\dfrac{b}{2a}$. Do not forget the minus sign, and do not drop the $2$.
+warn: The vertex is $\left(-\dfrac{b}{2a},\ f\!\left(-\dfrac{b}{2a}\right)\right)$: find $x$ first, then **substitute** it to find the height.
+try: Find the vertex of $f(x)=x^2-6x+5$.
+ans: $(3,\ -4)$
+chk: tuple :: 3, -4
+sol: $x=-\dfrac{-6}{2}=3$ and $f(3)=9-18+5=-4$.
+try: Find the roots of $x^2-2x-8$.
+ans: $-2,\ 4$
+chk: list :: -2, 4
+sol: $x^2-2x-8=(x-4)(x+2)$, so $x=4$ or $x=-2$.
+try: How many real roots does $x^2+4x+7$ have?
+ans: $0$
+chk: num val=0
+sol: $b^2-4ac=16-28=-12<0$, so there are none.
+sum: $f(x)=ax^2+bx+c$ draws a parabola; $a>0$ opens up and $a<0$ opens down.
+sum: The y-intercept is $c$. The axis of symmetry is $x=-\dfrac{b}{2a}$, and the vertex lies on it.
+sum: The sign of $b^2-4ac$ tells you whether there are two, one or no real roots.
+eq: (x-3)*(x+1) == x^2-2x-3
+
+L: Find the vertex by completing the square
+why: Completing the square rewrites a quadratic as a perfect square plus a constant, and that form shows the vertex at a glance.
+idea: The simplest parabola is $y=x^2$ with its vertex at the origin. Slide it $h$ units to the right and $k$ units up and you get **vertex form**: $y=(x-h)^2+k$, with the vertex at $(h,k)$. Everything about the shape is then visible.
+fig: graph fn=x^2 fn2=(x-2)^2+1 xr=-4..6 yr=-2..12 pts=(0,0),(2,1) lab="y = x²" lab2="y = (x − 2)² + 1" :: Vertex form: $(x-2)^2+1$ is $x^2$ moved 2 right and 1 up.
+idea: Most quadratics arrive as $x^2+bx+c$ instead. **Completing the square** converts them. Look at the square with side $x+3$: its area is $x^2+6x+9$. So $x^2+6x$ is a square with a corner of area 9 missing. Adding that missing 9 "completes the square".
+fig: area a=x+3 b=x+3 :: $(x+3)^2=x^2+6x+9$: the missing corner is $3\times3=9$, which is $\left(\frac{6}{2}\right)^2$.
+idea: The recipe: take half the coefficient of $x$, square it, then add and subtract it so the value does not change.
+rule: $x^2+bx+c=\left(x+\dfrac b2\right)^2+c-\dfrac{b^2}{4}$, so the vertex is $\left(-\dfrac b2,\ c-\dfrac{b^2}{4}\right)$.
+eg: Write $x^2+6x+5$ in vertex form and state the vertex.
+step: Halve the coefficient of $x$ :: Half of $6$ is $3$.
+step: Make the square :: $(x+3)^2=x^2+6x+9$. That has an extra $+9$ compared with $x^2+6x$, so take 9 away again.
+step: Write it out :: $x^2+6x+5=(x+3)^2-9+5=(x+3)^2-4$.
+step: Read the vertex :: Vertex form is $(x-h)^2+k$, so $h=-3$ and $k=-4$. The vertex is $(-3,-4)$.
+fig: quad a=1 b=6 c=5 xr=-7..2 yr=-6..8 readout=0 :: The vertex is the lowest point, $(-3,-4)$.
+eg: Find the vertex of $y=2x^2-8x+3$.
+step: Factor out the 2 from the $x$ terms :: $y=2(x^2-4x)+3$.
+step: Complete the square inside the bracket :: Half of $-4$ is $-2$, and $(x-2)^2=x^2-4x+4$. So $x^2-4x=(x-2)^2-4$.
+step: Put it back and multiply the $-4$ by 2 :: $y=2\big[(x-2)^2-4\big]+3=2(x-2)^2-8+3=2(x-2)^2-5$.
+step: Read the vertex :: $(2,-5)$. Since $a=2>0$ it is a minimum.
+warn: Be careful with the sign: $(x+3)^2$ has its vertex at $x=-3$. The sign inside the bracket is the opposite of the horizontal position.
+warn: When $a\ne1$, factor $a$ out of the $x$ terms first. The number you subtract inside the bracket must be multiplied by $a$ when it comes out.
+try: Find the vertex of $y=x^2-8x+3$.
+ans: $(4,\ -13)$
+chk: tuple :: 4, -13
+sol: $x^2-8x+3=(x-4)^2-16+3=(x-4)^2-13$, so the vertex is $(4,-13)$.
+try: Find the vertex of $y=x^2+4x-1$.
+ans: $(-2,\ -5)$
+chk: tuple :: -2, -5
+sol: $x^2+4x-1=(x+2)^2-4-1=(x+2)^2-5$.
+try: What is the minimum value of $3x^2-12x+7$?
+ans: $-5$
+chk: num val=-5
+sol: $3(x^2-4x)+7=3\big[(x-2)^2-4\big]+7=3(x-2)^2-5$. The square is never negative, so the minimum is $-5$.
+sum: Vertex form $y=(x-h)^2+k$ has its vertex at $(h,k)$.
+sum: To complete the square, halve the $x$ coefficient, square it, and add and subtract it.
+sum: If $a\ne1$, factor it out of the $x$ terms first.
+eq: (x+3)^2-4 == x^2+6x+5
+eq: 2*(x-2)^2-5 == 2x^2-8x+3
+
+## algebra | Polynomial functions
+L: Zeros and factors
+why: Each factor $(x-a)$ of a polynomial gives a place where its graph meets the x-axis, so factorising reveals the shape.
+idea: A **polynomial** adds up powers of $x$, such as $x^3-4x$ or $2x^4-x+7$. Its **degree** is the highest power. A polynomial of degree $n$ has at most $n$ real zeros (places where it equals 0).
+  .
+  The key fact is the **factor theorem**: $P(a)=0$ exactly when $(x-a)$ is a factor of $P(x)$. So if you can factorise, you can read off the zeros; and if you know the zeros, you can build the polynomial.
+  .
+  The graph also tells you how a zero behaves. At a simple zero the curve **crosses** the axis. At a repeated factor such as $(x-2)^2$ it only **touches** the axis and bounces back.
+fig: graph fn=(x+2)*(x-1)*(x-3) xr=-4..5 yr=-14..14 mark=roots :: Three simple zeros: the curve crosses the axis at each one.
+fig: graph fn=x^2*(x-2) xr=-2..4 yr=-6..8 pts=(0,0),(2,0) :: $x^2(x-2)$: at $x=0$ the factor $x^2$ is repeated, so the curve touches the axis and turns back. At $x=2$ it crosses.
+rule: $P(a)=0\iff(x-a)$ divides $P(x)$. A factor $(x-a)^2$ means the graph touches the axis at $a$.
+eg: Find the zeros of $P(x)=x^3-4x$.
+step: Take out the common factor :: $x^3-4x=x(x^2-4)$.
+step: Factor further :: $x^2-4$ is a difference of squares, so $P(x)=x(x-2)(x+2)$.
+step: Set each factor to zero :: $x=0$, $x=2$ or $x=-2$.
+step: Check the count :: A cubic has at most three real zeros, so we have found them all.
+fig: graph fn=x^3-4x xr=-3..3 yr=-6..6 mark=roots :: The graph meets the x-axis at $-2$, $0$ and $2$.
+eg: Build a cubic with zeros $-2$, $1$ and $3$, and check it.
+step: Turn each zero into a factor :: Zero $a$ gives the factor $(x-a)$: $(x+2)$, $(x-1)$ and $(x-3)$.
+step: Multiply them :: $(x+2)(x-1)=x^2+x-2$. Then $(x^2+x-2)(x-3)=x^3-3x^2+x^2-3x-2x+6=x^3-2x^2-5x+6$.
+step: Check a zero :: $P(1)=1-2-5+6=0$ ✓.
+step: Mention the freedom :: Any non-zero multiple, such as $2P(x)$, has the same zeros.
+warn: The zero of $(x+2)$ is $-2$, not $2$. The sign flips.
+warn: A repeated factor still counts as a zero. In $x^2(x-5)$ the zeros are $0$ and $5$, but the graph only *touches* the axis at 0.
+try: Find the zeros of $x^2(x-5)$.
+ans: $0,\ 5$
+chk: list :: 0, 5
+sol: $x^2=0$ gives $0$ (a repeated zero), and $x-5=0$ gives $5$.
+try: Find the zeros of $x^3-9x$.
+ans: $-3,\ 0,\ 3$
+chk: list :: -3, 0, 3
+sol: $x^3-9x=x(x^2-9)=x(x-3)(x+3)$.
+try: How many times does the graph of $y=(x-1)^2(x+4)$ **cross** the x-axis?
+ans: $1$
+chk: num val=1
+sol: It crosses at $x=-4$. At $x=1$ the factor is squared, so the graph only touches the axis there.
+sum: $(x-a)$ is a factor exactly when $a$ is a zero.
+sum: A polynomial of degree $n$ has at most $n$ real zeros.
+sum: A simple zero is crossed; a repeated factor is only touched.
+eq: x*(x-2)*(x+2) == x^3-4x
+eq: (x+2)*(x-1)*(x-3) == x^3-2x^2-5x+6
+
+## algebra | Inverse functions
+L: Swap input and output, then solve
+why: The inverse function undoes the original: if $f(2)=7$ then $f^{-1}(7)=2$.
+idea: A function takes you from an input to an output. Its **inverse** $f^{-1}$ takes you back. If $f$ is "double and add 1", then $f^{-1}$ must be "subtract 1 and halve": the same steps, in reverse order, each one undone.
+fig: machine f1=2x+1 inv=(x-1)/2 in=3 :: Going forwards $3\to7$; going backwards through $f^{-1}$ returns $7\to3$.
+idea: On a graph, swapping the roles of $x$ and $y$ **reflects** the picture in the line $y=x$. That is why the graph of an inverse is the mirror image of the original.
+fig: graph fn=2x+1 fn2=(x-1)/2 fn3=x xr=-4..6 equal=1 lab="f(x) = 2x + 1" lab2="f⁻¹(x) = (x − 1)/2" lab3="y = x" :: Reflect $f$ in the line $y=x$ and you get $f^{-1}$.
+rule: Write $y=f(x)$, solve for $x$, then rename $y$ as $x$. Always $f\big(f^{-1}(x)\big)=x$.
+eg: Find the inverse of $f(x)=\dfrac{x-1}{3}+2$.
+step: Write $y=f(x)$ :: $y=\dfrac{x-1}{3}+2$.
+step: Undo the $+2$ :: $y-2=\dfrac{x-1}{3}$.
+step: Undo the division and the $-1$ :: $3(y-2)=x-1$, so $x=3y-5$.
+step: Rename :: $f^{-1}(x)=3x-5$.
+step: Check :: $f(3x-5)=\dfrac{3x-6}{3}+2=x-2+2=x$ ✓.
+eg: Find the inverse of $f(x)=\sqrt{x+1}$ for $x\ge-1$.
+step: Write $y=f(x)$ :: $y=\sqrt{x+1}$. Notice $y\ge0$.
+step: Undo the root by squaring :: $y^2=x+1$, so $x=y^2-1$.
+step: Rename and note the domain :: $f^{-1}(x)=x^2-1$, but only for $x\ge0$, because those are the outputs of $f$.
+fig: graph fn=sqrt(x+1) fn2=x^2-1 fn3=x xr=-2..4 yc=1 equal=1 domain2=0..2.2 lab="f(x) = √(x + 1)" lab2="f⁻¹(x) = x² − 1  (x ≥ 0)" lab3="y = x" :: Only the right-hand half of $x^2-1$ is the inverse; the left half is not part of it.
+warn: $f^{-1}(x)$ does **not** mean $\dfrac{1}{f(x)}$. The $-1$ is a label for "the inverse", not a power.
+warn: A function only has an inverse if each output comes from just one input. $x^2$ fails this ($2$ and $-2$ both give $4$) unless its domain is restricted.
+try: Find the inverse of $f(x)=2x+8$.
+ans: $\dfrac{x-8}{2}$
+chk: expr :: (x-8)/2
+sol: $y=2x+8$ gives $x=\dfrac{y-8}{2}$.
+try: Find the inverse of $f(x)=5-2x$.
+ans: $\dfrac{5-x}{2}$
+chk: expr :: (5-x)/2
+sol: $y=5-2x$, so $2x=5-y$ and $x=\dfrac{5-y}{2}$.
+try: If $f(x)=3x-4$, find $f^{-1}(8)$.
+ans: $4$
+chk: num val=4
+sol: Find the input that gives 8: $3x-4=8$, so $x=4$.
+sum: The inverse undoes the function: reverse the steps, undoing each one.
+sum: To find it: write $y=f(x)$, solve for $x$, then rename.
+sum: The graph of $f^{-1}$ is the reflection of $f$ in $y=x$.
+eq: (3*x-4+4)/3 == x
+
+## algebra | Composition of functions
+L: Work from the inside out
+why: $f(g(x))$ means "apply $g$ first, then feed its result into $f$", like two machines joined end to end.
+idea: Composing functions is chaining machines. The output of the first machine becomes the input of the second. In $f(g(x))$ the machine **nearest the $x$** acts first.
+fig: machine f1=x^2 f2=2x+1 n1=g n2=f in=3 :: $f(g(3))$: $g$ squares $3$ to give $9$, then $f$ doubles and adds 1 to give $19$.
+idea: To find the formula, replace every $x$ in the outer function with the whole inner function, using brackets. The order matters: $f(g(x))$ and $g(f(x))$ are usually different.
+rule: $(f\circ g)(x)=f\big(g(x)\big)$: inner function first, then the outer one.
+eg: If $f(x)=2x+1$ and $g(x)=x^2$, find $f(g(x))$ and $g(f(x))$.
+step: Inner function first :: For $f(g(x))$ the input of $f$ is $g(x)=x^2$.
+step: Substitute :: $f(g(x))=2(x^2)+1=2x^2+1$.
+step: Swap the order :: $g(f(x))=(2x+1)^2=4x^2+4x+1$.
+step: Compare at $x=3$ :: $f(g(3))=2(9)+1=19$ but $g(f(3))=7^2=49$. The order matters.
+eg: If $f(x)=\sqrt{x}$ and $g(x)=x-4$, find $f(g(x))$ and its domain.
+step: Substitute :: $f(g(x))=\sqrt{x-4}$.
+step: Check what the root allows :: We need $x-4\ge0$, so the domain is $x\ge4$.
+step: Compare with the other order :: $g(f(x))=\sqrt{x}-4$, whose domain is $x\ge0$. Composition can change the domain.
+warn: $f(g(x))$ is **not** the product $f(x)\,g(x)$, and it is not the same as $g(f(x))$.
+warn: Use brackets when substituting: $f(x)=x^2$ with $g(x)=x+3$ gives $(x+3)^2$, not $x+3^2$.
+try: With $f(x)=x-4$ and $g(x)=3x$, find $g(f(x))$.
+ans: $3x-12$
+chk: expr :: 3x-12
+sol: $g(x-4)=3(x-4)=3x-12$.
+try: With $f(x)=x^2$ and $g(x)=x+3$, find $f(g(2))$.
+ans: $25$
+chk: num val=25
+sol: $g(2)=5$, then $f(5)=25$.
+try: With $f(x)=\dfrac1x$ and $g(x)=x+2$, find $f(g(x))$.
+ans: $\dfrac{1}{x+2}$
+chk: expr :: 1/(x+2)
+sol: Replace $x$ in $\dfrac1x$ by $x+2$.
+sum: $f(g(x))$: apply $g$ first, then $f$.
+sum: Substitute the whole inner function in brackets; the order matters.
+sum: Composing can restrict the domain.
+eq: (2*x+1)^2 == 4x^2+4x+1
+
+## algebra | Exponential functions
+L: Repeated multiplication over time
+why: Exponential change multiplies by the same factor each step, unlike linear change, which adds the same amount.
+idea: Start with $1$ and double it again and again: $1,2,4,8,16,32\dots$ That is **exponential growth**. A linear sequence such as $1,4,7,10,\dots$ adds $3$ each time. Early on the linear one can be ahead, but the exponential one always wins in the end.
+fig: graph fn=2^x fn2=3x+1 xr=-1..5 yr=-2..36 lab="y = 2ˣ (exponential)" lab2="y = 3x + 1 (linear)" :: The exponential curve starts slower, then overtakes the straight line and keeps accelerating.
+idea: The general form is $y=A_0\,b^{x}$. Here $A_0$ is the starting amount and $b$ is the factor you multiply by each step. If $b>1$ you get growth; if $0<b<1$ you get **decay**. Every $y=b^x$ passes through $(0,1)$ and never touches the x-axis. Drag the slider to see growth turn into decay.
+fig: graph fn=a^x slide=a:0.5..3:2 xr=-3..4 yr=-1..9 pts=(0,1) :: When $a>1$ the curve climbs; when $a<1$ it falls. At $a=1$ it is flat.
+rule: $A=A_0\,b^{t}$. Growth by a rate $r$: $b=1+r$. Decay by a rate $r$: $b=1-r$.
+eg: A culture of $200$ cells doubles every $3$ hours. How many cells are there after $12$ hours?
+step: Count the doublings :: $12\div3=4$ doublings.
+step: Apply the factor each time :: $200\times2^4$.
+step: Evaluate :: $200\times16=3200$ cells.
+fig: table fn=200*2^(x/3) xs=0,3,6,9,12 name=cells :: Every 3 hours the count doubles.
+eg: £$1000$ is invested at $5\%$ compound interest per year. How much is it worth after $3$ years?
+step: Find the yearly factor :: Growing by $5\%$ means multiplying by $1+0.05=1.05$.
+step: Build the formula :: $A=1000\times1.05^{3}$.
+step: Evaluate :: $1.05^3=1.157625$, so $A=1157.625$.
+step: Round sensibly :: About £$1157.63$.
+warn: Four doublings multiply by $2^4=16$, not by $2\times4=8$.
+warn: A $5\%$ increase is a factor of $1.05$, not $0.05$. A $20\%$ decrease is a factor of $0.8$.
+try: A quantity of $80$ halves every day. How much is left after $3$ days?
+ans: $10$
+chk: num val=10
+sol: $80\cdot\left(\tfrac12\right)^3=80\cdot\tfrac18=10$.
+try: A car worth $12\,000$ loses $20\%$ of its value each year. What is it worth after $2$ years?
+ans: $7680$
+chk: num val=7680
+sol: The yearly factor is $0.8$: $12000\times0.8^2=12000\times0.64=7680$.
+try: Bacteria triple every hour, starting from $50$. How many are there after $4$ hours?
+ans: $4050$
+chk: num val=4050
+sol: $50\times3^4=50\times81=4050$.
+sum: Exponential change multiplies by a constant factor $b$ each step.
+sum: Growth rate $r$ gives $b=1+r$; decay rate $r$ gives $b=1-r$.
+sum: $y=b^x$ passes through $(0,1)$ and never reaches $0$.
+eq: 200*2^4 == 3200
+
+## algebra | Logarithmic functions
+L: The logarithm is the missing exponent
+why: A logarithm answers "what power do I need?", so it undoes an exponential.
+idea: Suppose $2^{?}=8$. The missing exponent is $3$, and we write $\log_2 8=3$, read "log base 2 of 8". A **logarithm** is simply an exponent in disguise: it tells you which power of the base gives the number.
+  .
+  Because exponentials and logarithms undo each other, the graph of $y=\log_2x$ is the reflection of $y=2^x$ in the line $y=x$. It only exists for $x>0$, since no power of 2 is zero or negative.
+fig: graph fn=2^x fn2=ln(x)/ln(2) fn3=x xr=-3..9 equal=1 lab="y = 2ˣ" lab2="y = log₂ x" lab3="y = x" :: Mirror images in the line $y=x$.
+idea: Logarithms turn multiplication into addition, which is where their three laws come from.
+rule: $\log_b x=y\iff b^y=x$. Laws: $\log(ab)=\log a+\log b$, $\ \log\dfrac ab=\log a-\log b$, $\ \log(a^n)=n\log a$. Also $\log_b1=0$ and $\log_bb=1$.
+eg: Evaluate $\log_2 40-\log_2 5$.
+step: Recall the quotient law :: $\log a-\log b=\log\dfrac ab$.
+step: Divide inside :: $\log_2 40-\log_2 5=\log_2 8$.
+step: Ask what power :: $2^3=8$, so the answer is $3$.
+eg: Evaluate $2\log_5 10-\log_5 4$.
+step: Move the 2 inside as a power :: $2\log_5 10=\log_5 10^2=\log_5 100$.
+step: Use the quotient law :: $\log_5 100-\log_5 4=\log_5\dfrac{100}{4}=\log_5 25$.
+step: Ask what power :: $5^2=25$, so the answer is $2$.
+warn: $\log(a+b)$ cannot be split into $\log a+\log b$. Only products and quotients split.
+warn: $\dfrac{\log a}{\log b}$ is not $\log(a-b)$. Dividing logarithms is not the same as subtracting.
+try: Evaluate $\log_3 81$.
+ans: $4$
+chk: num val=4
+sol: $3^4=81$.
+try: Evaluate $\log_2\dfrac18$.
+ans: $-3$
+chk: num val=-3
+sol: $2^{-3}=\dfrac18$, so the logarithm is $-3$.
+try: Evaluate $\log_5 50-\log_5 2$.
+ans: $2$
+chk: num val=2
+sol: $\log_5\dfrac{50}{2}=\log_5 25=2$.
+sum: $\log_b x$ is the power you raise $b$ to in order to get $x$.
+sum: Logarithms exist only for positive $x$.
+sum: The three laws: product becomes sum, quotient becomes difference, power comes down as a multiplier.
+eq: log(8*5) == log(8)+log(5)
+
+L: Solve an equation with the unknown in the exponent
+why: Taking logarithms brings an unknown exponent down to where you can solve for it.
+idea: To solve $2^x=32$ you can spot that $x=5$. But for $5^x=200$ nothing obvious works, because $200$ is not a neat power of 5. The trick is the power law $\log(a^x)=x\log a$: a logarithm pulls the exponent **down** in front, turning the unknown into an ordinary multiplier.
+  .
+  So the method is always the same: isolate the power, take logs of both sides, bring the exponent down, then divide. Any base of logarithm works as long as you use the same one on both sides; $\ln$ is a common choice.
+fig: graph fn=5^x fn2=200 xr=0..4 yr=0..300 mark=int lab="y = 5ˣ" lab2="y = 200" :: The solution of $5^x=200$ is where the curve reaches height 200: about $x=3.29$.
+rule: $\log(a^x)=x\log a$. So $a^x=b$ gives $x=\dfrac{\log b}{\log a}$.
+eg: Solve $5^x=200$.
+step: Take logs of both sides :: $\ln(5^x)=\ln200$.
+step: Bring the exponent down :: $x\ln5=\ln200$.
+step: Divide :: $x=\dfrac{\ln200}{\ln5}\approx3.292$.
+step: Sanity check :: $5^3=125$ and $5^4=625$, so $x$ should be between $3$ and $4$ ✓.
+eg: How long does £$1000$ take to double at $5\%$ compound interest per year?
+step: Set up the equation :: $1000\times1.05^t=2000$, so $1.05^t=2$.
+step: Take logs and bring the exponent down :: $t\ln1.05=\ln2$.
+step: Divide :: $t=\dfrac{\ln2}{\ln1.05}=\dfrac{0.6931}{0.04879}\approx14.2$.
+step: Answer in words :: About $14.2$ years.
+warn: $\dfrac{\ln200}{\ln5}$ is not $\ln40$. Dividing two logarithms is not the logarithm of the quotient.
+warn: Isolate the power **before** taking logs. For $3\cdot2^x=48$ divide by 3 first to get $2^x=16$.
+try: Solve $2^x=32$.
+ans: $x=5$
+chk: num val=5
+alt: 5
+sol: $32=2^5$, or $x=\dfrac{\ln32}{\ln2}=5$.
+try: Solve $4^x=100$, to 2 decimal places.
+ans: $3.32$
+chk: num val=3.3219 tol=1%
+sol: $x=\dfrac{\ln100}{\ln4}=\dfrac{4.6052}{1.3863}\approx3.32$.
+try: Solve $e^x=7$, to 2 decimal places.
+ans: $1.95$
+chk: num val=1.9459 tol=1%
+sol: $x=\ln7\approx1.95$.
+sum: To solve $a^x=b$: take logs, bring the exponent down, divide: $x=\dfrac{\ln b}{\ln a}$.
+sum: Isolate the power first.
+sum: Always sanity-check with nearby whole-number powers.
+eq: log(5^3) == 3*log(5)

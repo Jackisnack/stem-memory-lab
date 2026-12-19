@@ -38,7 +38,8 @@ export const percent = (e: Pick<ExamResult, 'score' | 'total'>) => (e.total ? Ma
 export function setProgress(set: ConceptSet, lessons: Lesson[], done: Map<string, LessonProgress>, cards: Card[], states: Map<string, CardState>, exams: ExamResult[]): SetProgress {
   const topics = new Set(set.topicIds)
   const mine = lessons.filter((l) => topics.has(l.topicId))
-  const lessonsDone = mine.filter((l) => done.has(l.id)).length
+  // a lesson finished by looking at a solution is not done yet
+  const lessonsDone = mine.filter((l) => done.has(l.id) && !done.get(l.id)!.revisit).length
   let total = 0
   let studied = 0
   let mastered = 0
@@ -60,14 +61,32 @@ export function setProgress(set: ConceptSet, lessons: Lesson[], done: Map<string
   return { lessonsDone, lessonsTotal: mine.length, cards: total, studied, mastered, last, best, learned, status }
 }
 
-export async function completeLesson(db: LabDB, lesson: Lesson, tryCorrect: boolean, now = Date.now()): Promise<void> {
+/** How a lesson's practice went: questions answered correctly, shown a solution instead, and asked. */
+export interface LessonOutcome {
+  correct: number
+  revealed: number
+  total: number
+}
+
+/**
+ * Record a lesson as finished. If any solution was revealed instead of answered, the lesson is kept
+ * as "needs revisiting" (not counted as done) until a later attempt gets through without one.
+ * A lesson that is already done is never downgraded by looking at it again.
+ */
+export async function completeLesson(db: LabDB, lesson: Lesson, outcome: boolean | LessonOutcome, now = Date.now()): Promise<void> {
+  const o: LessonOutcome = typeof outcome === 'boolean' ? { correct: outcome ? 1 : 0, revealed: outcome ? 0 : 1, total: 1 } : outcome
   const prev = await db.lessons.get(lesson.id)
+  const prevDone = !!prev && !prev.revisit
+  const clean = o.revealed === 0
   await db.lessons.put({
     lessonId: lesson.id,
     topicId: lesson.topicId,
     subjectId: lesson.subjectId,
     completedAt: prev?.completedAt ?? now,
-    tryCorrect: tryCorrect || !!prev?.tryCorrect,
+    tryCorrect: (clean && o.correct === o.total) || !!prev?.tryCorrect,
+    score: Math.max(o.correct, prev?.score ?? 0),
+    total: o.total,
+    revisit: prevDone ? false : !clean,
   })
 }
 

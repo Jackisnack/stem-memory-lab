@@ -1,0 +1,752 @@
+// Algebra fundamentals: full lessons
+
+## algebra | Order of operations
+L: Why we need an order (BIDMAS)
+why: A calculation like $2+3\times4$ must have exactly one answer, so everyone follows the same order.
+idea: Read $2+3\times4$ two ways. Left to right gives $5\times4=20$. Multiplying first gives $2+12=14$. If both were allowed, mathematics would be useless, because the same sum would have two answers. So there is a **convention**, agreed worldwide, that decides which operation goes first.
+  .
+  The order is **BIDMAS**: **B**rackets, **I**ndices (powers and roots), **D**ivision and **M**ultiplication, then **A**ddition and **S**ubtraction. Think of it as a ladder: you always work on the highest rung that is left. Division and multiplication share a rung, and so do addition and subtraction. When two operations share a rung, work **left to right**.
+rule: Brackets → Indices (powers) → Division and Multiplication (left to right) → Addition and Subtraction (left to right).
+eg: Evaluate $2+3\times4$.
+step: Find the highest rung present :: Multiplication is higher than addition.
+step: Do the multiplication :: $3\times4=12$, so the sum becomes $2+12$.
+step: Do the addition :: $2+12=14$.
+eg: Evaluate $20-2\times(3+1)^2$.
+step: Brackets first :: $3+1=4$, giving $20-2\times4^2$.
+step: Then the power :: $4^2=16$, giving $20-2\times16$.
+step: Then multiplication :: $2\times16=32$, giving $20-32$.
+step: Last, subtraction :: $20-32=-12$.
+eg: Evaluate $18\div3\times2$.
+step: Division and multiplication share a rung :: Work from left to right.
+step: Divide first :: $18\div3=6$.
+step: Then multiply :: $6\times2=12$. (Doing $3\times2$ first would wrongly give $3$.)
+warn: Multiplication does **not** always come before division. They are equals: go left to right, and the same applies to addition and subtraction.
+warn: A bracket is a rung of its own. $(2+3)\times4=20$ but $2+3\times4=14$.
+try: Evaluate $7+3\times2^2$.
+ans: $19$
+chk: num val=19
+sol: The power first: $2^2=4$. Then $3\times4=12$. Then $7+12=19$.
+try: Evaluate $36\div6\times3$.
+ans: $18$
+chk: num val=18
+sol: Left to right: $36\div6=6$, then $6\times3=18$.
+try: Evaluate $(4+2)^2-10\div5$.
+ans: $34$
+chk: num val=34
+sol: Brackets: $6^2-10\div5$. Power: $36-10\div5$. Division: $36-2=34$.
+sum: BIDMAS: brackets, indices, division and multiplication, addition and subtraction.
+sum: Operations on the same rung go left to right.
+sum: Brackets override everything else.
+eq: 2+3*4 == 14
+
+L: Substitute, then climb the ladder
+why: Evaluating a formula means replacing letters with numbers and then respecting the order of operations.
+idea: A letter in an expression stands for a number. To **evaluate** the expression, put the number in place of the letter, then calculate with BIDMAS. The one safe habit is to substitute **with brackets**: write $x=-2$ into $5x^2$ as $5(-2)^2$, never as $5-2^2$. The brackets make sure the minus sign belongs to the number and gets squared with it.
+  .
+  A table of values is just substitution repeated for several inputs. It is also a good way to check your work: one wrong sign stands out immediately.
+fig: table fn=5*x^2-x xs=-2,-1,0,1,2 hl=-2 name="5x² − x" :: Each column is the same substitution for a different $x$. At $x=-2$ the value is $5(4)+2=22$.
+rule: Substitute with brackets, then Brackets → Powers → × ÷ → + −.
+eg: Evaluate $3a+2b^2$ when $a=4$ and $b=-3$.
+step: Substitute with brackets :: $3(4)+2(-3)^2$.
+step: Powers first :: $(-3)^2=9$, giving $3(4)+2(9)$.
+step: Multiply :: $12+18$.
+step: Add :: $30$.
+eg: Evaluate $\dfrac{x^2-y}{x+y}$ when $x=-3$ and $y=5$.
+step: Substitute with brackets :: $\dfrac{(-3)^2-5}{(-3)+5}$.
+step: Top and bottom are each their own calculation :: Top: $9-5=4$. Bottom: $-3+5=2$.
+step: Divide :: $\dfrac42=2$.
+warn: $2b^2$ squares only $b$, not $2b$. With $b=-3$ it is $2\times9=18$, not $36$.
+warn: Without brackets, $-3^2$ means $-(3^2)=-9$. Put the negative number in brackets: $(-3)^2=9$.
+try: Evaluate $5x^2-x$ when $x=-2$.
+ans: $22$
+chk: num val=22
+sol: $5(-2)^2-(-2)=5\cdot4+2=22$.
+try: Evaluate $2x^2-3x+1$ when $x=3$.
+ans: $10$
+chk: num val=10
+sol: $2(9)-9+1=18-9+1=10$.
+try: Evaluate $(a-b)^2+ab$ when $a=2$ and $b=-1$.
+ans: $7$
+chk: num val=7
+sol: $(2-(-1))^2+2(-1)=9-2=7$.
+sum: Substitute with brackets, especially for negative numbers.
+sum: Then follow BIDMAS.
+sum: A table of values is substitution repeated.
+eq: 3*4+2*(-3)^2 == 30
+
+## algebra | Exponents and exponent rules
+L: The three basic exponent rules
+why: An exponent counts repeated factors, and every rule comes from counting them.
+idea: $x^3$ means $x\cdot x\cdot x$: three copies of $x$ multiplied. The little number is just a count. Every exponent rule is a statement about counting copies, so you can always work a rule out again from scratch if you forget it.
+  .
+  **Multiplying** same-base powers: $x^3\cdot x^2$ is three copies followed by two more, five copies in all, so the exponents **add**.
+fig: chips base=x m=3 n=2 op=mul :: Three copies followed by two copies: five copies altogether.
+idea: **Dividing**: $\dfrac{x^5}{x^2}$ cancels two copies from the top against the two on the bottom, leaving three, so the exponents **subtract**.
+fig: chips base=x m=5 n=2 op=div :: Each copy on the bottom cancels one copy on the top.
+idea: **Power of a power**: $(x^3)^2$ is two groups of three copies, six in all, so the exponents **multiply**.
+fig: chips base=x m=3 n=2 op=pow :: Two groups, and each group holds three copies.
+rule: $a^ma^n=a^{m+n}$, $\dfrac{a^m}{a^n}=a^{m-n}$, $(a^m)^n=a^{mn}$
+eg: Simplify $\dfrac{(x^3)^2\cdot x^4}{x^5}$.
+step: Power of a power: multiply :: $(x^3)^2=x^6$.
+step: Product of same base: add :: $x^6\cdot x^4=x^{10}$.
+step: Quotient: subtract :: $\dfrac{x^{10}}{x^5}=x^5$.
+eg: Simplify $\dfrac{3x^2y^3\cdot4xy}{6x^2y^2}$.
+step: Multiply the numbers on top :: $3\cdot4=12$, so the top is $12\,x^2\cdot x\,y^3\cdot y$.
+step: Add exponents of each letter on top :: $x^2\cdot x=x^3$ and $y^3\cdot y=y^4$, so the top is $12x^3y^4$.
+step: Divide numbers, subtract exponents :: $\dfrac{12}{6}=2$, $\ \dfrac{x^3}{x^2}=x$, $\ \dfrac{y^4}{y^2}=y^2$.
+step: Result :: $2xy^2$.
+warn: These rules need the **same base**. $2^3\cdot3^2$ cannot be combined.
+warn: Do not multiply exponents when multiplying powers: $x^3\cdot x^2=x^5$, not $x^6$. Only a power of a power multiplies.
+try: Simplify $\dfrac{x^7\cdot x^2}{(x^2)^3}$.
+ans: $x^3$
+chk: expr :: x^3
+sol: Top is $x^9$, bottom is $x^6$, so $x^{3}$.
+try: Simplify $\dfrac{(2x^3)^2}{x^4}$.
+ans: $4x^2$
+chk: expr :: 4x^2
+sol: $(2x^3)^2=4x^6$, then $\dfrac{4x^6}{x^4}=4x^2$.
+try: Simplify $\dfrac{a^5b^2\cdot a^2}{a^3b}$.
+ans: $a^4b$
+chk: expr :: a^4*b
+sol: Top: $a^7b^2$. Divide by $a^3b$: $a^{4}b^{1}$.
+sum: Same base: multiply means add exponents, divide means subtract, power of a power means multiply.
+sum: An exponent counts copies, so you can always rebuild a rule by counting.
+sum: Numbers in front (coefficients) multiply and divide normally.
+eq: (x^3)^2*x^4/x^5 == x^5
+
+L: Zero, negative and fractional exponents
+why: These are not new rules; they are what the basic rules force to be true.
+idea: Start from $2^3=8$ and walk downwards: $2^2=4$, $2^1=2$. Each step to the left **divides by 2**. Keep walking: $2^0=1$ (half of 2), then $2^{-1}=\tfrac12$, then $2^{-2}=\tfrac14$. The pattern forces $a^0=1$ and $a^{-n}=\dfrac1{a^n}$. A negative exponent means "reciprocal", not "negative number".
+fig: table fn=2^x xs=-3,-2,-1,0,1,2,3 hl=0 name="2ˣ" :: Reading right to left, each value is half the previous one. Zero gives 1, negatives give fractions.
+idea: **Fractional exponents** come from the power-of-a-power rule. If $a^{1/2}$ squared must equal $a^1$, then $a^{1/2}$ is a number whose square is $a$: the square root. In general the bottom of the fraction is the root and the top is the power: $a^{m/n}=\left(\sqrt[n]a\right)^m$.
+fig: graph fn=2^x xr=-4..4 yr=-1..9 pts=(-2,0.25),(0,1),(2,4) :: The graph of $2^x$ passes through $(0,1)$, never goes below zero, and for negative $x$ it shrinks towards the axis.
+rule: $a^0=1$, $a^{-n}=\dfrac{1}{a^n}$, $a^{m/n}=\left(\sqrt[n]{a}\right)^m$
+eg: Evaluate $27^{-2/3}$.
+step: Deal with the minus: take the reciprocal :: $\dfrac{1}{27^{2/3}}$.
+step: The bottom of the fraction is the root :: $\sqrt[3]{27}=3$.
+step: The top is the power :: $3^2=9$.
+step: Assemble :: $27^{-2/3}=\dfrac19$.
+eg: Evaluate $\left(\dfrac49\right)^{-1/2}$.
+step: A negative exponent flips the fraction :: $\left(\dfrac94\right)^{1/2}$.
+step: Exponent $\tfrac12$ is a square root :: $\sqrt{\dfrac94}=\dfrac{\sqrt9}{\sqrt4}$.
+step: Evaluate :: $\dfrac32$.
+warn: A negative exponent does not make the number negative: $2^{-3}=\dfrac18$, not $-8$.
+warn: In $a^{m/n}$ the root is the **bottom** of the fraction, the power is the top.
+try: Evaluate $16^{3/4}$.
+ans: $8$
+chk: num val=8
+sol: $\sqrt[4]{16}=2$ and $2^3=8$.
+try: Evaluate $2^{-5}$.
+ans: $\dfrac1{32}$
+chk: num val=0.03125
+sol: $2^{-5}=\dfrac1{2^5}=\dfrac1{32}$.
+try: Evaluate $25^{-3/2}$.
+ans: $\dfrac1{125}$
+chk: num val=0.008
+sol: Reciprocal of $25^{3/2}=(\sqrt{25})^3=5^3=125$.
+sum: $a^0=1$ and $a^{-n}=1/a^n$: both follow from "each step down divides by $a$".
+sum: $a^{m/n}$: bottom is the root, top is the power.
+sum: A negative exponent flips the fraction; it does not make the number negative.
+eq: 27^(-2/3) == 1/9
+
+## algebra | Roots and radicals
+L: Simplify a square root (perfect-square factor)
+why: $\sqrt{72}$ is not a whole number, but part of it is. Pulling that part out gives the simplest exact form.
+idea: The square root $\sqrt a$ is the positive number whose square is $a$. Some roots are whole numbers ($\sqrt9=3$), and most are not: $\sqrt2$ goes on for ever without repeating. We leave such roots exact, as a **surd**.
+  .
+  We can still tidy a surd by pulling out any perfect-square factor, using $\sqrt{ab}=\sqrt a\,\sqrt b$. The root of a square comes out as a whole number and the leftover stays under the root.
+fig: graph fn=sqrt(x) xr=-1..10 yr=-1..4 pts=(1,1),(4,2),(9,3) :: The square-root curve. Perfect squares (1, 4, 9) give whole-number roots; all other values give irrational ones.
+rule: $\sqrt{ab}=\sqrt a\,\sqrt b$ for $a,b\ge0$
+eg: Simplify $\sqrt{72}$.
+step: Find the largest square factor :: Check $4, 9, 16, 25, 36$: $72=36\times2$.
+step: Split the root :: $\sqrt{36\times2}=\sqrt{36}\,\sqrt2$.
+step: Evaluate the square part :: $\sqrt{36}=6$, so $\sqrt{72}=6\sqrt2$.
+step: Check nothing is left :: $2$ has no square factor, so we are done.
+eg: Simplify $\sqrt{200}$.
+step: Find a square factor :: $200=100\times2$.
+step: Split and evaluate :: $\sqrt{100}\sqrt2=10\sqrt2$.
+step: Check with a calculator :: $10\sqrt2\approx14.14$ and $\sqrt{200}\approx14.14$ ✓.
+warn: $\sqrt{a+b}\ne\sqrt a+\sqrt b$. Only **products** split. For example $\sqrt{9+16}=5$, not $3+4=7$.
+warn: Use the **largest** square factor, or you will have to repeat the process: $\sqrt{72}=\sqrt{4\cdot18}=2\sqrt{18}$ is not finished.
+try: Simplify $\sqrt{75}$.
+ans: $5\sqrt3$
+chk: expr :: 5*sqrt(3)
+sol: $75=25\times3$, so $\sqrt{75}=5\sqrt3$.
+try: Simplify $\sqrt{48}$.
+ans: $4\sqrt3$
+chk: expr :: 4*sqrt(3)
+sol: $48=16\times3$, so $\sqrt{48}=4\sqrt3$.
+try: Simplify $\sqrt{180}$.
+ans: $6\sqrt5$
+chk: expr :: 6*sqrt(5)
+sol: $180=36\times5$, so $\sqrt{180}=6\sqrt5$.
+sum: Pull out perfect-square factors using $\sqrt{ab}=\sqrt a\sqrt b$.
+sum: Use the largest square factor so you finish in one go.
+sum: Roots split over products, never over sums.
+eq: sqrt(72) == 6*sqrt(2)
+
+L: Simplify a big square root (prime factors)
+why: For large numbers you may not spot the square factor. Splitting into primes always works: each **pair** of equal primes comes out of the root as one.
+idea: Every whole number is a product of primes, and a pair of equal primes is a perfect square: $p\cdot p=p^2$. So when you break a number into primes, **each pair** steps out of the root as a single $p$, and any prime without a partner stays inside.
+  .
+  This method never requires you to spot anything. It is slower than spotting $36$ in $72$, but it is guaranteed to give the simplest form.
+rule: $\sqrt{p^2}=p$: take one prime out of the root for every pair.
+eg: Simplify $\sqrt{6480}$.
+step: Strip out small primes :: $6480=10\times648=10\times8\times81$.
+step: Write everything as primes :: $10=2\cdot5$, $8=2^3$, $81=3^4$, so $6480=2^4\cdot3^4\cdot5$.
+step: Take one from every pair :: $2^4$ holds two pairs, giving $2^2$. $3^4$ holds two pairs, giving $3^2$. The $5$ has no partner and stays inside.
+step: Multiply what came out :: $2^2\cdot3^2=4\cdot9=36$.
+step: Assemble :: $\sqrt{6480}=36\sqrt5$.
+step: Check by squaring :: $36^2\cdot5=1296\cdot5=6480$ ✓.
+eg: Simplify $\sqrt{1260}$.
+step: Break into primes :: $1260=2^2\cdot3^2\cdot5\cdot7$.
+step: Take one from each pair :: $2$ and $3$ come out, so $2\cdot3=6$ outside.
+step: Unpaired primes stay inside :: $5\cdot7=35$.
+step: Assemble :: $\sqrt{1260}=6\sqrt{35}$.
+warn: An odd power leaves one factor behind: $\sqrt{2^5}=2^2\sqrt2$.
+warn: Stop when everything left under the root has no repeated prime. If you see two equal primes, one more pair can come out.
+try: Simplify $\sqrt{2700}$.
+ans: $30\sqrt3$
+chk: expr :: 30*sqrt(3)
+sol: $2700=27\times100=2^2\cdot3^3\cdot5^2$. One from each pair: $2\cdot3\cdot5=30$, and one $3$ remains: $30\sqrt3$.
+try: Simplify $\sqrt{4500}$.
+ans: $30\sqrt5$
+chk: expr :: 30*sqrt(5)
+sol: $4500=2^2\cdot3^2\cdot5^3$. Outside: $2\cdot3\cdot5=30$; one $5$ stays: $30\sqrt5$.
+try: Evaluate $\sqrt{1764}$.
+ans: $42$
+chk: num val=42
+sol: $1764=2^2\cdot3^2\cdot7^2$, so the root is $2\cdot3\cdot7=42$.
+sum: Break into primes; every pair gives one prime outside the root.
+sum: Unpaired primes stay inside.
+sum: Check by squaring the outside number and multiplying by what is inside.
+eq: sqrt(6480) == 36*sqrt(5)
+
+L: Add and multiply surds
+why: Surds behave like algebraic terms: only like roots can be added, but any roots can be multiplied.
+idea: Treat $\sqrt2$ the way you treat the letter $x$. You can add $3x+5x=8x$, and in the same way $3\sqrt2+5\sqrt2=8\sqrt2$. But $\sqrt2+\sqrt3$ cannot be simplified, just as $x+y$ cannot.
+  .
+  Surds that look different may become alike once simplified: $\sqrt{50}$ and $\sqrt{18}$ are both multiples of $\sqrt2$. So simplify each root first, then add or subtract the coefficients.
+fig: numline r=0..4 pts=1.4142,1.7321,2.2361 lbl="√2,√3,√5" :: $\sqrt2\approx1.41$, $\sqrt3\approx1.73$ and $\sqrt5\approx2.24$ are different numbers, so their multiples cannot be merged.
+rule: $a\sqrt n+b\sqrt n=(a+b)\sqrt n$ and $\sqrt a\sqrt b=\sqrt{ab}$
+eg: Simplify $\sqrt{50}+\sqrt{18}$.
+step: Simplify each root first :: $\sqrt{50}=5\sqrt2$ and $\sqrt{18}=3\sqrt2$.
+step: Now they are like terms :: Both are multiples of $\sqrt2$.
+step: Add the coefficients :: $5\sqrt2+3\sqrt2=8\sqrt2$.
+eg: Expand $(2+\sqrt3)(4-\sqrt3)$.
+step: Multiply every term by every term :: $2\cdot4-2\sqrt3+4\sqrt3-\sqrt3\cdot\sqrt3$.
+step: Use $\sqrt3\cdot\sqrt3=3$ :: $8-2\sqrt3+4\sqrt3-3$.
+step: Collect the like terms :: Numbers: $8-3=5$. Surds: $-2\sqrt3+4\sqrt3=2\sqrt3$.
+step: Result :: $5+2\sqrt3$.
+warn: Do not add the numbers inside: $\sqrt{50}+\sqrt{18}\ne\sqrt{68}$.
+warn: $\sqrt a\cdot\sqrt a=a$: the root disappears when you multiply a surd by itself.
+try: Simplify $\sqrt{27}-\sqrt{12}$.
+ans: $\sqrt3$
+chk: expr :: sqrt(3)
+sol: $3\sqrt3-2\sqrt3=\sqrt3$.
+try: Simplify $\sqrt8\times\sqrt6$.
+ans: $4\sqrt3$
+chk: expr :: 4*sqrt(3)
+sol: $\sqrt{48}=\sqrt{16\cdot3}=4\sqrt3$.
+try: Expand $(1+\sqrt2)^2$.
+ans: $3+2\sqrt2$
+chk: expr :: 3+2*sqrt(2)
+sol: $1+2\sqrt2+2=3+2\sqrt2$.
+sum: Simplify each surd first, then add like surds.
+sum: $\sqrt a\sqrt b=\sqrt{ab}$ and $\sqrt a\sqrt a=a$.
+sum: Expand brackets with surds like any other brackets.
+eq: sqrt(50)+sqrt(18) == 8*sqrt(2)
+
+L: Cube roots and higher roots
+why: The same idea as square roots, but you take out groups of three (or $n$) equal primes.
+idea: The cube root $\sqrt[3]{a}$ is the number whose **cube** is $a$. Unlike a square root, it exists for negative numbers too: $\sqrt[3]{-8}=-2$ because $(-2)^3=-8$. Compare the graphs: the square-root curve only exists to the right of zero, while the cube-root curve continues through zero into the negatives.
+fig: graph fn=cbrt(x) xr=-9..9 yr=-3..3 pts=(-8,-2),(-1,-1),(0,0),(1,1),(8,2) :: The cube root is defined for every number. Perfect cubes ($\pm1$, $\pm8$) give whole numbers.
+idea: To simplify, break into primes and take out **groups of three** equal ones. For a fourth root you would take out groups of four, and so on.
+rule: $\sqrt[3]{p^3}=p$
+eg: Simplify $\sqrt[3]{54}$.
+step: Factor into primes :: $54=2\cdot3^3$.
+step: Take out each group of three :: $3^3$ comes out as $3$.
+step: Leave the rest inside :: $\sqrt[3]{54}=3\sqrt[3]{2}$.
+eg: Simplify $\sqrt[3]{-125}$ and $\sqrt[4]{48}$.
+step: Negative cube root :: $(-5)^3=-125$, so $\sqrt[3]{-125}=-5$.
+step: Break 48 into primes :: $48=2^4\cdot3$.
+step: Take out a group of four :: $2^4$ comes out as $2$, leaving $3$ inside.
+step: Result :: $\sqrt[4]{48}=2\sqrt[4]{3}$.
+warn: For a cube root you need three equal factors, not two.
+warn: An even root of a negative number does not exist among real numbers: $\sqrt{-4}$ has no real value, but $\sqrt[3]{-8}=-2$ does.
+try: Evaluate $\sqrt[3]{216}$.
+ans: $6$
+chk: num val=6
+sol: $216=2^3\cdot3^3$, so the root is $2\cdot3=6$.
+try: Simplify $\sqrt[3]{40}$.
+ans: $2\sqrt[3]{5}$
+chk: expr :: 2*cbrt(5)
+sol: $40=2^3\cdot5$, so $\sqrt[3]{40}=2\sqrt[3]5$.
+try: Evaluate $\sqrt[3]{-27}$.
+ans: $-3$
+chk: num val=-3
+sol: $(-3)^3=-27$.
+sum: A cube root takes groups of three equal primes.
+sum: Odd roots work for negative numbers; even roots do not.
+sum: Leave unpaired primes inside the root.
+eq: cbrt(54) == 3*cbrt(2)
+
+## algebra | Rationalization
+L: Remove a single root from the denominator
+why: A root in the denominator is awkward to add or estimate. Multiplying by $1$ in a clever form removes it.
+idea: Fractions such as $\dfrac{6}{\sqrt3}$ are legal but untidy: it is hard to tell how big they are, and harder still to add them to other fractions. **Rationalising** means rewriting so that the bottom is a whole number.
+  .
+  The trick is to multiply by $1$ written as $\dfrac{\sqrt3}{\sqrt3}$. That does not change the value, but $\sqrt3\cdot\sqrt3=3$ turns the denominator rational.
+fig: numline r=0..1.5 pts=0.7071 lbl="0.707" :: $\dfrac1{\sqrt2}$ and $\dfrac{\sqrt2}{2}$ are the same number (about 0.707), just written differently.
+rule: $\dfrac{a}{\sqrt b}=\dfrac{a\sqrt b}{b}$
+eg: Rationalise $\dfrac{6}{\sqrt3}$.
+step: Multiply top and bottom by the root :: $\dfrac{6}{\sqrt3}\cdot\dfrac{\sqrt3}{\sqrt3}$.
+step: Simplify the bottom :: $\sqrt3\cdot\sqrt3=3$.
+step: Cancel :: $\dfrac{6\sqrt3}{3}=2\sqrt3$.
+eg: Rationalise $\dfrac{5}{2\sqrt5}$.
+step: Multiply by $\sqrt5$ on top and bottom :: $\dfrac{5\sqrt5}{2\sqrt5\cdot\sqrt5}$.
+step: Simplify the bottom :: $2\cdot5=10$.
+step: Cancel :: $\dfrac{5\sqrt5}{10}=\dfrac{\sqrt5}{2}$.
+warn: Multiply **both** top and bottom, otherwise the value changes.
+warn: Multiply by the root only, not by the whole denominator. With $2\sqrt5$ below, multiplying by $\sqrt5$ is enough.
+try: Rationalise $\dfrac{10}{\sqrt5}$.
+ans: $2\sqrt5$
+chk: expr :: 2*sqrt(5)
+sol: $\dfrac{10\sqrt5}{5}=2\sqrt5$.
+try: Rationalise $\dfrac{6}{\sqrt2}$.
+ans: $3\sqrt2$
+chk: expr :: 3*sqrt(2)
+sol: $\dfrac{6\sqrt2}{2}=3\sqrt2$.
+try: Rationalise $\dfrac{12}{\sqrt6}$.
+ans: $2\sqrt6$
+chk: expr :: 2*sqrt(6)
+sol: $\dfrac{12\sqrt6}{6}=2\sqrt6$.
+sum: Multiply top and bottom by the root in the denominator.
+sum: $\sqrt b\cdot\sqrt b=b$ makes the bottom rational.
+sum: Cancel any common factors afterwards.
+eq: 6/sqrt(3) == 2*sqrt(3)
+
+L: Use the conjugate for two terms
+why: With $3+\sqrt2$ below, multiplying by $\sqrt2$ is not enough. Flipping the middle sign creates a difference of squares, which has no root.
+idea: When the denominator is a sum such as $3+\sqrt2$, multiplying by $\sqrt2$ only moves the root around. The fix uses the difference-of-squares identity: $(a+b)(a-b)=a^2-b^2$. If $b$ is a root, then $b^2$ is a whole number and the root vanishes.
+  .
+  The **conjugate** of $3+\sqrt2$ is $3-\sqrt2$: the same terms with the middle sign flipped. Multiply the top and bottom by it.
+rule: $(a+\sqrt b)(a-\sqrt b)=a^2-b$
+eg: Rationalise $\dfrac{1}{3+\sqrt2}$.
+step: Write the conjugate :: Change the sign between the terms: $3-\sqrt2$.
+step: Multiply top and bottom :: $\dfrac{3-\sqrt2}{(3+\sqrt2)(3-\sqrt2)}$.
+step: Expand the bottom :: $9-2=7$.
+step: Result :: $\dfrac{3-\sqrt2}{7}$.
+eg: Rationalise $\dfrac{\sqrt3+1}{\sqrt3-1}$.
+step: The conjugate of the bottom :: $\sqrt3+1$.
+step: Multiply top and bottom :: $\dfrac{(\sqrt3+1)^2}{(\sqrt3-1)(\sqrt3+1)}$.
+step: Expand the bottom :: $3-1=2$.
+step: Expand the top :: $3+2\sqrt3+1=4+2\sqrt3$.
+step: Simplify :: $\dfrac{4+2\sqrt3}{2}=2+\sqrt3$.
+warn: The conjugate changes only the sign *between* the terms, not the signs inside them.
+warn: You must multiply the **top** by the conjugate too, and expand it carefully.
+try: Rationalise $\dfrac{2}{\sqrt5-1}$.
+ans: $\dfrac{\sqrt5+1}{2}$
+chk: expr :: (sqrt(5)+1)/2
+sol: Multiply by $\sqrt5+1$: $\dfrac{2(\sqrt5+1)}{5-1}=\dfrac{\sqrt5+1}{2}$.
+try: Rationalise $\dfrac{1}{\sqrt7+2}$.
+ans: $\dfrac{\sqrt7-2}{3}$
+chk: expr :: (sqrt(7)-2)/3
+sol: Multiply by $\sqrt7-2$: bottom is $7-4=3$.
+try: Rationalise $\dfrac{6}{3-\sqrt3}$.
+ans: $3+\sqrt3$
+chk: expr :: 3+sqrt(3)
+sol: Multiply by $3+\sqrt3$: $\dfrac{6(3+\sqrt3)}{9-3}=3+\sqrt3$.
+sum: Multiply by the conjugate: flip the sign between the two terms.
+sum: $(a+\sqrt b)(a-\sqrt b)=a^2-b$ removes the root.
+sum: Multiply the top as well, then simplify.
+eq: 1/(3+sqrt(2)) == (3-sqrt(2))/7
+
+## algebra | Scientific notation
+L: Writing and reading scientific notation
+why: Scientific notation is a compact way to write very large or very small numbers, so they can be compared at a glance.
+idea: The mass of the Earth is about 5,970,000,000,000,000,000,000,000 kg. Counting those zeros is hopeless. Scientific notation writes it as $5.97\times10^{24}$: a number between 1 and 10, times a **power of ten**. The power of ten tells you how many places the decimal point moves.
+  .
+  A **positive** power moves the point right (a big number). A **negative** power moves it left (a small number). To write a number in this form, move the point until exactly one non-zero digit is in front of it, and count the places you moved it.
+fig: sci n=45300 :: Count the arrow: the point moves four places left, so the power is $+4$.
+fig: sci n=0.00072 :: Count the arrow: the point moves four places right, so the power is $-4$.
+rule: $a\times10^n$ with $1\le a<10$. Move the point $n$ places right if $n>0$, left if $n<0$.
+eg: Write $45{,}300$ in scientific notation.
+step: Put the point after the first non-zero digit :: $4.53$.
+step: Count how many places the point moved :: 4 places to the left.
+step: Moving left means a positive power :: $4.53\times10^{4}$.
+eg: Write $0.00072$ in scientific notation.
+step: Put the point after the first non-zero digit :: $7.2$.
+step: Count the places :: 4 places to the right, so the power is negative.
+step: Write it :: $7.2\times10^{-4}$.
+warn: The front number must be **at least 1 and less than 10**. $45.3\times10^3$ is correct in value but not in scientific form.
+warn: A small number has a **negative** power, not a negative front number: $0.00072$ is positive.
+try: Write $45{,}300$ in scientific notation.
+ans: $4.53\times10^{4}$
+chk: num val=45300
+sol: Four places: $4.53\times10^4$.
+try: Write $0.00072$ in scientific notation.
+ans: $7.2\times10^{-4}$
+chk: num val=0.00072
+sol: Four places right: $7.2\times10^{-4}$.
+try: Write $6.8\times10^{-3}$ as an ordinary decimal.
+ans: $0.0068$
+chk: num val=0.0068
+sol: Move the point 3 places left: $0.0068$.
+sum: Scientific form is $a\times10^n$ with $1\le a<10$.
+sum: Positive power: big number. Negative power: small number.
+sum: Count the places the decimal point moves.
+eq: 4.53*10^4 == 45300
+
+L: Powers of numbers in scientific notation
+why: Raise the front number and the power of ten separately.
+idea: A number in scientific notation is a product, and a power of a product is the product of the powers: $(a\times10^n)^k=a^k\times10^{nk}$. That uses two rules you already know: $(xy)^k=x^ky^k$ and $(10^n)^k=10^{nk}$.
+  .
+  After raising, check that the front number is still between 1 and 10. If it has grown past 10, shift the extra factor of ten into the exponent.
+fig: sci n=900000000 :: $(3\times10^4)^2=9\times10^8$. Its front number is already below 10.
+rule: $(a\times10^n)^k=a^k\times10^{nk}$
+eg: Evaluate $(3\times10^4)^2$.
+step: Raise the front number :: $3^2=9$.
+step: Multiply the exponent :: $4\times2=8$.
+step: Check the front number is below 10 :: $9\times10^8$ is already normalised.
+eg: Evaluate $(2\times10^{-3})^3$.
+step: Raise the front number :: $2^3=8$.
+step: Multiply the exponent :: $(-3)\times3=-9$.
+step: Write the result :: $8\times10^{-9}$.
+warn: Square the front number too, not just the power of ten.
+warn: If the front number grows past 10 (say $25\times10^6$), rewrite it: $2.5\times10^7$.
+try: Evaluate $(5\times10^3)^2$ in scientific notation.
+ans: $2.5\times10^{7}$
+chk: num val=25000000
+sol: $25\times10^6=2.5\times10^7$.
+try: Evaluate $(3\times10^2)^3$ in scientific notation.
+ans: $2.7\times10^{7}$
+chk: num val=27000000
+sol: $27\times10^6=2.7\times10^7$.
+try: Evaluate $(2\times10^{-4})^2$ in scientific notation.
+ans: $4\times10^{-8}$
+chk: num val=0.00000004
+sol: $4\times10^{-8}$.
+sum: Raise the front number and multiply the exponent.
+sum: Renormalise if the front number reaches 10 or more.
+sum: Negative exponents multiply the same way.
+eq: (3*10^4)^2 == 9*10^8
+
+L: Multiplying and dividing in scientific notation
+why: Multiply or divide the front numbers, add or subtract the exponents, then tidy up.
+idea: Because $10^a\cdot10^b=10^{a+b}$, the two parts of each number can be handled separately. Group the front numbers together and the powers of ten together: $(4\times10^3)(2\times10^5)=(4\cdot2)\times10^{3+5}=8\times10^8$.
+  .
+  For division, divide the front numbers and **subtract** the exponents. Always finish by checking the front number is in $[1,10)$.
+fig: sci n=800000000 :: $(4\times10^3)(2\times10^5)=8\times10^8$.
+rule: $(a\times10^m)(b\times10^n)=ab\times10^{m+n}$ and $\dfrac{a\times10^m}{b\times10^n}=\dfrac ab\times10^{m-n}$
+eg: Evaluate $(5\times10^4)(6\times10^3)$.
+step: Multiply the front numbers :: $5\times6=30$.
+step: Add the exponents :: $4+3=7$, so the product is $30\times10^7$.
+step: Renormalise :: $30\times10^7=3\times10^8$.
+eg: Evaluate $\dfrac{9\times10^{-2}}{3\times10^{4}}$.
+step: Divide the front numbers :: $\dfrac93=3$.
+step: Subtract the exponents :: $-2-4=-6$.
+step: Write the result :: $3\times10^{-6}$.
+warn: Add exponents for multiplying, subtract for dividing. Do not multiply the exponents here.
+warn: Subtracting a negative: $5-(-2)=7$. Take care with signs when the bottom exponent is negative.
+try: Evaluate $(4\times10^3)(2\times10^5)$.
+ans: $8\times10^{8}$
+chk: num val=800000000
+sol: $4\times2=8$ and $3+5=8$.
+try: Evaluate $\dfrac{6\times10^8}{3\times10^3}$.
+ans: $2\times10^{5}$
+chk: num val=200000
+sol: $\dfrac63=2$ and $8-3=5$.
+try: Evaluate $(5\times10^{-3})(4\times10^{6})$ in scientific notation.
+ans: $2\times10^{4}$
+chk: num val=20000
+sol: $5\times4=20$ and $-3+6=3$, giving $20\times10^3=2\times10^4$.
+sum: Multiply: multiply front numbers, add exponents.
+sum: Divide: divide front numbers, subtract exponents.
+sum: Renormalise so the front number is between 1 and 10.
+eq: (4*10^3)*(2*10^5) == 8*10^8
+
+## algebra | Distributive property
+L: Multiply every term in the bracket
+why: Brackets group terms; to remove them, whatever multiplies the bracket must reach each term inside.
+idea: $3(2x-5)$ means "three lots of $(2x-5)$". Three lots of $2x$ is $6x$, and three lots of $-5$ is $-15$. So $3(2x-5)=6x-15$. The multiplier is **distributed** to every term in the bracket. Think of a delivery driver who must visit every house on the street, not just the first one.
+  .
+  An area picture makes it concrete. A rectangle of height $x$ and width $x+3$ can be cut into a square $x^2$ and a strip $3x$. The whole area is the sum of the pieces.
+fig: area a=x b=x+3 :: $x(x+3)=x^2+3x$: the multiplier reaches both pieces.
+rule: $a(b+c)=ab+ac$
+eg: Expand $3(2x-5)$.
+step: Multiply the first term :: $3\cdot2x=6x$.
+step: Multiply the second term, with its sign :: $3\cdot(-5)=-15$.
+step: Combine :: $6x-15$.
+eg: Expand $-2x(x^2-3x+4)$.
+step: Multiply the first term :: $-2x\cdot x^2=-2x^3$.
+step: Multiply the second term :: $-2x\cdot(-3x)=+6x^2$.
+step: Multiply the third term :: $-2x\cdot4=-8x$.
+step: Combine :: $-2x^3+6x^2-8x$.
+warn: The multiplier must reach **every** term. $3(2x-5)=6x-5$ is wrong because the last term was missed.
+warn: Watch the signs: negative times negative is positive. $-2x\cdot(-3x)=+6x^2$.
+try: Expand $5(2x+3)$.
+ans: $10x+15$
+chk: expr :: 10x+15
+sol: $5\cdot2x+5\cdot3=10x+15$.
+try: Expand $-3(x-4)$.
+ans: $-3x+12$
+chk: expr :: -3x+12
+sol: $-3\cdot x+(-3)(-4)=-3x+12$.
+try: Expand $x(x^2-2x+7)$.
+ans: $x^3-2x^2+7x$
+chk: expr :: x^3-2x^2+7x
+sol: $x\cdot x^2-x\cdot2x+x\cdot7$.
+sum: $a(b+c)=ab+ac$: the multiplier goes to every term.
+sum: Keep careful track of signs.
+sum: Powers add when letters multiply: $x\cdot x^2=x^3$.
+eq: 3*(2*x-5) == 6*x-15
+
+L: Multiplying two brackets
+why: Two brackets of two terms each give four products: every term in one must meet every term in the other.
+idea: $(x+3)(x+5)$ is the area of a rectangle whose sides are $x+3$ and $x+5$. Cut it along the lines and there are four pieces: $x\cdot x$, $x\cdot5$, $3\cdot x$ and $3\cdot5$. Adding them gives $x^2+5x+3x+15$, and the two middle pieces combine to $8x$.
+  .
+  The memory aid **FOIL** names the four products: **F**irst, **O**uter, **I**nner, **L**ast. It is just the distributive law used twice.
+fig: area a=x+3 b=x+5 :: $(x+3)(x+5)=x^2+5x+3x+15=x^2+8x+15$.
+rule: $(a+b)(c+d)=ac+ad+bc+bd$
+eg: Expand $(x+3)(x+5)$.
+step: Take the first term of the left bracket :: $x(x+5)=x^2+5x$.
+step: Then the second :: $3(x+5)=3x+15$.
+step: Collect like terms :: $x^2+8x+15$.
+eg: Expand $(2x-1)(x+4)$.
+step: First: $2x\cdot x$ :: $2x^2$.
+step: Outer and inner :: $2x\cdot4=8x$ and $-1\cdot x=-x$.
+step: Last: $-1\cdot4$ :: $-4$.
+step: Collect like terms :: $2x^2+8x-x-4=2x^2+7x-4$.
+warn: Two brackets of two terms give **four** products before collecting. Many people stop at two.
+warn: $(x+3)^2\ne x^2+9$. Squaring a bracket means multiplying it by itself, which gives a middle term.
+try: Expand $(x-4)(x+7)$.
+ans: $x^2+3x-28$
+chk: expr :: x^2+3x-28
+sol: $x^2+7x-4x-28=x^2+3x-28$.
+try: Expand $(2x+3)(x-5)$.
+ans: $2x^2-7x-15$
+chk: expr :: 2x^2-7x-15
+sol: $2x^2-10x+3x-15=2x^2-7x-15$.
+try: Expand $(x-2)(x^2+3x+1)$.
+ans: $x^3+x^2-5x-2$
+chk: expr :: x^3+x^2-5x-2
+sol: $x^3+3x^2+x-2x^2-6x-2=x^3+x^2-5x-2$.
+sum: Every term in the first bracket multiplies every term in the second.
+sum: FOIL: first, outer, inner, last, then collect like terms.
+sum: The same method works for brackets with more terms.
+eq: (x+3)*(x+5) == x^2+8*x+15
+eq: (2*x-1)*(x+4) == 2*x^2+7*x-4
+
+## algebra | Simplification of expressions
+L: Simplify in a fixed order
+why: Doing powers, then multiplication, then collecting keeps you from mixing up rules.
+idea: "Simplify" means writing an expression in its shortest equivalent form. A big expression often needs several tools, so use them in a fixed order: (1) **brackets**: expand any brackets or raise to powers, (2) **multiply and divide** with the exponent rules, (3) **collect like terms**, (4) check that nothing more can be combined.
+  .
+  A power outside a bracket applies to **everything** inside, number included: $(2x^3)^2=2^2\cdot x^{6}=4x^6$.
+rule: $(kx^m)^n=k^nx^{mn}$
+eg: Simplify $(2x^3)^2\cdot x$.
+step: Apply the outer power to every factor :: $2^2x^{3\cdot2}=4x^6$.
+step: Multiply by the extra $x$ :: $4x^6\cdot x=4x^7$.
+step: Check :: No like terms remain.
+eg: Simplify $2x(x+3)-x^2+4x$.
+step: Expand the bracket :: $2x^2+6x-x^2+4x$.
+step: Collect the $x^2$ terms :: $2x^2-x^2=x^2$.
+step: Collect the $x$ terms :: $6x+4x=10x$.
+step: Result :: $x^2+10x$.
+warn: The power outside a bracket applies to the number as well as the letter. $(3x^2)^3=27x^6$, not $3x^6$.
+warn: Only like terms combine: $x^2$ and $x$ stay separate.
+try: Simplify $(3x^2)^3$.
+ans: $27x^6$
+chk: expr :: 27x^6
+sol: $3^3=27$ and $x^{2\cdot3}=x^6$.
+try: Simplify $3(2x-1)-2(x-5)$.
+ans: $4x+7$
+chk: expr :: 4x+7
+sol: $6x-3-2x+10=4x+7$.
+try: Simplify $\dfrac{(2x^2)^3}{4x^4}$.
+ans: $2x^2$
+chk: expr :: 2x^2
+sol: $\dfrac{8x^6}{4x^4}=2x^2$.
+sum: Expand brackets and powers first, then multiply, then collect like terms.
+sum: An outer power hits every factor inside the bracket.
+sum: Check at the end that no like terms remain.
+eq: (2*x^3)^2*x == 4*x^7
+
+## algebra | Combining like terms
+L: Same letter, same power
+why: Terms are "like" only if their letter parts match exactly; then you add their coefficients.
+idea: $3x+5x=8x$ because both are "lots of $x$": three apples plus five apples is eight apples. But $3x+5x^2$ cannot combine: $x$ and $x^2$ are different kinds of thing, like apples and apple-trees. Terms are **like** when the letters **and their powers** are identical.
+  .
+  The coefficient is the number in front. Combining like terms means adding or subtracting the coefficients and keeping the letter part unchanged. The sign in front of a term belongs to that term and travels with it.
+fig: graph fn=4*x^2+3*x-x^2+5-7*x fn2=3*x^2-4*x+5 xr=-3..4 yr=-2..32 lab="4x² + 3x − x² + 5 − 7x" lab2="3x² − 4x + 5" dash=2 :: The solid and dashed curves lie exactly on top of each other: the long form and the short form are the same expression.
+rule: $ax^n+bx^n=(a+b)x^n$
+eg: Simplify $4x^2+3x-x^2+5-7x$.
+step: Group by letter part :: $(4x^2-x^2)+(3x-7x)+5$.
+step: Add coefficients in each group :: $3x^2-4x+5$.
+step: Stop :: $x^2$, $x$ and numbers are different kinds and cannot merge.
+eg: Simplify $3xy+2x-xy+5x$.
+step: Group like terms :: $(3xy-xy)+(2x+5x)$.
+step: Combine the coefficients :: $2xy+7x$.
+step: Check :: $xy$ and $x$ are different, so we are finished.
+warn: Keep the sign attached to its term when you move it.
+warn: $x$ and $x^2$ are not like terms, and neither are $x$ and $xy$.
+try: Simplify $7a-2b-3a+6b$.
+ans: $4a+4b$
+chk: expr :: 4a+4b
+sol: $7a-3a=4a$ and $-2b+6b=4b$.
+try: Simplify $5x^2-3x+2-x^2+x-7$.
+ans: $4x^2-2x-5$
+chk: expr :: 4x^2-2x-5
+sol: $x^2$: $5-1=4$. $x$: $-3+1=-2$. Numbers: $2-7=-5$.
+try: Simplify $2ab+3a-ab-a$.
+ans: $ab+2a$
+chk: expr :: a*b+2a
+sol: $ab$: $2-1=1$. $a$: $3-1=2$.
+sum: Like terms have the same letters with the same powers.
+sum: Add the coefficients and keep the letter part.
+sum: A term's sign travels with it.
+eq: 4*x^2+3*x-x^2+5-7*x == 3*x^2-4*x+5
+
+## algebra | Negative signs and brackets
+L: A minus flips every sign inside
+why: $-(\dots)$ means "multiply by $-1$", so each term changes sign.
+idea: A minus sign in front of a bracket is really a hidden $-1$: $-(4x-3)=-1\cdot(4x-3)$. By the distributive law, $-1$ multiplies **every** term: $-4x$ and $+3$. So a minus in front of a bracket flips every sign inside it.
+  .
+  A plus sign in front changes nothing. It is only the minus that matters, and the most common slip is flipping only the first term. A reliable check is to substitute a number into both versions and compare.
+fig: table fn=-(4*x-3)+2*(x-1) xs=-1,0,1,2 name="−(4x − 3) + 2(x − 1)" :: The values $3,1,-1,-3$ match $-2x+1$ at each $x$: the simplified form is correct.
+rule: $-(a-b)=-a+b$
+eg: Simplify $-(4x-3)+2(x-1)$.
+step: Remove the first bracket :: $-4x+3$.
+step: Remove the second :: $2x-2$.
+step: Collect :: $-2x+1$.
+eg: Simplify $3x-(x-2)-(5-4x)$.
+step: Remove each bracket, flipping its signs :: $3x-x+2-5+4x$.
+step: Collect the $x$ terms :: $3x-x+4x=6x$.
+step: Collect the numbers :: $2-5=-3$.
+step: Result :: $6x-3$.
+warn: The most common slip is changing only the first sign.
+warn: A minus in front of a bracket flips signs; a minus **inside** a bracket does not need extra care once the bracket is gone.
+try: Simplify $5-(2x-7)$.
+ans: $12-2x$
+chk: expr :: 12-2x
+sol: $5-2x+7=12-2x$.
+try: Simplify $-(3-x)+2(x+1)$.
+ans: $3x-1$
+chk: expr :: 3x-1
+sol: $-3+x+2x+2=3x-1$.
+try: Simplify $4-(x+2)-(3-2x)$.
+ans: $x-1$
+chk: expr :: x-1
+sol: $4-x-2-3+2x=x-1$.
+sum: A minus in front of a bracket flips every sign inside.
+sum: A plus in front changes nothing.
+sum: Check by substituting a number into both versions.
+eq: -(4*x-3)+2*(x-1) == -2*x+1
+
+## algebra | Fractions containing variables
+L: Factor first, then cancel
+why: You can only cancel whole factors, so rewrite top and bottom as products before cancelling anything.
+idea: In $\dfrac{6}{9}$ you can cancel the common factor $3$ because both numbers are products: $\dfrac{2\cdot3}{3\cdot3}$. Algebraic fractions work in exactly the same way, but the factors are brackets and letters. **Factor top and bottom first**, then cancel what appears on both.
+  .
+  Cancelling is allowed for factors only, never for terms that are added. In $\dfrac{x+4}{x}$ the $x$'s cannot cancel, because $x+4$ is a sum, not a product.
+  .
+  After cancelling, the new fraction equals the old one everywhere except where the cancelled factor was zero. That value is excluded from the domain.
+fig: graph fn=x+3 xr=-5..8 yr=-3..11 open=(3,6) lab="(x² − 9)/(x − 3)" :: $\dfrac{x^2-9}{x-3}$ simplifies to $x+3$, but at $x=3$ the original is undefined, shown as the hole.
+rule: $\dfrac{(x-a)\,P}{(x-a)\,Q}=\dfrac PQ \quad (x\ne a)$
+eg: Simplify $\dfrac{x^2-4}{x^2+2x}$.
+step: Factor the top :: $x^2-4=(x-2)(x+2)$.
+step: Factor the bottom :: $x^2+2x=x(x+2)$.
+step: Cancel the shared factor :: $\dfrac{x-2}{x}$, valid when $x\ne-2$.
+eg: Simplify $\dfrac{x^2+5x+6}{x^2-4}$.
+step: Factor the top :: $(x+2)(x+3)$.
+step: Factor the bottom :: $(x-2)(x+2)$.
+step: Cancel $(x+2)$ :: $\dfrac{x+3}{x-2}$, valid when $x\ne-2$ (and $x\ne2$).
+warn: Never cancel a term: in $\dfrac{x+4}{x}$ the $x$'s do not cancel.
+warn: Factor completely before cancelling. Look for common factors, difference of squares and trinomials.
+try: Simplify $\dfrac{x^2-9}{x-3}$.
+ans: $x+3$
+chk: expr :: x+3
+sol: $\dfrac{(x-3)(x+3)}{x-3}=x+3$ for $x\ne3$.
+try: Simplify $\dfrac{2x+6}{x^2-9}$.
+ans: $\dfrac{2}{x-3}$
+chk: expr :: 2/(x-3)
+sol: $\dfrac{2(x+3)}{(x-3)(x+3)}=\dfrac2{x-3}$.
+try: Simplify $\dfrac{x^2-x-6}{x^2+x-2}$.
+ans: $\dfrac{x-3}{x-1}$
+chk: expr :: (x-3)/(x-1)
+sol: $\dfrac{(x-3)(x+2)}{(x+2)(x-1)}=\dfrac{x-3}{x-1}$.
+sum: Factor top and bottom, then cancel common factors.
+sum: Never cancel terms that are added.
+sum: A cancelled factor leaves an excluded value (a hole in the graph).
+eq: (x^2-9)/(x-3) == x+3
+
+L: Add and subtract algebraic fractions
+why: Fractions with different denominators cannot be added directly; first give them a common denominator.
+idea: You add $\dfrac12+\dfrac13$ by rewriting both over $6$: $\dfrac36+\dfrac26=\dfrac56$. Algebraic fractions follow exactly the same steps. Find a **common denominator** (the simplest expression that every denominator divides into), rewrite each fraction over it, then add the tops and keep the bottom.
+  .
+  For $\dfrac2x+\dfrac3{x+1}$ the common denominator is $x(x+1)$. Multiply the top **and** bottom of each fraction by whatever it is missing.
+rule: $\dfrac ab+\dfrac cd=\dfrac{ad+bc}{bd}$
+eg: Simplify $\dfrac2x+\dfrac3{x+1}$.
+step: Common denominator :: $x(x+1)$.
+step: Rewrite each fraction over it :: $\dfrac{2(x+1)}{x(x+1)}+\dfrac{3x}{x(x+1)}$.
+step: Add the tops :: $\dfrac{2x+2+3x}{x(x+1)}$.
+step: Collect like terms :: $\dfrac{5x+2}{x(x+1)}$.
+eg: Simplify $\dfrac{x}{x-2}-\dfrac1x$.
+step: Common denominator :: $x(x-2)$.
+step: Rewrite each fraction :: $\dfrac{x\cdot x}{x(x-2)}-\dfrac{1(x-2)}{x(x-2)}$.
+step: Subtract the tops, with brackets :: $\dfrac{x^2-(x-2)}{x(x-2)}=\dfrac{x^2-x+2}{x(x-2)}$.
+warn: Keep the whole numerator in brackets when subtracting: the minus applies to **every** term of it.
+warn: Do not just add the denominators: $\dfrac1a+\dfrac1b\ne\dfrac2{a+b}$.
+try: Simplify $\dfrac1x+\dfrac2x$.
+ans: $\dfrac3x$
+chk: expr :: 3/x
+sol: Same denominator, so add the tops: $\dfrac{1+2}{x}$.
+try: Simplify $\dfrac3x+\dfrac12$.
+ans: $\dfrac{x+6}{2x}$
+chk: expr :: (x+6)/(2*x)
+sol: Common denominator $2x$: $\dfrac{6}{2x}+\dfrac{x}{2x}=\dfrac{x+6}{2x}$.
+try: Simplify $\dfrac1{x-1}-\dfrac1{x+1}$.
+ans: $\dfrac2{x^2-1}$
+chk: expr :: 2/(x^2-1)
+sol: $\dfrac{(x+1)-(x-1)}{(x-1)(x+1)}=\dfrac2{x^2-1}$.
+sum: Find a common denominator before adding or subtracting.
+sum: Multiply top and bottom of each fraction by what it is missing.
+sum: Bracket the numerator when subtracting.
+eq: 2/x+3/(x+1) == (5*x+2)/(x*(x+1))
+
+## algebra | Absolute values
+L: Distance from zero
+why: $|x|$ measures how far $x$ is from $0$, so it is never negative.
+idea: The absolute value $|x|$ is the **distance** of $x$ from zero on the number line. Both $4$ and $-4$ are 4 steps from zero, so $|4|=|-4|=4$. A distance cannot be negative, so the result is always zero or positive.
+  .
+  More generally $|a-b|$ is the distance between $a$ and $b$. On the graph, $y=|x|$ is a V with its point at the origin: the left half is the mirror image of the right half.
+fig: numline r=-6..6 pts=-4,4 dist=0..4 dlab="4 units" :: Both $-4$ and $4$ are 4 units from zero.
+fig: graph fn=abs(x-h) slide=h:-4..4:2 xr=-6..6 yr=-1..8 lab="y = |x − h|" :: Drag $h$: the V-shape slides sideways. Its point is always at $x=h$, where the distance is zero.
+rule: $|x|=x$ if $x\ge0$, and $-x$ if $x<0$; $|a-b|$ is the distance between $a$ and $b$
+eg: Evaluate $|3-8|-|-2|$.
+step: Work inside the bars first :: $3-8=-5$.
+step: Take each distance :: $|-5|=5$ and $|-2|=2$.
+step: Subtract :: $5-2=3$.
+eg: Write $|x-3|$ without bars when $x<3$.
+step: Decide the sign inside :: If $x<3$ then $x-3$ is negative.
+step: A negative inside becomes its opposite :: $|x-3|=-(x-3)$.
+step: Simplify :: $3-x$. For example $x=1$: $|1-3|=2$ and $3-1=2$ ✓.
+warn: $|a+b|$ is not always $|a|+|b|$. For example $|3+(-5)|=2$ but $|3|+|-5|=8$.
+warn: The bars act like brackets: do the arithmetic **inside** them first, then take the absolute value.
+try: Evaluate $|-4\times3|+|7-10|$.
+ans: $15$
+chk: num val=15
+sol: $12+3=15$.
+try: Evaluate $|5-12|\times|-2|$.
+ans: $14$
+chk: num val=14
+sol: $|{-7}|\times2=7\times2=14$.
+try: What is the distance between $-3$ and $4$ on the number line?
+ans: $7$
+chk: num val=7
+sol: $|4-(-3)|=7$.
+sum: $|x|$ is the distance from zero, never negative.
+sum: $|a-b|$ is the distance between $a$ and $b$.
+sum: Do the arithmetic inside the bars first.
+eq: abs(-4*3)+abs(7-10) == 15

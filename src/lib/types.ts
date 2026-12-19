@@ -143,18 +143,54 @@ export interface ConceptSet {
   topicIds: string[]
 }
 
-/** Instructional card: the idea, a worked example revealed step by step, and a question to try. */
+/** A diagram attached to part of a lesson, e.g. `line m=2 c=1 live=1`. Drawn by components/figures. */
+export interface FigureSpec {
+  kind: string
+  args: Record<string, string>
+  caption?: string
+}
+
+export type IdeaBlock = { text: string } | { fig: FigureSpec }
+
+export interface LessonStep {
+  title: string
+  body: string
+  /** a diagram that appears together with this step */
+  fig?: FigureSpec
+}
+
+export interface LessonExample {
+  question: string
+  steps: LessonStep[]
+  fig?: FigureSpec
+}
+
+/**
+ * A structured lesson: the idea, the rule, one or more worked examples revealed step by step,
+ * the typical mistakes, a set of practice questions and a short recap.
+ */
 export interface Lesson {
   id: string
   topicId: string
   subjectId: string
   title: string
+  /** the one-line hook */
   why: string
+  /** the longer explanation (paragraphs) and its diagrams; `ideaBlocks` keeps them in the order they were written */
+  idea?: string
+  ideaFigs: FigureSpec[]
+  ideaBlocks: IdeaBlock[]
   rule?: string
+  ruleFigs: FigureSpec[]
+  examples: LessonExample[]
+  warns: string[]
+  /** practice questions, each checked like any other card */
+  practice: Card[]
+  recap: string[]
+  /** the first worked example, the first mistake and the first practice question (older code reads these) */
   example: string
-  steps: Array<{ title: string; body: string }>
+  steps: LessonStep[]
   warn?: string
-  /** the "your turn" question, checked like any other card */
   check: Card
 }
 
@@ -163,8 +199,13 @@ export interface LessonProgress {
   topicId: string
   subjectId: string
   completedAt: number
-  /** whether the "your turn" question was answered correctly */
+  /** whether the practice was answered correctly (every question, for structured lessons) */
   tryCorrect: boolean
+  /** practice questions answered correctly / asked; absent on lessons finished before there were several */
+  score?: number
+  total?: number
+  /** a solution was revealed instead of answering: the lesson counts as done only after another go */
+  revisit?: boolean
 }
 
 export interface ExamResult {

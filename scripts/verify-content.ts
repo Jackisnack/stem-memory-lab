@@ -17,6 +17,13 @@ for (const s of subjects) {
 }
 console.log(`  TOTAL    ${built.content.cards.length} cards, ${built.content.topics.length} topics`)
 console.log(`  LEARNING ${learning.sets.length} concept sets, ${learning.lessons.length} lessons`)
+// a "full" lesson has an idea, two or more worked examples, three or more practice questions and a recap
+const full = (l: (typeof learning.lessons)[number]) => !!l.idea && l.examples.length >= 2 && l.practice.length >= 3 && l.recap.length > 0
+for (const s of subjects.filter((x) => x.group === 'Mathematics')) {
+  const mine = learning.lessons.filter((l) => l.subjectId === s.id)
+  const figs = mine.reduce((n, l) => n + l.ideaFigs.length + l.ruleFigs.length + l.examples.reduce((m, e) => m + (e.fig ? 1 : 0) + e.steps.filter((x) => x.fig).length, 0), 0)
+  console.log(`    ${s.id.padEnd(8)} ${String(mine.filter(full).length).padStart(3)}/${String(mine.length).padEnd(3)} full lessons · ${figs} diagrams`)
+}
 
 const byKind = new Map<string, number>()
 for (const i of issues) byKind.set(i.kind, (byKind.get(i.kind) ?? 0) + 1)

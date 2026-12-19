@@ -1,0 +1,469 @@
+// Equations: full lessons
+
+## algebra | Linear equations
+L: Undo the operations, both sides
+why: An equation is a balance: whatever you do to one side you must do to the other, until the unknown stands alone.
+idea: The $=$ sign says the two sides weigh the same. Picture a pair of scales. If you take 3 off one pan, the scales tip, unless you take 3 off the other pan as well. That is the whole method: **do the same thing to both sides** and the equation stays true.
+fig: balance left="2x + 3" right=11 note="Take 3 off both sides" :: $2x+3=11$ is balanced. Remove 3 from each side and it stays balanced.
+idea: Your goal is to get $x$ alone. Build the equation in your head: $x$ was first multiplied by 2, *then* 3 was added. To get back to $x$, undo the steps in **reverse** order: first subtract 3, then divide by 2.
+fig: balance left=2x right=8 note="Divide both sides by 2" :: Now $2x=8$. Halve both sides to get $x=4$.
+rule: If $A=B$ then $A\pm c=B\pm c$, $\ kA=kB$ and $\dfrac Ak=\dfrac Bk$ for $k\ne0$.
+eg: Solve $3x+5=20$.
+step: Undo the addition :: Subtract 5 from both sides: $3x=15$.
+step: Undo the multiplication :: Divide both sides by 3: $x=5$.
+step: Check in the original :: $3(5)+5=20$ ✓.
+eg: Solve $7-2x=1$.
+step: Remove the constant :: Subtract 7 from both sides: $-2x=-6$.
+step: Divide by the coefficient, sign included :: $x=\dfrac{-6}{-2}=3$.
+step: Check :: $7-2(3)=1$ ✓.
+warn: The sign belongs to the term. In $7-2x=1$ the coefficient of $x$ is $-2$, so you divide by $-2$, not by $2$.
+warn: Do the same thing to **every** term on **both** sides. Adding 5 to the left only is not allowed.
+try: Solve $4x-9=15$.
+ans: $x=6$
+chk: num val=6
+alt: 6
+sol: $4x=24$, so $x=6$.
+try: Solve $10-3x=-2$.
+ans: $x=4$
+chk: num val=4
+alt: 4
+sol: $-3x=-12$, so $x=4$.
+try: Solve $\dfrac{x}{3}+2=7$.
+ans: $x=15$
+chk: num val=15
+alt: 15
+sol: $\dfrac x3=5$, so $x=15$.
+sum: An equation is a balance: do the same to both sides.
+sum: Undo the operations in reverse order.
+sum: Always check by substituting back.
+
+L: Unknowns on both sides, and brackets
+why: When $x$ appears on both sides, first gather the $x$ terms on one side, then solve as before.
+idea: Solving an equation is the same as finding where two expressions are equal. If you draw $y=5x-7$ and $y=2x+11$, the solution of $5x-7=2x+11$ is the $x$ where the two lines meet.
+fig: graph fn=5x-7 fn2=2x+11 xr=-2..8 yr=-12..34 mark=int lab="y = 5x − 7" lab2="y = 2x + 11" :: The lines cross at $x=6$, where both sides equal 23.
+idea: To solve it with algebra, tidy up in this order: (1) clear any **brackets**, (2) collect the **$x$ terms** on one side, (3) collect the **numbers** on the other, (4) divide.
+rule: Expand brackets, gather $x$ on one side and numbers on the other, then divide by the coefficient of $x$.
+eg: Solve $5x-7=2x+11$.
+step: Gather the $x$ terms :: Subtract $2x$ from both sides: $3x-7=11$.
+step: Gather the numbers :: Add 7 to both sides: $3x=18$.
+step: Divide :: $x=6$.
+step: Check both sides :: $5(6)-7=23$ and $2(6)+11=23$ ✓.
+eg: Solve $2(3x-1)=4(x+2)-6$.
+step: Clear the brackets :: $6x-2=4x+8-6$, so $6x-2=4x+2$.
+step: Gather the $x$ terms :: Subtract $4x$: $2x-2=2$.
+step: Gather the numbers :: Add 2: $2x=4$.
+step: Divide and check :: $x=2$. Left: $2(5)=10$; right: $4(4)-6=10$ ✓.
+warn: Clear brackets and fractions **before** moving terms. A bracket multiplies every term inside it, including the last one.
+warn: When you move a term across the equals sign you are really adding or subtracting it on both sides, so its sign changes.
+try: Solve $3(x+4)=2x+20$.
+ans: $x=8$
+chk: num val=8
+alt: 8
+sol: $3x+12=2x+20$, so $x=8$.
+try: Solve $5(2x-1)=3x+16$.
+ans: $x=3$
+chk: num val=3
+alt: 3
+sol: $10x-5=3x+16$, so $7x=21$ and $x=3$.
+try: Solve $7-(x-3)=2x-2$.
+ans: $x=4$
+chk: num val=4
+alt: 4
+sol: $7-x+3=2x-2$ gives $10-x=2x-2$, so $12=3x$ and $x=4$.
+sum: Clear brackets first, then gather $x$ on one side and numbers on the other.
+sum: The solution is where the two sides are equal, which is where their graphs cross.
+sum: Check by substituting into both sides of the original.
+eq: 2*(3*x-1) == 6*x-2
+
+L: Fractions and word problems
+why: Multiply through to clear fractions, and turn sentences into equations by naming the unknown.
+idea: Fractions make an equation look harder, but you can remove them all at once: multiply **every term** by a number that every denominator divides into (the lowest common multiple). The equation then has whole numbers only.
+  .
+  Word problems follow a routine: (1) say what $x$ stands for, (2) find two quantities that are equal and write them as the two sides, (3) solve, (4) check against the **story**, not just the algebra.
+rule: Multiply every term by the lowest common denominator; for a word problem, define $x$, write "this equals that", then solve and check in context.
+eg: Solve $\dfrac x2+\dfrac x3=10$.
+step: Find the common denominator :: $2$ and $3$ both divide into $6$.
+step: Multiply every term by 6 :: $6\cdot\dfrac x2+6\cdot\dfrac x3=6\cdot10$, so $3x+2x=60$.
+step: Solve :: $5x=60$, so $x=12$.
+step: Check :: $\dfrac{12}{2}+\dfrac{12}{3}=6+4=10$ ✓.
+eg: Plan A costs £10 plus £2 per GB. Plan B costs £4 plus £5 per GB. For how many GB do they cost the same?
+step: Name the unknown :: Let $g$ be the number of GB.
+step: Write both costs :: Plan A: $10+2g$. Plan B: $4+5g$.
+step: Set them equal and solve :: $10+2g=4+5g$, so $6=3g$ and $g=2$.
+step: Check in the story :: Both plans cost £14 for 2 GB ✓.
+warn: Multiply **every** term by the common denominator, including terms with no fraction (the $10$ above became $60$).
+warn: Always check an answer against the story. A negative number of tickets, for instance, means a mistake.
+try: Solve $\dfrac x4-1=5$.
+ans: $x=24$
+chk: num val=24
+alt: 24
+sol: $\dfrac x4=6$, so $x=24$.
+try: Solve $\dfrac{x+1}{2}=\dfrac{2x-1}{3}$.
+ans: $x=5$
+chk: num val=5
+alt: 5
+sol: Multiply by 6: $3(x+1)=2(2x-1)$, so $3x+3=4x-2$ and $x=5$.
+try: Child tickets cost £5 and adult tickets cost £8. Ten tickets cost £68 in total. How many adult tickets were bought?
+ans: $6$
+chk: num val=6
+sol: With $a$ adults: $8a+5(10-a)=68$, so $3a+50=68$ and $a=6$.
+sum: Clear fractions by multiplying every term by the common denominator.
+sum: For word problems: define $x$, write two equal quantities, solve, check against the story.
+sum: Check the answer makes sense in the context.
+eq: 6*(x/2+x/3) == 5*x
+
+## algebra | Systems of equations
+L: Eliminate one unknown
+why: Two unknowns need two equations. Combine them so that one unknown disappears.
+idea: Each equation $2x+3y=9$ is a straight line. A **system** of two equations asks for the single point that lies on both lines: the point where they cross. Its coordinates $(x,y)$ satisfy both equations at once.
+fig: graph fn=(9-2*x)/3 fn2=2*x-5 xr=-2..6 yr=-6..6 mark=int lab="2x + 3y = 9" lab2="4x − 2y = 10" :: The two lines cross at $(3,1)$, the solution of the system.
+idea: **Elimination** finds that point by adding or subtracting the equations so that one letter cancels. If needed, first multiply one equation so that a letter has matching coefficients.
+rule: Make one letter's coefficients match (or be opposites), subtract (or add) to eliminate it, solve, then substitute back.
+eg: Solve $2x+3y=9$ and $4x-2y=10$.
+step: Match a coefficient :: Double the first equation: $4x+6y=18$.
+step: Subtract to eliminate $x$ :: $(4x+6y)-(4x-2y)=18-10$, so $8y=8$.
+step: Solve for $y$ :: $y=1$.
+step: Substitute back :: $2x+3(1)=9$, so $x=3$.
+step: Check in the other equation :: $4(3)-2(1)=10$ ✓.
+eg: Solve $3x+2y=7$ and $x-2y=5$.
+step: Look for opposites :: The $y$ terms are $+2y$ and $-2y$, so adding the equations cancels $y$.
+step: Add :: $4x=12$, so $x=3$.
+step: Substitute into the second equation :: $3-2y=5$, so $y=-1$.
+step: Check in the first equation :: $3(3)+2(-1)=7$ ✓.
+warn: Multiply the **whole** equation, including the right-hand side. Doubling $2x+3y=9$ gives $4x+6y=18$, not $4x+6y=9$.
+warn: Subtracting an equation subtracts **every** term. Watch the signs: $-(-2y)=+2y$.
+try: Solve $x+y=10$ and $x-y=4$. Give $(x,\,y)$.
+ans: $(7,\ 3)$
+chk: tuple :: 7, 3
+sol: Adding gives $2x=14$, so $x=7$ and $y=3$.
+try: Solve $2x+3y=12$ and $5x-3y=9$. Give $(x,\,y)$.
+ans: $(3,\ 2)$
+chk: tuple :: 3, 2
+sol: Adding: $7x=21$, so $x=3$. Then $6+3y=12$, so $y=2$.
+try: Solve $x+2y=9$ and $3x-2y=11$. Give $(x,\,y)$.
+ans: $(5,\ 2)$
+chk: tuple :: 5, 2
+sol: Adding: $4x=20$, so $x=5$. Then $5+2y=9$, so $y=2$.
+sum: A solution to a system is the point where the lines meet.
+sum: Elimination: match coefficients, add or subtract, solve, substitute back.
+sum: Always check in the other equation.
+eq: 2*(2*x+3*y) == 4*x+6*y
+
+L: Substitution, and what can go wrong
+why: When one equation is already solved for a letter, substitute it into the other. Then see the three things a system can do.
+idea: **Substitution** works best when a letter is already on its own, such as $y=2x-1$. Wherever the other equation has a $y$, write $2x-1$ in its place (with brackets). Now only $x$ is left, and you solve as usual.
+fig: graph fn=2x-1 fn2=14-3x xr=-1..7 yr=-3..16 mark=int lab="y = 2x − 1" lab2="3x + y = 14" :: Substituting $y=2x-1$ into $3x+y=14$ gives $x=3$, which is where the lines cross.
+idea: Two lines can behave in three ways: they **cross once** (one solution), they are **parallel** (no solution), or they are the **same line** (infinitely many solutions). Parallel lines have the same gradient but different intercepts, so substitution ends in something impossible like $0=4$.
+fig: graph fn=2x+1 fn2=2x-3 xr=-5..5 yr=-8..10 lab="y = 2x + 1" lab2="y = 2x − 3" :: Parallel lines never meet: the system has no solution.
+rule: Solve one equation for a letter, substitute it (in brackets) into the other, solve, then substitute back.
+eg: Solve $y=2x-1$ and $3x+y=14$.
+step: Substitute for $y$ :: $3x+(2x-1)=14$.
+step: Solve for $x$ :: $5x-1=14$, so $5x=15$ and $x=3$.
+step: Find $y$ :: $y=2(3)-1=5$.
+step: Check in the other equation :: $3(3)+5=14$ ✓. The solution is $(3,5)$.
+eg: Solve $x+2y=7$ and $3x-y=7$.
+step: Solve one equation for a letter :: From the second, $y=3x-7$.
+step: Substitute into the first :: $x+2(3x-7)=7$, so $7x-14=7$.
+step: Solve :: $x=3$, and then $y=3(3)-7=2$.
+step: Check in the first equation :: $3+2(2)=7$ ✓.
+warn: Put the substituted expression **in brackets**: $2(3x-7)$, not $2\cdot3x-7$.
+warn: If you reach a false statement such as $0=4$, the lines are parallel and there is no solution. If you reach a true one such as $0=0$, they are the same line.
+try: Solve $y=x+3$ and $2x+y=12$. Give $(x,\,y)$.
+ans: $(3,\ 6)$
+chk: tuple :: 3, 6
+sol: $2x+x+3=12$, so $x=3$ and $y=6$.
+try: Solve $x=2y$ and $3x-y=10$. Give $(x,\,y)$.
+ans: $(4,\ 2)$
+chk: tuple :: 4, 2
+sol: $3(2y)-y=10$ gives $5y=10$, so $y=2$ and $x=4$.
+try: Solve $y=3x-2$ and $y=x+4$. Give $(x,\,y)$.
+ans: $(3,\ 7)$
+chk: tuple :: 3, 7
+sol: $3x-2=x+4$, so $2x=6$, $x=3$ and $y=7$.
+sum: Substitution: replace a letter that is already isolated, using brackets.
+sum: A system can have one solution, none (parallel lines) or infinitely many (same line).
+sum: Elimination and substitution always agree.
+eq: 3*x+(2*x-1) == 5*x-1
+
+## algebra | Inequalities
+L: Solve like an equation, with one exception
+why: Multiplying or dividing by a negative number reverses the order of numbers, so the inequality sign must turn round.
+idea: An inequality such as $x\ge2$ has infinitely many solutions, so we draw them on a number line. A **filled** circle means the end value is included ($\le$ or $\ge$); an **open** circle means it is not ($<$ or $>$).
+fig: numline r=-3..6 set=[2,inf) :: $x\ge2$: every number from 2 upwards, including 2.
+idea: You solve inequalities with the same steps as equations, with **one exception**. Start from $2<5$ and multiply both sides by $-1$: you get $-2$ and $-5$, and now $-2>-5$. The larger number became the smaller one, so the sign flips whenever you multiply or divide by a negative.
+rule: If $a<b$ and $k<0$ then $ka>kb$. Adding or subtracting never flips the sign; multiplying or dividing by a negative does.
+eg: Solve $7-3x\ge19$.
+step: Move the constant :: Subtract 7 from both sides: $-3x\ge12$.
+step: Divide by $-3$ and flip the sign :: $x\le-4$.
+step: Test a value :: Try $x=-5$: $7+15=22\ge19$ ✓. Try $x=0$: $7\ge19$ is false, as expected.
+fig: numline r=-8..4 set=(-inf,-4] :: The solution $x\le-4$, drawn on the number line.
+eg: Solve $-3<2x+1\le9$.
+step: Treat all three parts together :: Subtract 1 from every part: $-4<2x\le8$.
+step: Divide every part by 2 (positive, so no flip) :: $-2<x\le4$.
+step: Read it off the number line :: $x$ is more than $-2$ (open end) and at most $4$ (closed end).
+fig: numline r=-5..7 set=(-2,4] :: Open circle at $-2$, filled circle at $4$.
+warn: Flip the sign only when you **multiply or divide by a negative**. Subtracting a negative never flips it.
+warn: Do not flip for the minus sign itself. In $x-3<5$ the minus belongs to the 3, so there is nothing to flip.
+try: Solve $2x+5<-3$.
+ans: $x<-4$
+chk: expr :: x<-4
+sol: $2x<-8$, and dividing by a positive keeps the sign: $x<-4$.
+try: Solve $5-2x>9$.
+ans: $x<-2$
+chk: expr :: x<-2
+sol: $-2x>4$. Dividing by $-2$ flips the sign: $x<-2$.
+try: What is the largest whole number that satisfies $3x-4<8$?
+ans: $3$
+chk: num val=3
+sol: $3x<12$, so $x<4$. The largest whole number below 4 is 3.
+sum: Solve inequalities like equations.
+sum: Flip the sign when you multiply or divide by a negative number.
+sum: Open circle: not included; filled circle: included.
+eq: 7-3*x-19 == -3*x-12
+
+## algebra | Absolute-value equations
+L: Split into two cases
+why: A distance of $k$ from a point can be reached in two directions, so $|A|=k$ has two cases.
+idea: $|x-2|$ is the distance between $x$ and $2$ on the number line. So $|x-2|=3$ asks: which numbers are exactly 3 steps from 2? You can walk 3 to the right, to $5$, or 3 to the left, to $-1$.
+fig: numline r=-3..8 pts=-1,5 open=2 dist=2..5 dlab="distance 3" :: Two numbers are 3 away from 2: $x=-1$ and $x=5$.
+idea: Algebraically, whatever is inside the bars must equal $+k$ **or** $-k$. Split the equation into those two cases and solve each one.
+rule: $|A|=k\iff A=k$ or $A=-k$ (for $k\ge0$). If $k<0$ there is no solution.
+eg: Solve $|2x-1|=7$.
+step: Write both cases :: $2x-1=7$ or $2x-1=-7$.
+step: Solve the first :: $2x=8$, so $x=4$.
+step: Solve the second :: $2x=-6$, so $x=-3$.
+step: Check :: $|2(4)-1|=7$ ✓ and $|2(-3)-1|=|-7|=7$ ✓.
+eg: Solve $|x-1|=2x-5$.
+step: Case 1 (inside is positive) :: $x-1=2x-5$, so $x=4$.
+step: Case 2 (inside is negative) :: $-(x-1)=2x-5$, so $-x+1=2x-5$, giving $6=3x$ and $x=2$.
+step: Check both answers in the original :: $x=4$: $|3|=3$ and $2(4)-5=3$ ✓. $x=2$: $|1|=1$ but $2(2)-5=-1$ ✗.
+step: Keep only the genuine solution :: $x=4$. The value $x=2$ is *extraneous*.
+warn: If the bars equal a **negative** number, there is no solution: a distance cannot be negative.
+warn: When the right-hand side contains $x$, always check your answers. A case can produce a value that fails the original equation.
+try: Solve $|x+2|=5$.
+ans: $3,\ -7$
+chk: list :: 3, -7
+sol: $x+2=5$ gives $3$; $x+2=-5$ gives $-7$.
+try: Solve $3|x-1|-2=10$.
+ans: $5,\ -3$
+chk: list :: 5, -3
+sol: $3|x-1|=12$, so $|x-1|=4$. Then $x-1=4$ or $x-1=-4$.
+try: How many solutions does $|x-4|=-2$ have?
+ans: $0$
+chk: num val=0
+sol: An absolute value is never negative, so there is no solution.
+sum: $|A|=k$ means $A=k$ or $A=-k$.
+sum: Isolate the absolute value first.
+sum: A negative right-hand side means no solution; check answers when $x$ is on both sides.
+
+## algebra | Factoring quadratics
+L: Find two numbers (leading coefficient 1)
+why: $(x+p)(x+q)=x^2+(p+q)x+pq$, so to factor you look for two numbers with a known sum and product.
+idea: Expanding $(x+3)(x+4)$ gives $x^2+7x+12$. Look at where the numbers come from: the **7** is $3+4$ and the **12** is $3\times4$. Factoring runs the machine backwards: given $x^2+7x+12$, find two numbers that add to 7 and multiply to 12.
+fig: area a=x+3 b=x+4 :: In the area model the numbers 3 and 4 appear as the sides; their product $12$ is the small rectangle and $3x+4x=7x$ is the middle term.
+rule: $x^2+bx+c=(x+p)(x+q)$ where $p+q=b$ and $pq=c$.
+eg: Factor $x^2-x-12$.
+step: Look at the product first :: We need $pq=-12$. A negative product means the numbers have **opposite signs**.
+step: List the factor pairs of 12 :: $1\times12$, $2\times6$, $3\times4$.
+step: Find the pair that gives the sum $-1$ :: $3$ and $-4$: $3+(-4)=-1$ ✓.
+step: Write the brackets :: $(x+3)(x-4)$. Check: $x^2-4x+3x-12=x^2-x-12$ ✓.
+eg: Factor $x^2-10x+24$.
+step: Read the signs :: Product $+24$ and sum $-10$: both numbers are **negative**.
+step: Find the pair :: $-4$ and $-6$ give $(-4)(-6)=24$ and $-4-6=-10$ ✓.
+step: Write the brackets :: $(x-4)(x-6)$.
+warn: A negative $c$ means opposite signs; a positive $c$ means the same sign (both positive if $b>0$, both negative if $b<0$).
+warn: Check by expanding. It takes ten seconds and catches sign errors.
+try: Factor $x^2+9x+20$.
+ans: $(x+4)(x+5)$
+chk: expr fact :: (x+4)*(x+5)
+sol: $4+5=9$ and $4\cdot5=20$.
+try: Factor $x^2-2x-15$.
+ans: $(x-5)(x+3)$
+chk: expr fact :: (x-5)*(x+3)
+sol: $-5+3=-2$ and $(-5)(3)=-15$.
+try: Factor $x^2-7x+10$.
+ans: $(x-2)(x-5)$
+chk: expr fact :: (x-2)*(x-5)
+sol: $-2-5=-7$ and $(-2)(-5)=10$.
+sum: Find two numbers that multiply to $c$ and add to $b$.
+sum: The signs of $b$ and $c$ tell you the signs of the two numbers.
+sum: Check by expanding.
+eq: (x+3)*(x-4) == x^2-x-12
+
+L: Split the middle term (leading coefficient not 1)
+why: When the coefficient of $x^2$ is not 1, find two numbers with product $ac$ and sum $b$, then split the middle term and group.
+idea: For $2x^2+7x+3$ the easy trick no longer works, because the numbers in the brackets get multiplied by the 2. The fix is to look for two numbers whose **product is $ac$** and whose **sum is $b$**. Use them to split the middle term into two pieces, and the four-term expression factors by grouping.
+fig: area a=2x+1 b=x+3 :: $(2x+1)(x+3)=2x^2+7x+3$: the middle term $7x$ is $6x+x$, the two off-diagonal rectangles. That is exactly the split.
+rule: For $ax^2+bx+c$, find $p,q$ with $pq=ac$ and $p+q=b$. Rewrite $bx$ as $px+qx$, then group.
+eg: Factor $2x^2+7x+3$.
+step: Multiply $a$ and $c$ :: $2\times3=6$.
+step: Find the pair with product 6 and sum 7 :: $6$ and $1$.
+step: Split the middle term :: $2x^2+6x+x+3$.
+step: Group in pairs and factor each :: $2x(x+3)+1(x+3)$.
+step: Take out the shared bracket :: $(2x+1)(x+3)$.
+eg: Factor $6x^2-7x-3$.
+step: Multiply $a$ and $c$ :: $6\times(-3)=-18$.
+step: Find the pair with product $-18$ and sum $-7$ :: $-9$ and $2$.
+step: Split and group :: $6x^2-9x+2x-3=3x(2x-3)+1(2x-3)$.
+step: Take out the shared bracket :: $(3x+1)(2x-3)$. Check: $6x^2-9x+2x-3$ ✓.
+warn: Always expand your answer to check it. The two brackets must multiply back to the original.
+warn: If the two grouped brackets do not match, one of your signs is wrong. Recheck the pair $p,q$.
+try: Factor $3x^2+10x+8$.
+ans: $(3x+4)(x+2)$
+chk: expr fact :: (3x+4)*(x+2)
+sol: $ac=24$, pair $6,4$: $3x^2+6x+4x+8=3x(x+2)+4(x+2)$.
+try: Factor $2x^2-5x-12$.
+ans: $(2x+3)(x-4)$
+chk: expr fact :: (2x+3)*(x-4)
+sol: $ac=-24$, pair $-8,3$: $2x^2-8x+3x-12=2x(x-4)+3(x-4)$.
+try: Factor $4x^2+4x-3$.
+ans: $(2x-1)(2x+3)$
+chk: expr fact :: (2*x-1)*(2*x+3)
+sol: $ac=-12$, pair $6,-2$: $4x^2+6x-2x-3=2x(2x+3)-1(2x+3)$.
+sum: Find $p,q$ with $pq=ac$ and $p+q=b$.
+sum: Split the middle term, group, and take out the shared bracket.
+sum: Expand to check.
+eq: (2*x+1)*(x+3) == 2*x^2+7*x+3
+eq: (3*x+1)*(2*x-3) == 6*x^2-7*x-3
+
+## algebra | Quadratic equations
+L: Make it zero, then factor
+why: A product is zero only if one of its factors is zero. That turns one quadratic into two simple linear equations.
+idea: If two numbers multiply to give **zero**, at least one of them must be zero. So when a quadratic is written as $(x-5)(x+2)=0$, either $x-5=0$ or $x+2=0$. That is why we must get the equation equal to zero before factoring: it only works with a zero on one side.
+fig: graph fn=x^2-3x-10 xr=-4..7 yr=-14..8 mark=roots,vertex :: $x^2-3x-10=0$ is where the parabola meets the x-axis: at $x=-2$ and $x=5$. Solving the equation and finding the roots are the same job.
+rule: $AB=0\Rightarrow A=0$ or $B=0$. First rearrange to $ax^2+bx+c=0$.
+eg: Solve $x^2=3x+10$.
+step: Bring everything to one side :: $x^2-3x-10=0$.
+step: Factor :: $(x-5)(x+2)=0$.
+step: Set each factor to zero :: $x-5=0$ or $x+2=0$.
+step: State both solutions :: $x=5$ or $x=-2$.
+eg: Solve $2x^2=8x$.
+step: Bring everything to one side :: $2x^2-8x=0$.
+step: Take out the common factor :: $2x(x-4)=0$.
+step: Set each factor to zero :: $2x=0$ or $x-4=0$.
+step: State both solutions :: $x=0$ or $x=4$.
+warn: Never divide both sides by $x$. In $2x^2=8x$ that would give $x=4$ and **lose** the solution $x=0$.
+warn: The right-hand side **must** be zero before you factor. From $(x-1)(x+4)=6$ you cannot conclude that $x-1=6$.
+try: Solve $x^2-7x+12=0$.
+ans: $3,\ 4$
+chk: list :: 3, 4
+sol: $(x-3)(x-4)=0$.
+try: Solve $3x^2=12x$.
+ans: $0,\ 4$
+chk: list :: 0, 4
+sol: $3x^2-12x=3x(x-4)=0$, so $x=0$ or $x=4$.
+try: Solve $(x-1)(x+4)=6$.
+ans: $2,\ -5$
+chk: list :: 2, -5
+sol: Expand: $x^2+3x-4=6$, so $x^2+3x-10=0$ and $(x+5)(x-2)=0$.
+sum: Get zero on one side, factor, then set each factor to zero.
+sum: A quadratic usually has two solutions: the x-intercepts of its graph.
+sum: Never divide by $x$; factor it out instead.
+eq: (x-5)*(x+2) == x^2-3*x-10
+
+## algebra | Quadratic formula
+L: When factoring fails, use the formula
+why: The quadratic formula solves every quadratic equation, including ones with irrational solutions.
+idea: Not every quadratic factors neatly. $x^2-4x-1=0$ has no pair of whole numbers with product $-1$ and sum $-4$. But there is a formula that works for **every** quadratic $ax^2+bx+c=0$. It comes from completing the square on the general equation.
+  .
+  The part under the root, $b^2-4ac$, is the **discriminant**. It decides the outcome before you finish: positive gives two solutions, zero gives one, negative gives none.
+fig: quad a=1 b=-4 c=-1 live=1 xr=-3..7 yr=-8..10 :: Drag $b$ and $c$ and watch the discriminant change the number of roots.
+rule: $x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$
+eg: Solve $2x^2+3x-5=0$.
+step: Identify $a$, $b$, $c$ with their signs :: $a=2$, $b=3$, $c=-5$.
+step: Compute the discriminant :: $b^2-4ac=9-4(2)(-5)=9+40=49$.
+step: Substitute into the formula :: $x=\dfrac{-3\pm\sqrt{49}}{4}=\dfrac{-3\pm7}{4}$.
+step: Take both signs :: $x=\dfrac{4}{4}=1$ or $x=\dfrac{-10}{4}=-\dfrac52$.
+eg: Solve $3x^2-2x-4=0$, leaving the answer exact and then as decimals.
+step: Identify $a$, $b$, $c$ :: $a=3$, $b=-2$, $c=-4$.
+step: Compute the discriminant :: $(-2)^2-4(3)(-4)=4+48=52$, which is not a perfect square, so the roots are irrational.
+step: Substitute and simplify the root :: $x=\dfrac{2\pm\sqrt{52}}{6}=\dfrac{2\pm2\sqrt{13}}{6}=\dfrac{1\pm\sqrt{13}}{3}$.
+step: Convert to decimals :: $x\approx1.535$ or $x\approx-0.869$.
+warn: $-4ac$ becomes **positive** when $c$ is negative. Write the signs of $a$, $b$ and $c$ down first.
+warn: In $-b$, if $b$ is already negative then $-b$ is positive: for $b=-2$ you get $+2$.
+try: Solve $x^2-4x-1=0$ exactly. Give both roots.
+ans: $2+\sqrt5,\ 2-\sqrt5$
+chk: list :: 2+sqrt(5), 2-sqrt(5)
+sol: $x=\dfrac{4\pm\sqrt{16+4}}{2}=\dfrac{4\pm2\sqrt5}{2}=2\pm\sqrt5$.
+try: Solve $2x^2-3x-2=0$. Give both roots.
+ans: $2,\ -\dfrac12$
+chk: list :: 2, -1/2
+sol: $b^2-4ac=9+16=25$, so $x=\dfrac{3\pm5}{4}$, giving $2$ and $-\dfrac12$.
+try: How many real solutions does $x^2+2x+5=0$ have?
+ans: $0$
+chk: num val=0
+sol: $b^2-4ac=4-20=-16<0$, so there are none.
+sum: The formula $x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$ solves any quadratic.
+sum: Write down $a$, $b$, $c$ with their signs, then compute the discriminant.
+sum: Discriminant positive, zero or negative: two, one or no real solutions.
+eq: (4+2*sqrt(5))/2 == 2+sqrt(5)
+
+L: Choosing your method
+why: Factoring is fastest when it works, and the discriminant tells you in advance whether it will.
+idea: You now have three ways to solve a quadratic: **factoring**, **completing the square** and **the formula**. Factoring is quickest, but only works neatly when the roots are rational. The discriminant is a free test: compute $b^2-4ac$ first.
+  .
+  If it is a **perfect square** (1, 4, 9, 16, 25, 36, 49, ...), the roots are rational and the quadratic factors with whole-number coefficients. If it is positive but **not** a perfect square, the roots involve a surd, so go straight to the formula.
+rule: Discriminant a perfect square: factor (or use the formula and get rational roots). Not a perfect square: use the formula. Negative: no real solutions.
+eg: Solve $6x^2+x-2=0$.
+step: Test the discriminant :: $b^2-4ac=1-4(6)(-2)=1+48=49=7^2$. A perfect square, so it factors.
+step: Factor with the split-the-middle method :: $ac=-12$, pair $4,-3$: $6x^2+4x-3x-2=2x(3x+2)-1(3x+2)=(2x-1)(3x+2)$.
+step: Solve :: $2x-1=0$ or $3x+2=0$, so $x=\dfrac12$ or $x=-\dfrac23$.
+eg: Solve $x^2-6x+4=0$.
+step: Test the discriminant :: $36-16=20$. Not a perfect square, so it will not factor neatly.
+step: Use the formula :: $x=\dfrac{6\pm\sqrt{20}}{2}=\dfrac{6\pm2\sqrt5}{2}$.
+step: Simplify :: $x=3\pm\sqrt5$.
+warn: A negative discriminant does not mean you made a mistake. It means the parabola never touches the x-axis.
+warn: Do not force a factorisation. If you cannot find the pair of numbers after a minute, compute the discriminant.
+try: What is the discriminant of $x^2+x-7$?
+ans: $29$
+chk: num val=29
+sol: $1^2-4(1)(-7)=1+28=29$.
+try: Solve $10x^2-x-3=0$. Give both roots.
+ans: $\dfrac35,\ -\dfrac12$
+chk: list :: 3/5, -1/2
+sol: $b^2-4ac=1+120=121=11^2$, so $x=\dfrac{1\pm11}{20}$, giving $\dfrac35$ and $-\dfrac12$.
+try: Solve $x^2+4x+1=0$ exactly. Give both roots.
+ans: $-2+\sqrt3,\ -2-\sqrt3$
+chk: list :: -2+sqrt(3), -2-sqrt(3)
+sol: $b^2-4ac=16-4=12$, so $x=\dfrac{-4\pm2\sqrt3}{2}=-2\pm\sqrt3$.
+sum: Compute the discriminant first.
+sum: A perfect square means the quadratic factors; otherwise use the formula.
+sum: A negative discriminant means no real solutions.
+eq: (2*x-1)*(3*x+2) == 6*x^2+x-2
+
+## algebra | Basic polynomial manipulation
+L: Divide a polynomial by a linear factor
+why: Dividing a polynomial by $(x-a)$ shows whether $(x-a)$ is a factor and gives you the rest of the factorisation.
+idea: Polynomial division works like the long division you know from school. Ask: "how many times does $x$ go into the first term?", write that down, multiply back, subtract, and repeat. A quicker method for dividing by $(x-a)$ is **synthetic division**, which uses just the coefficients.
+fig: graph fn=x^3+2x^2-5x-6 xr=-5..4 yr=-14..16 mark=roots :: $x^3+2x^2-5x-6$ crosses the x-axis at $-3$, $-1$ and $2$. Because 2 is a zero, $(x-2)$ divides it exactly.
+idea: The **remainder theorem** gives a shortcut: when you divide $P(x)$ by $(x-a)$, the remainder is simply $P(a)$. If the remainder is zero, $(x-a)$ is a factor.
+rule: Dividing $P(x)$ by $(x-a)$ leaves remainder $P(a)$. Remainder $0\iff(x-a)$ is a factor.
+eg: Divide $x^3+2x^2-5x-6$ by $(x-2)$.
+step: Write the coefficients and the value $a=2$ :: Coefficients $1,\ 2,\ -5,\ -6$ and $a=2$.
+step: Bring down the first and multiply by 2 :: Bring down $1$. Then $1\times2=2$; add to the next coefficient: $2+2=4$.
+step: Repeat along the row :: $4\times2=8$, and $-5+8=3$. Then $3\times2=6$, and $-6+6=0$.
+step: Read the answer :: The bottom row $1,\ 4,\ 3,\ 0$ means quotient $x^2+4x+3$ with remainder $0$. So the cubic equals $(x-2)(x^2+4x+3)=(x-2)(x+1)(x+3)$.
+eg: Find the quotient and remainder when $2x^3-3x^2+x+5$ is divided by $(x+1)$.
+step: Rewrite $(x+1)$ as $(x-a)$ :: $x+1=x-(-1)$, so $a=-1$.
+step: Run the synthetic division :: Coefficients $2,\ -3,\ 1,\ 5$: bring down $2$; $2\times(-1)=-2$, so $-3-2=-5$; $-5\times(-1)=5$, so $1+5=6$; $6\times(-1)=-6$, so $5-6=-1$.
+step: Read the answer :: Quotient $2x^2-5x+6$, remainder $-1$.
+step: Check with the remainder theorem :: $P(-1)=-2-3-1+5=-1$ ✓.
+warn: Use $a=-1$ when dividing by $(x+1)$. The sign of the number you use is opposite to the sign in the bracket.
+warn: Write a $0$ for any missing power. To divide $x^3-8$, the coefficients are $1,\ 0,\ 0,\ -8$.
+try: Divide $x^2+5x+6$ by $(x+2)$.
+ans: $x+3$
+chk: expr :: x+3
+sol: $x^2+5x+6=(x+2)(x+3)$, so the quotient is $x+3$.
+try: Divide $x^3-8$ by $(x-2)$.
+ans: $x^2+2x+4$
+chk: expr :: x^2+2x+4
+sol: Coefficients $1,0,0,-8$ with $a=2$ give $1,\ 2,\ 4,\ 0$: quotient $x^2+2x+4$.
+try: What is the remainder when $x^3-3x+5$ is divided by $(x-2)$?
+ans: $7$
+chk: num val=7
+sol: By the remainder theorem, $P(2)=8-6+5=7$.
+sum: Synthetic division divides by $(x-a)$ using only the coefficients.
+sum: The remainder equals $P(a)$; zero remainder means $(x-a)$ is a factor.
+sum: Include zeros for missing powers.
+eq: (x-2)*(x^2+4*x+3) == x^3+2*x^2-5*x-6
+eq: (x+1)*(2*x^2-5*x+6) == 2*x^3-3*x^2+x+6

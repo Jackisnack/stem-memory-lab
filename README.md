@@ -1,6 +1,6 @@
 # STEM Memory Lab
 
-A personal, offline-first PWA for long-term retention of **Physics** and **Mathematics** (12 subjects, 238 topics, ~3,200 cards, 163 maths lessons) using spaced repetition (FSRS). No backend, accounts, paid APIs or subscriptions: everything lives in your browser's IndexedDB.
+A personal, offline-first PWA for long-term retention of **Physics** and **Mathematics** (12 subjects, 238 topics, ~3,200 cards, 163 maths lessons (52 in the full format)) using spaced repetition (FSRS). No backend, accounts, paid APIs or subscriptions: everything lives in your browser's IndexedDB.
 
 | Physics | Mathematics |
 |---|---|
@@ -25,7 +25,9 @@ npm run preview      # http://127.0.0.1:4173
 ## Lessons, Learned and reevaluation (mathematics)
 
 - **28 concept sets** (for example *Roots & Powers*) group the 151 maths topics.
-- **163 lessons**: the idea, the rule, a worked example revealed step by step, the typical mistake and a checked "your turn" question.
+- **Lessons come in two formats.** The 52 **Algebra** lessons are full lessons, played in parts with a progress bar (Idea, Example 1…n, Practice, Recap): a multi-paragraph explanation with **diagrams** (graphs, live sliders, number lines, area models, Pascal's triangle, balances, function machines, tables), worked examples revealed one step at a time, warnings, **3 practice questions that must all be answered**, and a recap. Showing a solution is allowed, but the lesson is then marked ↻ "needs another go" rather than done. The other 111 lessons (Mental Maths, Trigonometry, Calculus, Linear Algebra) are still in the older short format (idea, rule, one example, one question) and are next to be rewritten.
+- A lesson page shows a map of the topic's lessons (✓ done, ↻ revisit, current) and, when you finish, offers **Study this topic's cards** or **Back to** wherever you came from. Nothing auto-advances to the next lesson.
+- Sections on a subject page and groups on the Learned page **collapse**, and "Show only this" folds everything else away.
 - In a scheduled session, a topic's lessons appear before its first new card. New cards are introduced a few topics at a time (5 per topic). Any card's feedback screen can reopen its lesson.
 - **Learned** page: a set moves there once all its lessons are done, or once you pass its exam.
 - **Reevaluate / Test out**: a 20-question exam across the set, no hints or feedback until you hand it in, pass mark 80%. Wrong answers are rated *Again* so they come back soon; "My answer was right" undoes that for a typed answer.
@@ -38,7 +40,7 @@ Every named section of a mathematics subject (18 in total, e.g. *Algebra → Equ
 - On hand-in choose **Mark it here** (the app's own checker) or **Mark with Claude**: the app writes a marking message with your answers, working and the reference answers; paste it into a chat on claude.ai (or the Claude app), then paste Claude's JSON reply back. Claude can give half marks and a one-line comment per mistake; multiple-choice questions are always marked by the app. No API key or extra cost, only your Claude subscription.
 - The reply must carry the exam's code and cover every question, otherwise the app says what is wrong and nothing is recorded. Half marks count 0.5 and are rescheduled like mistakes; **My answer was right** still overrules a mark.
 
-Sets live in `src/content/sets.txt`, lessons in `src/content/lessons/*.txt` (format documented at the top of `src/content/lessons-format.ts`). `npm run verify` checks that every maths topic has a set and a lesson, that all maths renders, and that each lesson's own answer passes the checker. Lessons are not editable inside the app.
+Sets live in `src/content/sets.txt`, lessons in `src/content/lessons/*.txt` (format documented at the top of `src/content/lessons-format.ts`; diagram kinds are listed in `src/lib/figures.ts`, e.g. `fig: graph fn=x^2-4 mark=roots :: caption`). `npm run verify` also validates every figure and prints how many lessons per subject are in the full format. `npm run verify` checks that every maths topic has a set and a lesson, that all maths renders, and that each lesson's own answer passes the checker. Lessons are not editable inside the app.
 
 ## Features
 

@@ -2,11 +2,12 @@
 import katex from 'katex'
 import { answerToMachine, checkAnswer } from '../lib/checker'
 import { getChoices } from '../lib/distractors'
+import { validateFigure } from '../lib/figures'
 import { equivalent, parseExpr, primeNames } from '../lib/mathexpr'
 import type { BuiltContent } from './build'
 import type { Learning } from './learning-content'
 import { Rng } from '../lib/util'
-import type { Card, CardSeed } from '../lib/types'
+import type { Card, CardSeed, FigureSpec } from '../lib/types'
 
 export interface Issue {
   id: string
@@ -110,6 +111,7 @@ export function verify(built: BuiltContent, opts: { minPerTopic?: number } = {})
 /** Every maths topic is in a concept set and has a lesson, and each lesson's own answer checks out. */
 export function verifyLearning(built: BuiltContent, learning: Learning): Issue[] {
   const issues: Issue[] = []
+  const figTexts: Array<[string, string]> = []
   const add = (id: string, kind: string, detail: string) => issues.push({ id, topic: id, kind, detail })
   for (const e of learning.errors) add('-', 'lesson-parse', e)
   const math = new Set(built.content.subjects.filter((s) => s.group === 'Mathematics').map((s) => s.id))
@@ -118,7 +120,17 @@ export function verifyLearning(built: BuiltContent, learning: Learning): Issue[]
     if (!learning.lessonsByTopic.has(t.id)) add(t.id, 'lesson-coverage', 'topic has no lesson')
   }
   for (const l of learning.lessons) {
-    const texts = [l.title, l.why, l.rule ?? '', l.example, l.warn ?? '', l.check.question, l.check.answer, l.check.explanation, ...l.steps.flatMap((s) => [s.title, s.body])]
+    const figs = [...l.ideaFigs, ...l.ruleFigs, ...l.examples.flatMap((e) => [e.fig, ...e.steps.map((s) => s.fig)]).filter((f): f is FigureSpec => !!f)]
+    for (const f of figs) {
+      for (const e of validateFigure(f)) add(l.id, 'figure', e)
+      if (f.caption) figTexts.push([l.id, f.caption])
+    }
+    const texts = [
+      l.title, l.why, l.idea ?? '', l.rule ?? '', ...l.warns, ...l.recap,
+      ...l.examples.flatMap((e) => [e.question, ...e.steps.flatMap((s) => [s.title, s.body])]),
+      ...l.practice.flatMap((c) => [c.question, c.answer, c.explanation]),
+      ...figTexts.filter(([id]) => id === l.id).map(([, t]) => t),
+    ]
     for (const field of texts) {
       for (const tex of mathSegments(field)) {
         try {
@@ -129,13 +141,14 @@ export function verifyLearning(built: BuiltContent, learning: Learning): Issue[]
       }
       if ((field.replace(/\\\$/g, '').match(/\$/g) ?? []).length % 2 !== 0) add(l.id, 'katex', `odd number of $ in: ${field.slice(0, 50)}`)
     }
-    const c = l.check
-    const seq = ['list', 'tuple', 'mat', 'expr'].includes(c.check.mode)
-    const attempts = [typedForm(c.answer), ...c.accept.map(typedForm), ...(seq ? [c.check.expected ?? ''] : [])]
-    if (!attempts.some((a) => a && checkAnswer(c, a).correct)) add(l.id, 'self-check', `answer rejected (mode ${c.check.mode}): ${c.answer}`)
-    // what a learner would actually type
-    if (c.check.mode === 'num' && c.check.value !== undefined && !checkAnswer(c, String(c.check.value)).correct) add(l.id, 'self-check', `plain number ${c.check.value} rejected`)
-    if (c.check.expected && seq && !checkAnswer(c, c.check.expected).correct) add(l.id, 'self-check', `machine form rejected: ${c.check.expected}`)
+    for (const c of l.practice) {
+      const seq = ['list', 'tuple', 'mat', 'expr'].includes(c.check.mode)
+      const attempts = [typedForm(c.answer), ...c.accept.map(typedForm), ...(seq ? [c.check.expected ?? ''] : [])]
+      if (!attempts.some((a) => a && checkAnswer(c, a).correct)) add(l.id, 'self-check', `answer rejected (mode ${c.check.mode}): ${c.answer}`)
+      // what a learner would actually type
+      if (c.check.mode === 'num' && c.check.value !== undefined && !checkAnswer(c, String(c.check.value)).correct) add(l.id, 'self-check', `plain number ${c.check.value} rejected`)
+      if (c.check.expected && seq && !checkAnswer(c, c.check.expected).correct) add(l.id, 'self-check', `machine form rejected: ${c.check.expected}`)
+    }
   }
   for (const { id, eq } of learning.identities) {
     try {

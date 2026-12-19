@@ -52,7 +52,8 @@ describe('lesson content', () => {
   })
 
   it('reports a broken lesson answer', () => {
-    const bad = { ...learning, lessons: [{ ...rootLessons[0], check: { ...rootLessons[0].check, answer: '$1$', accept: [], check: { mode: 'num' as const, value: 2 } } }] }
+    const broken = { ...rootLessons[0].practice[0], answer: '$1$', accept: [], check: { mode: 'num' as const, value: 2 } }
+    const bad = { ...learning, lessons: [{ ...rootLessons[0], practice: [broken] }] }
     expect(verifyLearning(built, bad).some((i) => i.kind === 'self-check')).toBe(true)
   })
 })

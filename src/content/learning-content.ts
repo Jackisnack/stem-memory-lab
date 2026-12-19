@@ -25,6 +25,11 @@ export function buildLearning(curriculumText: string, setsText: string, files: R
     errors.push(...r.errors)
     identities.push(...r.identities)
   }
+  const seen = new Set<string>()
+  for (const l of lessons) {
+    if (seen.has(l.id)) errors.push(`duplicate lesson id ${l.id} (the same title in two files?)`)
+    seen.add(l.id)
+  }
   const lessonsByTopic = new Map<string, Lesson[]>()
   for (const l of lessons) (lessonsByTopic.get(l.topicId) ?? lessonsByTopic.set(l.topicId, []).get(l.topicId)!).push(l)
   const setByTopic = new Map(sets.flatMap((s) => s.topicIds.map((t) => [t, s] as const)))

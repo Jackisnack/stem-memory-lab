@@ -25,7 +25,7 @@ const check = (name: string, ok: boolean, detail = '') => {
 }
 
 async function main() {
-  const server = spawn('npx', ['vite', 'preview', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort', '--base', basePath], { stdio: 'ignore' })
+  const server = spawn('npx', ['vite', 'preview', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort', '--bypass-lock', '--base', basePath], { stdio: 'ignore' })
   const stop = () => server.kill('SIGTERM')
   try {
     for (let i = 0; i < 50; i++) {

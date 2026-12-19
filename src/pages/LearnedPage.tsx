@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
+import { CollapseHeading } from '../components/Collapse'
 import { Btn, Chip, PageHeader, Panel, Progress, Stat } from '../components/ui'
 import { learning } from '../content/lessons'
 import { useCatalog } from '../hooks/useCatalog'
+import { useCollapsed } from '../hooks/useCollapsed'
 import { useSetProgress } from '../hooks/useSetProgress'
 import { STATUS_LABEL, examStanding, percent, sectionExams, type SetProgress, type SetStatus } from '../lib/learning'
 import type { ConceptSet } from '../lib/types'
@@ -44,6 +46,7 @@ export function ExamChip({ standing }: { standing: ReturnType<typeof examStandin
 export default function LearnedPage() {
   const cat = useCatalog()
   const progress = useSetProgress(cat)
+  const fold = useCollapsed('learned')
   if (!cat.ready) return <div className="skeleton h-64 rounded-xl" />
 
   const sets = learning.sets
@@ -57,7 +60,6 @@ export default function LearnedPage() {
   const sectionsPassed = sections.filter((e) => examStanding(e.id, cat.exams).status === 'passed').length
 
   const grid = (list: ConceptSet[]) => <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{list.map((s) => <SetCard key={s.id} set={s} p={progress.get(s.id)!} />)}</div>
-  const heading = 'mb-2 text-xs font-semibold uppercase tracking-wider text-muted'
 
   return (
     <div className="anim-in">
@@ -70,23 +72,23 @@ export default function LearnedPage() {
       </div>
 
       <section className="mt-6" aria-label="Learned sets">
-        <h2 className={heading}>Learned ({learned.length})</h2>
-        {learned.length ? grid(learned) : (
+        <CollapseHeading title={`Learned (${learned.length})`} open={!fold.isClosed('learned')} onToggle={() => fold.toggle('learned')} />
+        {fold.isClosed('learned') ? null : learned.length ? grid(learned) : (
           <Panel className="p-5 text-sm text-muted">Nothing here yet. A set moves here once you finish all of its lessons, or pass its exam if you already know it.</Panel>
         )}
       </section>
 
       {active.length > 0 && (
         <section className="mt-6">
-          <h2 className={heading}>In progress ({active.length})</h2>
-          {grid(active)}
+          <CollapseHeading title={`In progress (${active.length})`} open={!fold.isClosed('active')} onToggle={() => fold.toggle('active')} />
+          {!fold.isClosed('active') && grid(active)}
         </section>
       )}
 
       <section className="mt-6" aria-label="Section exams">
-        <h2 className={heading}>Section exams ({sectionsPassed}/{sections.length} passed)</h2>
-        <p className="mb-2 text-xs text-muted">One exam for each section of a mathematics subject, with working and optional marking by Claude.</p>
-        <Panel className="divide-y divide-line overflow-hidden">
+        <CollapseHeading title={`Section exams (${sectionsPassed}/${sections.length} passed)`} open={!fold.isClosed('sections')} onToggle={() => fold.toggle('sections')} />
+        {!fold.isClosed('sections') && <p className="mb-2 text-xs text-muted">One exam for each section of a mathematics subject, with working and optional marking by Claude.</p>}
+        {!fold.isClosed('sections') && <Panel className="divide-y divide-line overflow-hidden">
           {sections.map((e) => {
             const st = examStanding(e.id, cat.exams)
             return (
@@ -100,13 +102,13 @@ export default function LearnedPage() {
               </div>
             )
           })}
-        </Panel>
+        </Panel>}
       </section>
 
       {areas.map((area) => (
         <section className="mt-6" key={area}>
-          <h2 className={heading}>Not started · {area}</h2>
-          {grid(rest.filter((s) => s.area === area))}
+          <CollapseHeading title={`Not started · ${area}`} open={!fold.isClosed(`rest:${area}`)} onToggle={() => fold.toggle(`rest:${area}`)} />
+          {!fold.isClosed(`rest:${area}`) && grid(rest.filter((s) => s.area === area))}
         </section>
       ))}
     </div>

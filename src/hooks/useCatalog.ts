@@ -13,8 +13,10 @@ export interface Catalog {
   allCards: Card[]
   states: Map<string, CardState>
   logs: ReviewLog[]
-  /** completed lessons by lesson id */
+  /** lessons finished properly, by lesson id */
   lessonsDone: Map<string, LessonProgress>
+  /** lessons finished by looking at a solution: they ask for another go */
+  lessonsRevisit: Set<string>
   exams: ExamResult[]
   subjectById: Map<string, Subject>
   topicById: Map<string, Topic>
@@ -60,7 +62,8 @@ export function useCatalog(): Catalog {
       ready, subjects: subj, topics: tops, cards, allCards: all,
       states: new Map((stateRows ?? EMPTY).map((s) => [s.cardId, s])),
       logs: logs ?? EMPTY,
-      lessonsDone: new Map((lessonRows ?? EMPTY).map((l) => [l.lessonId, l])),
+      lessonsDone: new Map((lessonRows ?? EMPTY).filter((l) => !l.revisit).map((l) => [l.lessonId, l])),
+      lessonsRevisit: new Set((lessonRows ?? EMPTY).filter((l) => l.revisit).map((l) => l.lessonId)),
       exams: exams ?? EMPTY,
       subjectById, topicById, cardById, topicsBySubject, cardsBySubject, cardsByTopic,
     }

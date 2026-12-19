@@ -11,4 +11,5 @@ export function useSetProgress(cat: Catalog): Map<string, SetProgress> {
   )
 }
 
-export const lessonUrl = (id: string) => `/lesson?id=${encodeURIComponent(id)}`
+/** Link to a lesson; `from` is the page to come back to ("Return to the section I came from"). */
+export const lessonUrl = (id: string, from?: string) => `/lesson?id=${encodeURIComponent(id)}${from ? `&from=${encodeURIComponent(from)}` : ''}`

@@ -72,7 +72,8 @@ body {
 
 /* Rich text */
 .rich { line-height: 1.55; overflow-wrap: anywhere; }
-.rich p + p { margin-top: 0.6em; }
+.rich p + p { margin-top: 0.7em; }
+.rich .mw { white-space: nowrap; }
 .rich code { font-family: var(--font-mono); font-size: 0.9em; background: var(--surface-2); padding: 0.05em 0.35em; border-radius: 4px; }
 .rich .katex-display { margin: 0.7em 0; overflow-x: auto; overflow-y: hidden; padding: 0.1em 0; }
 .rich .katex { font-size: 1.08em; }

@@ -1,0 +1,229 @@
+// Algebraic identities: full lessons
+
+## algebra | Square of a sum
+L: Why there is a middle term
+why: $(a+b)^2$ is **not** $a^2+b^2$: squaring a sum always produces a middle term, and a picture shows why.
+idea: Squaring means multiplying by itself: $(a+b)^2=(a+b)(a+b)$. Every term in the first bracket must meet every term in the second, and there are four meetings: $a\cdot a$, $a\cdot b$, $b\cdot a$ and $b\cdot b$.
+  .
+  A square of side $a+b$ shows it as area. Cut the big square along the lines $a$ and $b$ and you get four pieces: a square $a^2$, a square $b^2$ and **two** identical rectangles $ab$. Those two rectangles are the middle term $2ab$. Leave them out and you have the classic mistake $a^2+b^2$.
+fig: area a=a+b b=a+b :: The big square of side $a+b$ is made of $a^2$, $b^2$ and two rectangles $ab$.
+rule: $(a+b)^2=a^2+2ab+b^2$
+eg: Expand $(3x+4)^2$.
+step: Name $a$ and $b$ :: Here $a=3x$ and $b=4$.
+step: Square the first term :: $a^2=(3x)^2=9x^2$.
+step: Twice the product :: $2ab=2\cdot3x\cdot4=24x$.
+step: Square the second term :: $b^2=16$, so $(3x+4)^2=9x^2+24x+16$.
+step: Check with a number :: At $x=1$: $(3+4)^2=49$ and $9+24+16=49$ ✓.
+eg: Use the pattern backwards to factor $4x^2+20x+25$.
+step: Spot two perfect squares :: $4x^2=(2x)^2$ and $25=5^2$, so $a=2x$ and $b=5$.
+step: Check the middle term :: $2ab=2\cdot2x\cdot5=20x$ ✓, which matches.
+step: Write it as a square :: $4x^2+20x+25=(2x+5)^2$.
+warn: $(a+b)^2\ne a^2+b^2$. You cannot square a sum term by term: you lose the middle term $2ab$.
+warn: The middle term is **twice** the product: $2ab$, not $ab$.
+try: Expand $(x+6)^2$.
+ans: $x^2+12x+36$
+chk: expr :: x^2+12x+36
+sol: $x^2+2\cdot x\cdot6+6^2=x^2+12x+36$.
+try: Expand $(2x+3y)^2$.
+ans: $4x^2+12xy+9y^2$
+chk: expr :: 4x^2+12xy+9y^2
+sol: $(2x)^2+2(2x)(3y)+(3y)^2=4x^2+12xy+9y^2$.
+try: Use $(50+2)^2$ to work out $52^2$.
+ans: $2704$
+chk: num val=2704
+sol: $50^2+2\cdot50\cdot2+2^2=2500+200+4=2704$.
+sum: $(a+b)^2=a^2+2ab+b^2$: always a middle term.
+sum: The picture: two squares plus two rectangles.
+sum: Read it backwards to recognise perfect squares such as $4x^2+20x+25=(2x+5)^2$.
+eq: (a+b)^2 == a^2+2*a*b+b^2
+eq: (2*x+5)^2 == 4*x^2+20*x+25
+
+## algebra | Square of a difference
+L: Only the middle sign changes
+why: $(a-b)^2$ is the square of a sum with $b$ replaced by $-b$, so only the middle sign flips.
+idea: You do not need a new rule. Take $(a+b)^2=a^2+2ab+b^2$ and put $-b$ in place of $b$. The middle term becomes $2a(-b)=-2ab$, and the last term becomes $(-b)^2=+b^2$, because a negative times a negative is positive.
+  .
+  In the area picture, the two rectangles are now **taken away** (red) while the small square $b^2$ is added back. This looks odd until you see why: subtracting the two strips removes the corner $b^2$ twice, so it has to be put back once.
+fig: area a=a-b b=a-b :: Red cells are negative contributions: $a^2-ab-ab+b^2$.
+rule: $(a-b)^2=a^2-2ab+b^2$
+eg: Use $(20-1)^2$ to work out $19^2$.
+step: Rewrite the number :: $19=20-1$.
+step: Square the first :: $20^2=400$.
+step: Subtract twice the product :: $2\cdot20\cdot1=40$, so $400-40=360$.
+step: Add the square of the second :: $360+1=361$.
+eg: Expand $(2x-5)^2$.
+step: Name $a$ and $b$ :: $a=2x$ and $b=5$.
+step: Build the three terms :: $a^2=4x^2$, $\ 2ab=20x$, $\ b^2=25$.
+step: Mind the signs :: Minus in the middle and plus at the end: $4x^2-20x+25$.
+step: Check with $x=3$ :: $(6-5)^2=1$ and $36-60+25=1$ ✓.
+warn: The last term is **positive**, because $(-b)^2=b^2$. Writing $(a-b)^2=a^2-2ab-b^2$ is the commonest slip.
+warn: $(a-b)^2\ne a^2-b^2$. Squaring a difference is not the same as the difference of squares.
+try: Expand $(x-7)^2$.
+ans: $x^2-14x+49$
+chk: expr :: x^2-14x+49
+sol: $x^2-2\cdot7x+49=x^2-14x+49$.
+try: Expand $(3x-1)^2$.
+ans: $9x^2-6x+1$
+chk: expr :: 9x^2-6x+1
+sol: $(3x)^2-2(3x)(1)+1^2=9x^2-6x+1$.
+try: Use $(100-2)^2$ to work out $98^2$.
+ans: $9604$
+chk: num val=9604
+sol: $10000-400+4=9604$.
+sum: $(a-b)^2=a^2-2ab+b^2$: the middle sign flips, the last term stays positive.
+sum: It is just the square of a sum with $-b$ in place of $b$.
+sum: Useful for mental squares close to a round number.
+eq: (a-b)^2 == a^2-2*a*b+b^2
+eq: (2*x-5)^2 == 4*x^2-20*x+25
+
+## algebra | Difference of squares
+L: Spot it and factor it
+why: When two perfect squares are subtracted, the middle terms cancel, so it always factors into a sum times a difference.
+idea: Multiply $(a-b)(a+b)$ and watch what happens: $a\cdot a-a\cdot b+b\cdot a-b\cdot b$. The two middle terms are $-ab$ and $+ab$, so they cancel and only $a^2-b^2$ is left.
+  .
+  A picture shows it too. Start with a big square $a^2$ and cut a small square $b^2$ out of one corner. The L-shaped piece that remains can be cut into three parts and rearranged into one rectangle with sides $a+b$ and $a-b$. Same area, so $a^2-b^2=(a+b)(a-b)$.
+fig: dsq :: The L-shape ①②③ has area $a^2-b^2$. Moving piece ① turns it into a rectangle $(a+b)\times(a-b)$.
+rule: $a^2-b^2=(a-b)(a+b)$
+eg: Factor $25x^2-49$.
+step: Check that both terms are squares :: $25x^2=(5x)^2$ and $49=7^2$.
+step: Check the sign :: It is a *difference* (a minus between them).
+step: Write the two brackets :: $a=5x$ and $b=7$, so $(5x-7)(5x+7)$.
+step: Check by multiplying :: $25x^2+35x-35x-49=25x^2-49$ ✓.
+eg: Work out $47\times53$ without a calculator.
+step: Spot the pattern :: $47=50-3$ and $53=50+3$.
+step: Use the identity :: $(50-3)(50+3)=50^2-3^2$.
+step: Calculate :: $2500-9=2491$.
+warn: A **sum** of squares, $a^2+b^2$, does not factor over the real numbers. There is no $(a+b)(a+b)$ shortcut.
+warn: After factoring, look again. $x^4-16=(x^2-4)(x^2+4)$, and $x^2-4$ is another difference of squares.
+try: Factor $9x^2-1$.
+ans: $(3x-1)(3x+1)$
+chk: expr fact :: (3x-1)*(3x+1)
+sol: $9x^2=(3x)^2$ and $1=1^2$.
+try: Factor $x^4-16$ completely.
+ans: $(x-2)(x+2)(x^2+4)$
+chk: expr fact :: (x-2)*(x+2)*(x^2+4)
+sol: $(x^2-4)(x^2+4)$, then $x^2-4$ factors again as $(x-2)(x+2)$.
+try: Work out $98\times102$.
+ans: $9996$
+chk: num val=9996
+sol: $(100-2)(100+2)=10000-4=9996$.
+sum: $a^2-b^2=(a-b)(a+b)$.
+sum: Check both terms are perfect squares and that the sign between them is minus.
+sum: A sum of squares does not factor; keep factoring until nothing is left to factor.
+eq: (a-b)*(a+b) == a^2-b^2
+eq: (x^2-4)*(x^2+4) == x^4-16
+
+## algebra | Cube of a sum and difference
+L: Use the 1–3–3–1 pattern
+why: Expanding $(a+b)^3$ by hand is slow, but its coefficients come straight from Pascal's triangle.
+idea: Cubing means $(a+b)(a+b)(a+b)$. Multiply it out once and you get $a^3+3a^2b+3ab^2+b^3$. The numbers $1,3,3,1$ are not random: they are row 3 of **Pascal's triangle**, where every number is the sum of the two above it.
+  .
+  The pattern for any power: the powers of $a$ fall one at a time, the powers of $b$ rise one at a time, and the coefficients come from the matching row of the triangle. For a difference $(a-b)^3$, the signs simply alternate because $b$ becomes $-b$.
+fig: pascal rows=5 hl=3 :: Row 3 gives the coefficients $1,3,3,1$ of $(a+b)^3$.
+rule: $(a+b)^3=a^3+3a^2b+3ab^2+b^3$ and $(a-b)^3=a^3-3a^2b+3ab^2-b^3$
+eg: Expand $(x+2)^3$.
+step: Write the coefficients :: $1,\ 3,\ 3,\ 1$.
+step: Powers of $x$ falling :: $x^3,\ x^2,\ x,\ 1$.
+step: Powers of 2 rising :: $1,\ 2,\ 4,\ 8$.
+step: Multiply across each term :: $1\cdot x^3\cdot1,\ 3\cdot x^2\cdot2,\ 3\cdot x\cdot4,\ 1\cdot1\cdot8$, giving $x^3+6x^2+12x+8$.
+eg: Expand $(2x-1)^3$.
+step: Name the parts :: $a=2x$ and $b=1$, with alternating signs.
+step: Apply the pattern :: $(2x)^3-3(2x)^2(1)+3(2x)(1)^2-1^3$.
+step: Evaluate each term :: $8x^3-12x^2+6x-1$.
+step: Check at $x=1$ :: $(2-1)^3=1$ and $8-12+6-1=1$ ✓.
+warn: Raise the **whole** of $a$ to the power. In $(2x)^3$ the 2 is cubed too: $8x^3$, not $2x^3$.
+warn: For a difference the signs alternate $+,\,-,\,+,\,-$, so the last term is negative.
+try: Expand $(x-1)^3$.
+ans: $x^3-3x^2+3x-1$
+chk: expr :: x^3-3x^2+3x-1
+sol: Coefficients $1,3,3,1$ with alternating signs and powers of 1.
+try: Expand $(x+3)^3$.
+ans: $x^3+9x^2+27x+27$
+chk: expr :: x^3+9x^2+27x+27
+sol: $x^3+3\cdot3x^2+3\cdot9x+27=x^3+9x^2+27x+27$.
+try: Expand $(3x+1)^3$.
+ans: $27x^3+27x^2+9x+1$
+chk: expr :: 27x^3+27x^2+9x+1
+sol: $(3x)^3+3(3x)^2+3(3x)+1=27x^3+27x^2+9x+1$.
+sum: The coefficients of $(a+b)^3$ are $1,3,3,1$ from Pascal's triangle.
+sum: Powers of $a$ fall while powers of $b$ rise; a difference alternates the signs.
+sum: Cube the whole of $a$ and $b$, coefficients included.
+eq: (x+2)^3 == x^3+6x^2+12x+8
+eq: (2*x-1)^3 == 8*x^3-12*x^2+6*x-1
+
+## algebra | Sum and difference of cubes
+L: One short bracket, one long one
+why: Unlike squares, both the sum and the difference of two cubes factor, always into a short bracket times a long one.
+idea: Test it by multiplying out $(a-b)(a^2+ab+b^2)$. Every term meets every term: $a^3+a^2b+ab^2-a^2b-ab^2-b^3$. The middle four terms cancel in pairs and $a^3-b^3$ is what remains. The same cancellation works for a sum if the signs in the long bracket are swapped.
+  .
+  A way to remember the signs is **SOAP**: the *short* bracket has the **S**ame sign as the original, the long bracket's middle term has the **O**pposite sign, and the last term is **A**lways **P**ositive.
+rule: $a^3+b^3=(a+b)(a^2-ab+b^2)$ and $a^3-b^3=(a-b)(a^2+ab+b^2)$
+eg: Factor $8x^3-27$.
+step: Identify the cube roots :: $8x^3=(2x)^3$ and $27=3^3$, so $a=2x$ and $b=3$.
+step: Short bracket keeps the sign :: $(2x-3)$.
+step: Long bracket: square, product, square :: $a^2+ab+b^2=4x^2+6x+9$.
+step: Write the result :: $(2x-3)(4x^2+6x+9)$.
+eg: Factor $x^3+64$.
+step: Identify the cube roots :: $64=4^3$, so $a=x$ and $b=4$.
+step: Short bracket keeps the sign :: $(x+4)$.
+step: Long bracket with the middle sign flipped :: $x^2-4x+16$.
+step: Write the result :: $(x+4)(x^2-4x+16)$. The quadratic does not factor any further.
+warn: The middle term of the long bracket is $ab$, not $2ab$. This is not a perfect square.
+warn: The long bracket never factors further over the real numbers, so do not try.
+try: Factor $x^3+8$.
+ans: $(x+2)(x^2-2x+4)$
+chk: expr fact :: (x+2)*(x^2-2x+4)
+sol: $a=x$ and $b=2$: short bracket $(x+2)$, long bracket $x^2-2x+4$.
+try: Factor $x^3-125$.
+ans: $(x-5)(x^2+5x+25)$
+chk: expr fact :: (x-5)*(x^2+5x+25)
+sol: $125=5^3$, so the short bracket is $(x-5)$ and the long one is $x^2+5x+25$.
+try: Factor $27x^3+1$.
+ans: $(3x+1)(9x^2-3x+1)$
+chk: expr fact :: (3x+1)*(9x^2-3x+1)
+sol: $a=3x$ and $b=1$: $a^2-ab+b^2=9x^2-3x+1$.
+sum: $a^3\pm b^3=(a\pm b)(a^2\mp ab+b^2)$.
+sum: SOAP: Same, Opposite, Always Positive.
+sum: The long bracket has middle term $ab$ and does not factor further.
+eq: (a-b)*(a^2+a*b+b^2) == a^3-b^3
+eq: (a+b)*(a^2-a*b+b^2) == a^3+b^3
+
+## algebra | Basic factorization identities
+L: A factoring checklist
+why: Trying the methods in a fixed order means you never stare at a blank page, and you never stop too early.
+idea: Factoring is the reverse of expanding, and there are several methods. The trick is to try them **in the same order every time**:
+  1. Take out any **common factor** first (it makes everything else smaller).
+  2. Look for a **special product**: difference of squares, perfect square, sum or difference of cubes.
+  3. Try to factor a **trinomial** $x^2+bx+c$ into two brackets.
+  4. With four terms, try **grouping** in pairs.
+  .
+  When you finish, look at every factor again: one of them may factor further.
+rule: Common factor → special products → trinomial → grouping → check each factor again.
+eg: Factor $2x^3+4x^2-18x-36$.
+step: Take out the common factor :: Every term is divisible by 2: $2(x^3+2x^2-9x-18)$.
+step: Four terms, so group in pairs :: $2\big(x^2(x+2)-9(x+2)\big)$.
+step: Take out the shared bracket :: $2(x+2)(x^2-9)$.
+step: Look again for special products :: $x^2-9=(x-3)(x+3)$, so the answer is $2(x+2)(x-3)(x+3)$.
+eg: Factor $x^4-5x^2+4$.
+step: Spot the hidden quadratic :: It is a quadratic in $x^2$: with $u=x^2$ it reads $u^2-5u+4$.
+step: Factor the trinomial :: $u^2-5u+4=(u-1)(u-4)$, so $(x^2-1)(x^2-4)$.
+step: Factor both brackets :: Each is a difference of squares: $(x-1)(x+1)(x-2)(x+2)$.
+warn: Always check whether a factor you produced factors further. Stopping at $(x^2-9)$ above would be incomplete.
+warn: Take out the common factor **first**. It is easy to miss once the expression is partly factored.
+try: Factor $3x^2-12$.
+ans: $3(x-2)(x+2)$
+chk: expr fact :: 3*(x-2)*(x+2)
+sol: $3(x^2-4)=3(x-2)(x+2)$.
+try: Factor $x^3+3x^2-4x-12$.
+ans: $(x+3)(x-2)(x+2)$
+chk: expr fact :: (x+3)*(x-2)*(x+2)
+sol: $x^2(x+3)-4(x+3)=(x+3)(x^2-4)=(x+3)(x-2)(x+2)$.
+try: Factor $2x^2+12x+18$.
+ans: $2(x+3)^2$
+chk: expr fact :: 2*(x+3)^2
+sol: $2(x^2+6x+9)=2(x+3)^2$, a perfect square.
+sum: Always work in the same order: common factor, special products, trinomial, grouping.
+sum: Check every factor again for further factoring.
+sum: Hidden quadratics such as $x^4-5x^2+4$ factor like ordinary ones.
+eq: 2*(x+2)*(x-3)*(x+3) == 2*x^3+4*x^2-18*x-36
+eq: (x^2-1)*(x^2-4) == x^4-5*x^2+4

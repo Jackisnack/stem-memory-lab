@@ -364,7 +364,7 @@ export default function StudySession() {
         <main ref={mainRef} className="min-h-0 flex-1 overflow-y-auto px-4 pb-10 sm:px-8">
           <div className="anim-in mx-auto w-full max-w-2xl pt-4">
             <p className="mb-4 text-sm text-muted">New concept: <b className="text-ink">{cat.topicById.get(lesson.topicId)?.name}</b>. Read how it works before the first question.</p>
-            <LessonView key={lesson.id} lesson={lesson} doneLabel="Got it – start practising" onDone={(ok) => void completeLesson(db, lesson, ok).then(next)} onSkip={next} />
+            <LessonView key={lesson.id} lesson={lesson} doneLabel="Got it – start practising" onComplete={(o) => void completeLesson(db, lesson, o)} onDone={next} onSkip={next} />
           </div>
         </main>
       </div>
@@ -525,7 +525,7 @@ export default function StudySession() {
       </main>
 
       <Modal open={!!lessonOpen} onClose={() => setLessonOpen(null)} title="How it works" wide>
-        {lessonOpen && <LessonView key={lessonOpen.id} lesson={lessonOpen} done doneLabel="Back to the card" onDone={(ok) => void completeLesson(db, lessonOpen, ok).then(() => setLessonOpen(null))} />}
+        {lessonOpen && <LessonView key={lessonOpen.id} lesson={lessonOpen} done doneLabel="Back to the card" onComplete={(o) => void completeLesson(db, lessonOpen, o)} onDone={() => setLessonOpen(null)} />}
       </Modal>
 
       <Modal open={showHelp} onClose={() => setShowHelp(false)} title="Keyboard shortcuts">
